@@ -63,8 +63,8 @@ const SPD={"td":{"fr":[[0,8,114,242,49.5],[172,10,114,240,51.5],[378,18,114,232,
 /* đỉnh đầu theo từng frame (so với điểm neo, đáy frame) cho hiệu ứng sao */
 const HEAD={"td":[[3,-242],[2,-240],[5,-232],[-8,-234],[3,-200],[3,-242],[3,-242],[-8,-204],[-24,-220],[138,-58]],"ap":[[9,-329],[9,-329],[4,-323],[-18,-327],[5,-280],[9,-329],[9,-329],[-37,-290],[-26,-305],[173,-79]],"ch":[[15,-246],[6,-243],[14,-242],[2,-249],[-12,-247],[15,-246],[15,-246],[-30,-229],[-1,-229],[119,-59]]};
 /* s: tỉ lệ khi đánh (Thanh Draw = Anh Phan cao 340, Chaien cao 258 ~ ngang nắm đấm); ps/pox: tỉ lệ và lề trong khung chọn */
-const FT={td:{name:'THANH DRAW',k:'td',s:1.405,ps:1.566,pox:77.8,spd:300,reach:200},
-  ap:{name:'ANH PHAN',k:'ap',s:1.033,ps:1.191,pox:61.9,spd:300,reach:200},
+const FT={td:{name:'THANH DRAW',k:'td',s:1.405,ps:1.566,pox:77.8,spd:300,reach:210},
+  ap:{name:'ANH PHAN',k:'ap',s:1.033,ps:1.191,pox:61.9,spd:300,reach:210},
   ch:{name:'CHAIEN',k:'ch',s:1.049,ps:1.435,pox:20.6,spd:230,reach:188}};
 
 const IMG={},WHT={};
@@ -183,7 +183,7 @@ function sep(a,b){if(a.st==='ko'||b.st==='ko'||a.y<-60||b.y<-60)return;const d=b
 function pin(){const dx=(held.ArrowRight?1:0)-(held.ArrowLeft?1:0);return{dx,bonk:hit('Space'),dodge:hit('ArrowDown'),jump:hit('ArrowUp')||!!held.ArrowUp}}
 
 /* thông số độ khó của Chaien */
-const AIP={prec:200,d0:.7,dmax:.8,wake:.7,open:.85,orng:90,wind:150,D:40,rec:220,dcd:450,cd0:350,cdR:300};
+const AIP={prec:160,d0:.5,dmax:.6,wake:.5,open:.7,orng:70,wind:200,D:20,rec:220,dcd:550,cd0:500,cdR:350};
 /* AI Chaien: giữ khoảng cách ngoài tầm cốc, nhử, áp sát khi người chơi hở, cốc xong thì lùi */
 function pick(A,c,p){const dist=Math.abs(p.x-c.x),dir=Math.sign(p.x-c.x)||-1,behind=dir>0?c.x-XL:XR-c.x,r=Math.random();
   if(behind<150){if(r<.55){A.mode='poke';A.t=1100}else if(r<.8){A.mode='jumpin';A.t=900}else{A.mode='space';A.t=450}return}
