@@ -6,7 +6,7 @@
 <title>Cốc Đầu Y2K (Copy)</title>
 <style>
 /* VOICE: arcade đối kháng cuối thập niên 90, gọn, không trang trí thừa
-   IDEA: một màn hình game retro tỉ lệ 1200x920 trên nền đen, viền xám mảnh như vỏ TV CRT
+   IDEA: màn hình CRT cong, viền vàng nổi khối, đặt trên ảnh nền sân bóng đêm
    PICTURE: khung game chiếm gần hết khung nhìn
    COLOUR and TYPE: đúng bảng màu người dùng gửi; BitHigh, Tallreed, Bitcount Grid Single, Bitcount Prop Single
    LAYOUT: một khung game ở giữa, không có chữ nào ngoài khung */
@@ -14,14 +14,16 @@
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
-body{background:#000;display:grid;place-items:center;min-height:100svh;overflow:hidden}
-.scr{--b:clamp(5px,.85vw,11px);--r:clamp(12px,2.3vw,30px);padding:var(--b);background:#000;border-radius:var(--r);box-shadow:0 0 0 2px #5c5c5c}
-.in{width:min(calc(100vw - 48px),calc((100svh - 48px)*1200/920));aspect-ratio:1200/920;border-radius:max(4px,calc(var(--r) - var(--b)));overflow:hidden;background:#000}
-canvas{display:block;width:100%;height:100%;outline:none;background:#000}
+body{background:#020011 url(assets/game_bg.png) center/cover no-repeat;image-rendering:pixelated;display:grid;place-items:center;min-height:100svh;overflow:hidden}
+.in{position:relative;width:min(calc(100vw - 32px),calc((100svh - 32px)*1200/920));aspect-ratio:1200/920}
+/* khi máy không chạy được hiệu ứng CRT: khung vàng phẳng */
+.in.flat{border:4px solid #efc635;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+canvas{display:block;width:100%;height:100%;outline:none}
+#g{background:#000}
 </style>
 </head>
 <body>
-<div class="scr"><div class="in"><canvas id="g" tabindex="0" aria-label="Game Kí Đầu Thằng Opps: mũi tên để di chuyển, mũi tên xuống để né, Space để cốc, Enter để chọn"></canvas></div></div>
+<div class="in"><canvas id="g" tabindex="0" aria-label="Game Kí Đầu Thằng Opps: mũi tên để di chuyển, mũi tên xuống để né, Space để cốc, Enter để chọn"></canvas></div>
 <script>
 {
 'use strict';
@@ -79,7 +81,7 @@ addEventListener('keydown',e=>{const k=e.code==='NumpadEnter'?'Enter':e.code;if(
 addEventListener('keyup',e=>{const k=e.code==='NumpadEnter'?'Enter':e.code;held[k]=0});
 addEventListener('blur',()=>{for(const k in held)held[k]=0});
 let tap=null,ptrKey=null;
-const lp=e=>{const r=cv.getBoundingClientRect();let u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;if(CRT.on)[u,v]=curve(u,v);return{x:u*W,y:v*H}};
+const lp=e=>{const r=cv.getBoundingClientRect();let u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;if(CRT.on){u=(u-CRT.mx)/(1-2*CRT.mx);v=(v-CRT.my)/(1-2*CRT.my);[u,v]=curve(u,v)}return{x:u*W,y:v*H}};
 const inR=(p,b,pad=0)=>p&&p.x>=b.x-pad&&p.x<=b.x+b.w+pad&&p.y>=b.y-pad&&p.y<=b.y+b.h+pad;
 cv.addEventListener('pointerdown',e=>{cv.focus();const p=lp(e);tap=p;
   if(scene==='htp')for(const k of KEYB)if(inR(p,k,4)){ptrKey=k.k;held[k.k]=1;buf[k.k]=6;tap=null}});
@@ -259,25 +261,40 @@ function dFight(){X.drawImage(IMG.court,100,0,1335.7,1024,0,0,W,H);
 /* màn đánh nhau dùng đường quét và lưới mờ hơn để nhìn nhân vật rõ */
 const CRTP={curv:5.2,lines:460,bloom:.24,vig:.22,ca:.9,bright:1.1,scan:{menu:.32,fight:.18},mask:{menu:.16,fight:.1}};
 function curve(u,v){let x=u*2-1,y=v*2-1;const ox=Math.abs(y)/CRTP.curv,oy=Math.abs(x)/(CRTP.curv*.85);x+=x*ox*ox;y+=y*oy*oy;return[x*.5+.5,y*.5+.5]}
-const CRT={on:false,render(){}};
+const CRT={on:false,mx:0,my:0,render(){}};
+/* khung màn hình vẽ cùng lớp CRT nên cong theo đúng mép hình: viền vàng nổi khối (gờ trong tối, sống viền sáng, mép ngoài tối),
+   ánh sáng từ góc trên bên trái, bóng đổ mờ ra ngoài; phần ngoài khung trong suốt để thấy ảnh nền */
+const box=cv.parentNode,flat=()=>{CRT.on=false;cv.style.opacity='1';box.classList.add('flat')};
 try{
-  const o=document.createElement('canvas'),box=cv.parentNode;box.style.position='relative';
+  const o=document.createElement('canvas');
   o.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';o.setAttribute('aria-hidden','true');
-  const gl=o.getContext('webgl',{antialias:false,alpha:false});if(!gl)throw 0;
+  const gl=o.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:true});if(!gl)throw 0;
   const f=v=>v.toFixed(3);
   const vs='attribute vec2 a;varying vec2 uv;void main(){uv=a*.5+.5;uv.y=1.-uv.y;gl_Position=vec4(a,0,1);}';
-  const fs=`precision mediump float;uniform sampler2D t;uniform vec2 r;uniform float sc,mk;varying vec2 uv;
+  const fs=`precision mediump float;uniform sampler2D t;uniform vec2 r,M;uniform float sc,mk,T,S,R;varying vec2 uv;
 vec2 cv(vec2 p){p=p*2.-1.;vec2 o=abs(p.yx)/vec2(${f(CRTP.curv)},${f(CRTP.curv*.85)});p+=p*o*o;return p*.5+.5;}
 vec3 px(vec2 q){return texture2D(t,q).rgb;}
-void main(){vec2 q=cv(uv);if(q.x<0.||q.x>1.||q.y<0.||q.y>1.){gl_FragColor=vec4(0,0,0,1);return;}
+vec3 screen(vec2 q){
  float ca=${f(CRTP.ca)}/r.x;vec3 c=vec3(px(q+vec2(ca,0)).r,px(q).g,px(q-vec2(ca,0)).b);
  vec3 b=vec3(0);vec2 d=vec2(6.)/r;
  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)b+=px(q+vec2(float(i),float(j))*d);
  b/=9.;c+=${f(CRTP.bloom)}*max(b-.35,0.)*1.6;
  float s=sin(q.y*${f(CRTP.lines)}*3.14159)*.5+.5;c*=mix(1.-sc,1.,pow(s,.8));
  float m=mod(gl_FragCoord.x,3.);vec3 g=m<1.?vec3(1.,.7,.7):m<2.?vec3(.7,1.,.7):vec3(.7,.7,1.);c*=mix(vec3(1.),g,mk);
- float v=16.*q.x*q.y*(1.-q.x)*(1.-q.y);c*=pow(v,${f(CRTP.vig)});
- gl_FragColor=vec4(c*${f(CRTP.bright)},1.);}`;
+ float v=16.*q.x*q.y*(1.-q.x)*(1.-q.y);c*=pow(max(v,0.),${f(CRTP.vig)});
+ return c*${f(CRTP.bright)};}
+vec3 rim(float k,float lit){
+ vec3 c=k<.14?vec3(.267,.133,.125):k<.3?mix(vec3(.698,.549,.267),vec3(.933,.639,.145),(k-.14)/.16):k<.45?mix(vec3(.933,.639,.145),vec3(.937,.776,.208),(k-.3)/.15):
+   k<.6?mix(vec3(.937,.776,.208),vec3(.925,.937,.369),(k-.45)/.15):k<.86?mix(vec3(.925,.937,.369),vec3(.698,.549,.267),(k-.6)/.26):vec3(.267,.133,.125);
+ return c*(1.+.45*lit*(k<.5?-1.:1.));}
+void main(){vec2 u=(uv-M)/(1.-2.*M);vec2 q=cv(u);vec2 cs=r*(1.-2.*M);
+ vec2 qc=(q-.5)*cs,e=abs(qc)-(cs*.5-R);float d=length(max(e,0.))+min(max(e.x,e.y),0.)-R;
+ vec3 c=vec3(0);float a=1.;
+ if(d<1.5){c=screen(clamp(q,0.,1.));c*=mix(.45,1.,smoothstep(0.,T*.9,-d));}
+ if(d>0.){vec2 n=normalize(sign(qc)*max(e,0.)+1e-4);float lit=dot(n,normalize(vec2(-1.,-1.)));
+   vec3 bc=rim(clamp(d/T,0.,1.),lit);c=mix(c,bc,smoothstep(0.,1.5,d));
+   if(d>T){float k=(d-T)/S,sa=.65*pow(max(1.-k,0.),2.),w=smoothstep(0.,1.2,d-T);c=mix(bc,vec3(0),w);a=mix(1.,sa,w);}}
+ gl_FragColor=vec4(c*a,a);}`;
   const sh=(ty,src)=>{const x=gl.createShader(ty);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw 0;return x};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
   if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 0;gl.useProgram(pr);
@@ -285,14 +302,16 @@ void main(){vec2 q=cv(uv);if(q.x<0.||q.x>1.||q.y<0.||q.y>1.){gl_FragColor=vec4(0
   const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
   const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
   for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
-  const ur=gl.getUniformLocation(pr,'r'),us=gl.getUniformLocation(pr,'sc'),um=gl.getUniformLocation(pr,'mk');
+  const U={};for(const n of['r','M','sc','mk','T','S','R'])U[n]=gl.getUniformLocation(pr,n);
   box.appendChild(o);cv.style.opacity='0';CRT.on=true;
-  o.addEventListener('webglcontextlost',e=>{e.preventDefault();CRT.on=false;cv.style.opacity='1';o.remove()});
+  o.addEventListener('webglcontextlost',e=>{e.preventDefault();o.remove();flat()});
   CRT.render=()=>{if(!CRT.on)return;if(o.width!==cv.width||o.height!==cv.height){o.width=cv.width;o.height=cv.height}
-    const k=scene==='fight'?'fight':'menu';gl.viewport(0,0,o.width,o.height);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,cv);gl.uniform2f(ur,o.width,o.height);gl.uniform1f(us,CRTP.scan[k]);gl.uniform1f(um,CRTP.mask[k]);
+    const w=o.width,h=o.height,T=Math.max(5,Math.round(w*.016)),S=Math.max(6,Math.round(w*.018)),P=T+S+2;CRT.mx=P/w;CRT.my=P/h;
+    const k=scene==='fight'?'fight':'menu';gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,cv);
+    gl.uniform2f(U.r,w,h);gl.uniform2f(U.M,CRT.mx,CRT.my);gl.uniform1f(U.T,T);gl.uniform1f(U.S,S);gl.uniform1f(U.R,Math.round(w*.035));gl.uniform1f(U.sc,CRTP.scan[k]);gl.uniform1f(U.mk,CRTP.mask[k]);
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
-}catch(e){CRT.on=false;cv.style.opacity='1'}
+}catch(e){flat()}
 /* ================= VÒNG LẶP ================= */
 const toTitle=()=>{scene='title';tsel=0;M=null;PR=null};
 const toSelP=()=>{scene='selP';sel=0;selT=0;PR=null};
