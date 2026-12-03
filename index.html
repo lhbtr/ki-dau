@@ -6,16 +6,16 @@
 <title>Cốc Đầu Y2K (Copy)</title>
 <style>
 /* VOICE: arcade đối kháng cuối thập niên 90, gọn, không trang trí thừa
-   IDEA: một màn hình game retro tỉ lệ 1200x920, viền đen bo góc
+   IDEA: một màn hình game retro tỉ lệ 1200x920 trên nền đen, viền xám mảnh như vỏ TV CRT
    PICTURE: khung game chiếm gần hết khung nhìn
    COLOUR and TYPE: đúng bảng màu người dùng gửi; BitHigh, Tallreed, Bitcount Grid Single, Bitcount Prop Single
    LAYOUT: một khung game ở giữa, không có chữ nào ngoài khung */
-:root{color-scheme:light}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+:root{color-scheme:dark}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
-body{background:#f3f5f2;display:grid;place-items:center;min-height:100svh;overflow:hidden}
-.scr{--b:clamp(5px,.85vw,11px);--r:clamp(12px,2.3vw,30px);padding:var(--b);background:#000;border-radius:var(--r)}
+body{background:#000;display:grid;place-items:center;min-height:100svh;overflow:hidden}
+.scr{--b:clamp(5px,.85vw,11px);--r:clamp(12px,2.3vw,30px);padding:var(--b);background:#000;border-radius:var(--r);box-shadow:0 0 0 2px #5c5c5c}
 .in{width:min(calc(100vw - 48px),calc((100svh - 48px)*1200/920));aspect-ratio:1200/920;border-radius:max(4px,calc(var(--r) - var(--b)));overflow:hidden;background:#000}
 canvas{display:block;width:100%;height:100%;outline:none;background:#000}
 </style>
