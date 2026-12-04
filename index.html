@@ -2,14 +2,20 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#020011">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>DANCHOI</title>
 <style>
 /* VOICE: arcade đối kháng cuối thập niên 90, gọn, không trang trí thừa
    IDEA: màn hình CRT cong, viền vàng nổi khối, đặt trên ảnh nền sân bóng đêm
    PICTURE: khung game chiếm gần hết khung nhìn
    COLOUR and TYPE: đúng bảng màu người dùng gửi; BitHigh, Tallreed, Bitcount Grid Single, Bitcount Prop Single
-   LAYOUT: một khung game ở giữa, không có chữ nào ngoài khung */
+   LAYOUT: máy tính: khung game ở giữa, chữ hướng dẫn và phím bên phải; điện thoại, iPad: khung game kèm d-pad, nút cốc, chữ MOVE/HIT và dòng gợi ý theo 4 bố cục thiết kế */
 :root{color-scheme:dark}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -18,18 +24,32 @@ body{background:#020011 url(assets/game_bg.png) center/cover no-repeat;image-ren
 .in{position:relative;width:min(calc(100vw - 32px),calc((100svh - 32px)*1200/920));aspect-ratio:1200/920}
 /* khi máy không chạy được hiệu ứng CRT: khung vàng phẳng */
 .in.flat{border:4px solid #efc635;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.6)}
-canvas{display:block;width:100%;height:100%;outline:none}
+.in canvas{display:block;width:100%;height:100%;outline:none}
 #g{background:#000}
+/* máy tính: chữ hướng dẫn + phím bên phải khung game */
+#side{position:fixed;top:0;pointer-events:none}
+/* điện thoại, iPad: bảng điều khiển cảm ứng */
+#tc{display:none}
+body.touch{display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.touch .in{position:fixed}
+body.touch #tc{display:block}
+body.touch #side{display:none}
+#tc canvas{position:fixed;pointer-events:none}
+#tc .z{position:fixed;touch-action:none;-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
-<div class="in"><canvas id="g" tabindex="0" aria-label="Game Kí Đầu Thằng Opps: mũi tên để di chuyển, mũi tên xuống để né, Space để cốc, Enter để chọn"></canvas></div>
+<div class="in"><canvas id="g" tabindex="0" aria-label="Game Kí Đầu Thằng Opps: mũi tên để di chuyển, mũi tên xuống để né, Space để cốc và để chọn"></canvas></div>
+<canvas id="side" aria-hidden="true"></canvas>
+<div id="tc" aria-hidden="true"><div class="z" id="zl"></div><div class="z" id="zr"></div><canvas id="dp"></canvas><canvas id="bt"></canvas><canvas id="lm"></canvas><canvas id="lh"></canvas><canvas id="hn"></canvas></div>
 <script>
 {
 'use strict';
 const W=1200,H=920,GROUND=801,XL=90,XR=1110;
-const cv=document.getElementById('g'),X=cv.getContext('2d');
-let K=1;
+const cv=document.getElementById('g');
+let X=cv.getContext('2d'),K=1;
+/* vẽ tạm lên canvas khác (bảng điều khiển, chữ bên phải) bằng cùng các hàm chữ pixel */
+function on(ctx,k,fn){const a=X,b=K;X=ctx;K=k;try{fn()}finally{X=a;K=b}}
 function fit(){const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}K=cv.width/W}
 const ro=new ResizeObserver(fit);ro.observe(cv);fit();
 
@@ -85,8 +105,9 @@ const lp=e=>{const r=cv.getBoundingClientRect();let u=(e.clientX-r.left)/r.width
 const inR=(p,b,pad=0)=>p&&p.x>=b.x-pad&&p.x<=b.x+b.w+pad&&p.y>=b.y-pad&&p.y<=b.y+b.h+pad;
 cv.addEventListener('pointerdown',e=>{au();cv.focus();const p=lp(e);tap=p;
   if(scene==='htp')for(const k of KEYB)if(inR(p,k,4)){ptrKey=k.k;held[k.k]=1;buf[k.k]=6;tap=null}});
-const ptrUp=()=>{if(ptrKey){held[ptrKey]=0;ptrKey=null}};
+const ptrUp=()=>{au();if(ptrKey){held[ptrKey]=0;ptrKey=null}};
 addEventListener('pointerup',ptrUp);addEventListener('pointercancel',ptrUp);
+addEventListener('touchend',()=>au(),{passive:true});
 const hit=k=>{if(buf[k]>0){buf[k]=0;return true}return false};
 const ok=()=>hit('Enter')||hit('Space');
 
@@ -116,12 +137,12 @@ const SFX={
   lose:()=>[392,330,262,196].forEach((n,i)=>tone(n,.22,'triangle',.22,0,i*.17))};
 const sfx=n=>{if(AC&&AC.state==='running')try{SFX[n]()}catch(e){}};
 /* ================= MÀN HÌNH ================= */
-let scene='title',tsel=0,sel=0,osel=0,P=FT.td,M=null,PR=null,selT=0,GT=0;
+let scene='title',tsel=0,sel=0,osel=0,P=FT.td,M=null,PR=null,selT=0,GT=0,TT=0;
 const PB=[{x:164.5,y:183,w:340,h:487},{x:695.5,y:183,w:340,h:487}];
 const OB=[0,1,2,3].map(i=>({x:72.5+i*270,y:183,w:245,h:487}));
-const BACK={x:140,y:812,w:100,h:42},CONT={x:1000,y:812,w:130,h:42},RB={x:330,y:770,w:540,h:100};
-/* menu đầu: mục đang chọn to (ô 4.91), mục còn lại nhỏ (ô 3), khối menu giữ nguyên từ y=614 */
-function menuRows(){let t=614;return['START GAME','HOW TO PLAY'].map((s,i)=>{const on=i===tsel,u=on?4.91:3,r={s,u,t,on,box:{x:330,y:t-10,w:540,h:11*u+20}};t+=11*u+27;return r})}
+const BACK={x:140,y:812,w:100,h:42},CONT={x:1000,y:812,w:130,h:42},RB={x:330,y:745,w:540,h:125};
+/* menu đầu: mục đang chọn to, mục còn lại nhỏ; HOW TO PLAY (PC) dài hơn nên dùng ô nhỏ hơn (chọn: 3.1 ≈ bề ngang START GAME khi chọn; không chọn: 2) để luôn trông nhỏ hơn START GAME */
+function menuRows(){let t=614;return[['START GAME',4.91,3],['HOW TO PLAY (PC)',3.1,2]].map(([s,a,b],i)=>{const on=i===tsel,u=on?a:b,r={s,u,t,on,box:{x:330,y:t-10,w:540,h:11*u+20}};t+=11*u+27;return r})}
 const PAN={x:67,y:79,w:704.5,h:540.5,r:15};
 /* khung chọn: idle (F1→F2) 2 vòng rồi nhảy 1 lần (F1→F5 lên-xuống kèm bụi F11→F1), lặp lại */
 const IDLE2=1600,PJT=640,PJH=80;
@@ -142,10 +163,12 @@ const upTri=(cx,col)=>tri([cx-19.5,773,cx,752,cx+19.5,773],col);
 function guide(){txt('use arrow keys to navigate',600,92,24,C.wht,'center');txt('space to select',600,120.5,24,C.wht,'center')}
 const back=()=>txt('back',148.5,844,35,C.yel,'left');
 
-function cursor(top,u,tx){const h=37*u/4.91,w=23*u/4.91,g=40*u/4.91,cy=top+5.5*u,ax=tx-g;tri([ax-w,cy-h/2,ax,cy,ax-w,cy+h/2],C.red)}
+function cursor(top,u,tx){const h=37,w=23,g=40,cy=top+5.5*u,ax=tx-g;tri([ax-w,cy-h/2,ax,cy,ax-w,cy+h/2],C.red)}
 function dTitle(){X.drawImage(IMG.title_bg,0,0,W,H);X.drawImage(IMG.halo,80,120);X.drawImage(IMG.logo,99,139,1010,238);
   menuRows().forEach(r=>{const tx=600-bhW(r.s)*r.u/2;bh(r.s,tx,r.t,r.u,C.wht,0);if(r.on)cursor(r.t,r.u,tx)});
-  txt('dec 2026',600,825,24,C.wht,'center','BCProp');txt('something big is coming',600,848,24,C.wht,'center','BCProp')}
+  txt('dec 2026',600,825,24,C.wht,'center','BCProp');txt('something big is coming',600,848,24,C.wht,'center','BCProp');
+  /* khung đen + 2 dòng hướng dẫn (như màn chọn nhân vật) chớp tắt 3 lần kiểu CRT cũ (sáng 0.6s, tắt 0.25s) rồi tắt hẳn */
+  if(TT<2300&&TT%850<600){X.fillStyle=C.blk;X.fillRect(421,464,358,76);txt('use arrows to navigate',600,493,24,C.wht,'center');txt('space to select',600,521.5,24,C.wht,'center')}}
 function dSelP(){guide();const cs=[FT.td,FT.ap];
   PB.forEach((b,i)=>{portrait(b,cs[i],i===sel,212);frame(b,i===sel);bh(cs[i].name,b.x+b.w/2,693.5,2.78,C.wht,.5)});
   upTri(PB[sel].x+PB[sel].w/2,C.red);bh('SELECT PLAYER',600,792,4.91,C.wht,.5);back()}
@@ -157,6 +180,7 @@ function dSelO(){guide();
 /* khung tập là một góc nhìn thu nhỏ của sân đấu: x_khung = 139.7 + 0.8009·x, y_khung = -118.6 + 0.8009·y */
 const KEYB=[{k:'ArrowUp',x:1069.6,y:577,w:23.6,h:23.5,g:'u'},{k:'ArrowLeft',x:1043.8,y:604,w:23.6,h:23.5,g:'l'},{k:'ArrowDown',x:1069.6,y:604,w:23.6,h:23.5,g:'d'},
   {k:'ArrowRight',x:1095.6,y:604,w:23.6,h:23.5,g:'r'},{k:'Space',x:865.8,y:604,w:150.6,h:23.5,g:''}];
+const HTPL=['arrow keys to navigate','down arrow to dodge','space to hit'];
 const ARW=['...#...','..###..','.#####.','#######','..###..','..###..'];
 function glyphAt(g,i,j){if(g==='u')return ARW[j][i]==='#';if(g==='d')return ARW[5-j][i]==='#';if(g==='l')return ARW[i][j]==='#';return ARW[5-i][j]==='#'}
 /* phím pixel: viền vàng vát góc, mặt đen, gờ dưới vàng đậm; ấn xuống thì mặt sáng vàng và lún 1 ô */
@@ -169,7 +193,7 @@ function startPractice(){PR=mkF(FT.td,355,1);PR.lo=40;PR.hi=680;scene='htp'}
 function dHtp(){const p=PAN;X.save();X.beginPath();X.roundRect(p.x,p.y,p.w,p.h,p.r);X.clip();
   X.translate(139.7,-118.6);X.scale(.8009,.8009);X.drawImage(IMG.court,-89.84,0,1379.9,920);
   if(PR.dust)drawDust(PR);drawF(PR);X.restore();
-  ['arrow keys to navigate','down arrow to dodge','space to hit'].forEach((s,i)=>tr(s,814,117+i*47,3.16,C.wht));
+  HTPL.forEach((s,i)=>tr(s,814,117+i*47,3.16,C.wht));
   KEYB.forEach(key);bh('HOW TO PLAY',600,792,4.91,C.wht,.5);back();txt('continue',1120.5,844,35,C.yel,'right')}
 
 /* ================= TRẬN ĐẤU ================= */
@@ -274,7 +298,10 @@ function hud(){const p=M.p,o=M.o;bar(40,p,-1);bar(690,o,1);
   bh(p.c.name,488,100,2.78,nameCol,1,C.blk);bh(o.c.name,705,100,2.78,nameCol,0,C.blk)}
 const mid=n=>{const i=IMG[n],s=3;X.drawImage(i,600-i.width*s/2,440-i.height*s/2,i.width*s,i.height*s)};
 function restart(){const u=4.91,tx=600-bhW('RESTART')*u/2,ax=tx-40;
-  bh('RESTART',tx,792,u,C.wht,0,C.blk);tri([ax-27,794,ax+5,819,ax-27,844],C.blk);tri([ax-23,800.5,ax,819,ax-23,837.5],C.red)}
+  bh('RESTART',tx,765,u,C.wht,0,C.blk);tri([ax-27,767,ax+5,792,ax-27,817],C.blk);tri([ax-23,773.5,ax,792,ax-23,810.5],C.red);
+  /* chữ nhỏ cỡ chữ hướng dẫn màn chọn nhân vật, viền đen như chữ RESTART để đọc được trên nền sân */
+  const s='press space to restart';X.font='500 24px BCGrid, monospace';X.textAlign='center';X.textBaseline='alphabetic';
+  X.lineJoin='round';X.lineWidth=5;X.strokeStyle=C.blk;X.strokeText(s,600,851);X.fillStyle=C.wht;X.fillText(s,600,851)}
 function dFight(){X.drawImage(IMG.court,100,0,1335.7,1024,0,0,W,H);
   const fs=M.o.st==='bonk'&&M.p.st!=='bonk'?[M.p,M.o]:[M.o,M.p];
   for(const f of fs)if(f.dust)drawDust(f);
@@ -337,10 +364,114 @@ void main(){vec2 u=(uv-M)/(1.-2.*M);vec2 q=cv(u);vec2 cs=r*(1.-2.*M);
     gl.uniform2f(U.r,w,h);gl.uniform2f(U.M,CRT.mx,CRT.my);gl.uniform1f(U.T,T);gl.uniform1f(U.S,S);gl.uniform1f(U.R,Math.round(w*.035));gl.uniform1f(U.sc,CRTP.scan[k]);gl.uniform1f(U.mk,CRTP.mask[k]);
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
 }catch(e){flat()}
+/* ================= MÁY TÍNH: chữ và phím của HOW TO PLAY đặt bên phải khung game ================= */
+/* theo ảnh thiết kế: chữ bắt đầu ngay sát mép phải khung, đỉnh chữ ở 24% chiều cao khung, đáy cụm phím ở 84%,
+   cụm phím căn giữa dưới khối chữ; khung hẹp thì thu nhỏ cho vừa, quá hẹp thì ẩn */
+const SC=document.getElementById('side'),SP={ok:false,sig:''};
+const PKEYS=[{k:'ArrowUp',g:'u',i:104,j:0,cw:12},{k:'ArrowLeft',g:'l',i:91,j:14,cw:12},{k:'ArrowDown',g:'d',i:104,j:14,cw:12},
+  {k:'ArrowRight',g:'r',i:117,j:14,cw:12},{k:'Space',g:'',i:0,j:14,cw:77}];
+function sLayout(){const R=box.getBoundingClientRect(),vw=innerWidth,vh=innerHeight,d=Math.min(devicePixelRatio||1,3),x0=Math.round(R.right),w=vw-x0;
+  const gap=R.width*.006;let c=Math.min(R.width*.00277,(w-gap-16)/99);
+  if(c<1.5||R.width<300){SC.style.display='none';SP.ok=false;return}
+  if(c*d>=2)c=Math.floor(c*d)/d;let kc=.698*c;if(kc*d>=2)kc=Math.round(kc*d)/d;
+  SC.style.display='';SC.style.left=x0+'px';SC.style.width=w+'px';SC.style.height=vh+'px';SC.width=Math.max(1,Math.round(w*d));SC.height=Math.max(1,Math.round(vh*d));
+  Object.assign(SP,{ok:true,d,c,kc,tx:Math.round(gap*d)/d,ty:R.top+.242*R.height,kb:R.top+.844*R.height,sig:''});sRender()}
+function sRender(){if(!SP.ok)return;const sig=PKEYS.map(k=>held[k.k]?1:0).join('');if(sig===SP.sig)return;SP.sig=sig;
+  const x=SC.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,SC.width,SC.height);x.setTransform(SP.d,0,0,SP.d,0,0);x.imageSmoothingEnabled=false;
+  on(x,SP.d,()=>{const c=SP.c,kc=SP.kc,bl=Math.round((SP.ty+9*c)*SP.d)/SP.d,bx=SP.tx+(99*c-129*kc)/2,by=Math.round((SP.kb-26*kc)*SP.d)/SP.d;
+    HTPL.forEach((s,i)=>tr(s,SP.tx,bl+Math.round(14.87*i)*c,c,C.wht));
+    PKEYS.forEach(k=>key({k:k.k,g:k.g,x:bx+k.i*kc,y:by+k.j*kc,w:k.cw*kc,h:12*kc}))})}
+
+/* ================= ĐIỆN THOẠI, iPAD: bảng điều khiển cảm ứng ================= */
+/* 4 bố cục đo từ ảnh thiết kế (đơn vị pt của iPhone 16 và iPad Air 11"):
+   crt [trái, đỉnh, rộng] của khung game; dp [tâm x, tâm y, rộng] d-pad; bt [tâm x, tâm y, rộng khung] nút cốc;
+   lt đỉnh chữ MOVE/HIT; hint [tỉ lệ, đỉnh] dòng gợi ý (cỡ gốc theo iPad ngang);
+   bg (máy dọc) [độ dời xuống của ảnh nền, hàng ảnh nền dùng để lấp khoảng trống phía trên] như ảnh thiết kế: rổ bóng nằm ngay trên khung game.
+   Máy khác kích thước: thu phóng cả bố cục, cụm trái bám mép trái, cụm phải bám mép phải, phần thừa chia theo tỉ lệ của thiết kế */
+const TL={
+  pp:{W:393,H:852,crt:[12,162,369],dp:[101,576,154],bt:[303.5,580.5,151],lt:460,hint:[.72,672],bg:[96,516]},
+  pl:{W:852,H:393,crt:[230.5,23,391],dp:[137,245,172],bt:[704.5,252.5,163],lt:121,hint:[.6,328]},
+  tp:{W:820,H:1180,crt:[24,119,772],dp:[173,839,172],bt:[653.5,846.5,163],lt:715,hint:[1,947],bg:[78,812]},
+  tl:{W:1180,H:820,crt:[210,109,760],dp:[123,492,172],bt:[1042.5,501.5,163],lt:368,hint:[1,697]}};
+/* dòng gợi ý cỡ gốc: 2 d-pad nhỏ (chéo trái, chéo phải) rộng 73, cách 15, chữ cách 24, Bitcount 23.6px, chân chữ cách đỉnh 31 */
+const HI={iw:73,ih:68,g1:15,g2:24,fs:23.6,base:31,txt:'jump overhead the opp'};
+const mq=matchMedia('(hover: none) and (pointer: coarse)');
+let TOUCH=mq.matches,READY=false;
+const $=id=>document.getElementById(id),ZL=$('zl'),ZR=$('zr'),DP=$('dp'),BT=$('bt'),LM=$('lm'),LH=$('lh'),HN=$('hn');
+const TU={ok:false,dpk:-1,btf:-1};
+const ip=document.createElement('div');ip.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.appendChild(ip);
+function insets(){const s=getComputedStyle(ip);return{t:parseFloat(s.paddingTop)||0,b:parseFloat(s.paddingBottom)||0}}
+function place(c,x,y,w,h,d){x=Math.round(x*d)/d;y=Math.round(y*d)/d;const s=c.style;s.left=x+'px';s.top=y+'px';s.width=w+'px';s.height=h+'px';
+  const a=Math.max(1,Math.round(w*d)),b=Math.max(1,Math.round(h*d));if(c.width!==a||c.height!==b){c.width=a;c.height=b}
+  const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,a,b);return g}
+const zone=(z,x,y,w,h)=>Object.assign(z.style,{left:x+'px',top:y+'px',width:Math.max(0,w)+'px',height:Math.max(0,h)+'px'});
+function tLayout(){const vw=innerWidth,vh=innerHeight,ins=insets(),land=vw>vh,L=TL[(Math.min(vw,vh)>=600?'t':'p')+(land?'l':'p')],d=Math.min(devicePixelRatio||1,3);
+  const ch=L.crt[2]*920/1200,dh=L.dp[2]*107/115,[hk,ht]=L.hint;
+  const by0=Math.min(L.crt[1],L.lt-2),by1=Math.max(L.crt[1]+ch,L.dp[1]+dh/2,L.bt[1]+L.bt[2]/2,ht+HI.ih*hk);
+  const s=Math.min(vw/L.W,(vh-ins.t-ins.b-12)/(by1-by0),1.6),g0=by0,g1=L.H-by1,free=vh-(by1-by0)*s;
+  const oy=Math.max(ins.t+6,Math.min(vh-ins.b-6-(by1-by0)*s,free*g0/(g0+g1)));
+  const Y=v=>oy+(v-by0)*s,XC=v=>vw/2+(v-L.W/2)*s,AL=land?v=>v*s:XC,AR=land?v=>vw-(L.W-v)*s:XC;
+  /* khung game */
+  const cx=XC(L.crt[0]),cy=Y(L.crt[1]),cw=L.crt[2]*s;Object.assign(box.style,{left:cx+'px',top:cy+'px',width:cw+'px'});
+  /* ảnh nền: máy ngang giữ như máy tính; máy dọc dời xuống theo khung game và lấp phần trên bằng một đoạn bậc thang của chính ảnh */
+  if(L.bg){const q=Math.max(vw/1536,vh/1024),r=q/Math.max(L.W/1536,L.H/1024),bw=1536*q,bh=1024*q,x=(vw-bw)/2;
+    const top=cy-(L.crt[1]-L.bg[0])*r,pt=top-(L.bg[0]+L.bg[1])*r,u='url(assets/game_bg.png) ';
+    document.body.style.background=u+x+'px '+top+'px/'+bw+'px '+bh+'px no-repeat,'+u+x+'px '+pt+'px/'+bw+'px '+bh+'px no-repeat,#020011'}
+  else document.body.style.background='';
+  /* d-pad, nút cốc */
+  const dw=L.dp[2]*s;TU.dp={cx:AL(L.dp[0]),cy:Y(L.dp[1]),w:dw,h:dw*107/115};
+  const bw=L.bt[2]*s;TU.bt={cx:AR(L.bt[0]),cy:Y(L.bt[1]),w:bw};
+  TU.dctx=place(DP,TU.dp.cx-dw/2,TU.dp.cy-TU.dp.h/2,dw,TU.dp.h,d);TU.bctx=place(BT,TU.bt.cx-bw/2,TU.bt.cy-bw/2,bw,bw,d);TU.dpk=TU.btf=-1;
+  /* chữ MOVE / HIT tô như tên nhân vật lúc đánh: vàng trên, cam dưới, viền đen */
+  const u=Math.max(1,Math.round(2*s*d))/d;
+  for(const[c,t,x0]of[[LM,'MOVE',TU.dp.cx],[LH,'HIT',TU.bt.cx]]){const tw=bhW(t)*u,g=place(c,x0-tw/2-u,Y(L.lt)-u,tw+2*u,13*u,d);
+    g.setTransform(d,0,0,d,0,0);g.imageSmoothingEnabled=false;on(g,d,()=>bh(t,u,u,u,nameCol,0,C.blk))}
+  /* dòng gợi ý: ↖ ↗ jump overhead the opp */
+  const k=hk*s,hx=land?XC(L.crt[0]+L.crt[2]/2):vw/2,f='500 '+(HI.fs*k).toFixed(2)+'px BCGrid, monospace';
+  const m=HN.getContext('2d');m.font=f;const tw=m.measureText(HI.txt).width,hw=(2*HI.iw+HI.g1+HI.g2)*k+tw,hh=HI.ih*k;
+  const g=place(HN,hx-hw/2,Y(ht),hw+2,hh,d);g.setTransform(d,0,0,d,0,0);g.imageSmoothingEnabled=false;
+  g.drawImage(IMG.dpad,2*115,4*107,115,107,0,0,HI.iw*k,hh);g.drawImage(IMG.dpad,2*115,5*107,115,107,(HI.iw+HI.g1)*k,0,HI.iw*k,hh);
+  g.font=f;g.fillStyle=C.wht;g.textBaseline='alphabetic';g.textAlign='left';g.fillText(HI.txt,(2*HI.iw+HI.g1+HI.g2)*k,HI.base*k);
+  /* vùng chạm: rộng hơn hình nút cho dễ bấm (máy ngang: hai bên khung game; máy dọc: nửa trái/phải phía dưới khung game) */
+  if(land){zone(ZL,0,0,cx,vh);zone(ZR,cx+cw,0,vw-cx-cw,vh)}
+  else{const yb=cy+cw*920/1200;zone(ZL,0,yb,vw/2,vh-yb);zone(ZR,vw/2,yb,vw/2,vh-yb)}
+  TU.ok=true;tRender(performance.now())}
+/* d-pad: 6 hướng như sprite sheet (lên, xuống, trái, phải, chéo trái lên, chéo phải lên); chéo xuống tính là xuống (né) */
+const DK={up:['ArrowUp'],down:['ArrowDown'],left:['ArrowLeft'],right:['ArrowRight'],ul:['ArrowUp','ArrowLeft'],ur:['ArrowUp','ArrowRight']};
+const DROW={up:0,down:1,left:2,right:3,ul:4,ur:5};
+const dps={dir:null,shown:'up',ph:'idle',t0:0,id:null},bts={ph:'idle',t0:0,id:null};
+function dirAt(e){const D=TU.dp,dx=e.clientX-D.cx,dy=D.cy-e.clientY;if(Math.hypot(dx,dy)<D.w*.12)return null;
+  let a=Math.atan2(dy,dx)*180/Math.PI;if(a<0)a+=360;return a<22.5||a>=315?'right':a<67.5?'ur':a<112.5?'up':a<157.5?'ul':a<225?'left':'down'}
+function setDir(n){if(n===dps.dir)return;const a=dps.dir?DK[dps.dir]:[],b=n?DK[n]:[];
+  for(const k of a)if(!b.includes(k))held[k]=0;for(const k of b)if(!a.includes(k)){held[k]=1;buf[k]=6}
+  if(n){dps.shown=n;dps.ph='press'}else if(dps.dir)dps.ph='rel';dps.t0=performance.now();dps.dir=n}
+ZL.addEventListener('pointerdown',e=>{e.preventDefault();au();if(dps.id!==null)return;dps.id=e.pointerId;try{ZL.setPointerCapture(e.pointerId)}catch(_){}setDir(dirAt(e))});
+ZL.addEventListener('pointermove',e=>{if(e.pointerId===dps.id)setDir(dirAt(e))});
+const dpEnd=e=>{if(e.pointerId===dps.id){dps.id=null;setDir(null)}};
+for(const n of['pointerup','pointercancel','lostpointercapture'])ZL.addEventListener(n,dpEnd);
+ZR.addEventListener('pointerdown',e=>{e.preventDefault();au();if(bts.id!==null)return;bts.id=e.pointerId;try{ZR.setPointerCapture(e.pointerId)}catch(_){}
+  held.Space=1;buf.Space=6;bts.ph='press';bts.t0=performance.now()});
+const btEnd=e=>{if(e.pointerId===bts.id){bts.id=null;held.Space=0;bts.ph='rel';bts.t0=performance.now()}};
+for(const n of['pointerup','pointercancel','lostpointercapture'])ZR.addEventListener(n,btEnd);
+for(const z of[ZL,ZR])z.addEventListener('contextmenu',e=>e.preventDefault());
+/* khung hình: d-pad nhấn nửa 60ms rồi nhấn hẳn, thả thì nảy 90ms; nút cốc 1 → 2 (giữ), thả 4 → 5 → 0 */
+function tRender(now){if(!TU.ok)return;
+  let r=0,c=0;if(dps.ph==='press'){r=DROW[dps.shown];c=now-dps.t0<60?1:2}else if(dps.ph==='rel'){if(now-dps.t0<90){r=DROW[dps.shown];c=3}else dps.ph='idle'}
+  const k=r*4+c;if(k!==TU.dpk){TU.dpk=k;const g=TU.dctx;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,DP.width,DP.height);g.imageSmoothingEnabled=false;g.drawImage(IMG.dpad,c*115,r*107,115,107,0,0,DP.width,DP.height)}
+  let f=0;if(bts.ph==='press')f=now-bts.t0<45?1:2;else if(bts.ph==='rel'){const t=now-bts.t0;f=t<55?4:t<125?5:0;if(t>=125)bts.ph='idle'}
+  if(f!==TU.btf){TU.btf=f;const g=TU.bctx;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,BT.width,BT.height);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(IMG.btn,f*256,0,256,256,0,0,BT.width,BT.height)}}
+/* đổi giữa máy tính và màn hình cảm ứng; chạm vào màn hình thì chuyển sang bảng điều khiển cảm ứng */
+function setMode(){document.body.classList.toggle('touch',TOUCH);if(!TOUCH){box.style.left=box.style.top=box.style.width='';document.body.style.background='';TU.ok=false}relayout()}
+function relayout(){if(!READY)return;if(TOUCH)tLayout();else sLayout()}
+let rq=0;const later=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;relayout()})};
+addEventListener('resize',later);addEventListener('orientationchange',()=>setTimeout(relayout,250));if(window.visualViewport)visualViewport.addEventListener('resize',later);
+if(mq.addEventListener)mq.addEventListener('change',e=>{TOUCH=e.matches;setMode()});
+addEventListener('touchstart',()=>{if(!TOUCH){TOUCH=true;setMode()}},{passive:true});
+
 /* ================= VÒNG LẶP ================= */
-const toTitle=()=>{scene='title';tsel=0;M=null;PR=null};
+const toTitle=()=>{scene='title';tsel=0;M=null;PR=null;TT=0};
 const toSelP=()=>{scene='selP';sel=0;selT=0;PR=null};
-function step(dt){const t=tap;tap=null;GT+=dt;selT+=dt;
+function step(dt){const t=tap;tap=null;GT+=dt;selT+=dt;TT+=dt;
   if(scene==='title'){const was=tsel;if(hit('ArrowUp'))tsel=0;if(hit('ArrowDown'))tsel=1;
     let g=ok();menuRows().forEach((r,i)=>{if(inR(t,r.box)){if(tsel===i)g=true;else tsel=i}});if(tsel!==was)sfx('move');
     if(g){sfx('ok');if(tsel===0)toSelP();else startPractice()}}
@@ -358,9 +489,10 @@ function step(dt){const t=tap;tap=null;GT+=dt;selT+=dt;
 const DR={title:dTitle,htp:dHtp,selP:dSelP,selO:dSelO,fight:dFight};
 function draw(){X.setTransform(K,0,0,K,0,0);X.imageSmoothingEnabled=false;X.fillStyle='#000';X.fillRect(0,0,W,H);DR[scene]()}
 let last=0,acc=0;const DT=1000/60;
-function loop(now){acc+=Math.min(200,now-last);last=now;while(acc>=DT){step(DT);acc-=DT}draw();CRT.render();requestAnimationFrame(loop)}
-Promise.all([...['court','td','ap','ch','title_bg','logo','halo','fight','win','ko','digits','vs','star','star2'].map(loadImg),...FF.map(f=>f.load().catch(()=>0))]).then(()=>{
-  for(const k of['td','ap','ch'])WHT[k]=whiten(IMG[k]);cv.focus();last=performance.now();requestAnimationFrame(loop)});
+function loop(now){acc+=Math.min(200,now-last);last=now;while(acc>=DT){step(DT);acc-=DT}draw();CRT.render();
+  if(TOUCH)tRender(now);else sRender();requestAnimationFrame(loop)}
+Promise.all([...['court','td','ap','ch','title_bg','logo','halo','fight','win','ko','digits','vs','star','star2','dpad','btn'].map(loadImg),...FF.map(f=>f.load().catch(()=>0))]).then(()=>{
+  for(const k of['td','ap','ch'])WHT[k]=whiten(IMG[k]);READY=true;setMode();if(!TOUCH)cv.focus();last=performance.now();requestAnimationFrame(loop)});
 }
 </script>
 </body>
