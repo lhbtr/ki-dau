@@ -140,9 +140,9 @@ const sfx=n=>{if(AC&&AC.state==='running')try{SFX[n]()}catch(e){}};
 let scene='title',tsel=0,sel=0,osel=0,P=FT.td,M=null,PR=null,selT=0,GT=0,TT=0;
 const PB=[{x:164.5,y:183,w:340,h:487},{x:695.5,y:183,w:340,h:487}];
 const OB=[0,1,2,3].map(i=>({x:72.5+i*270,y:183,w:245,h:487}));
-const BACK={x:140,y:812,w:100,h:42},CONT={x:1000,y:812,w:130,h:42},RB={x:330,y:770,w:540,h:100};
-/* menu đầu: mục đang chọn to (ô 4.91), mục còn lại nhỏ (ô 3), khối menu giữ nguyên từ y=614 */
-function menuRows(){let t=614;return['START GAME','HOW TO PLAY (PC)'].map((s,i)=>{const on=i===tsel,u=on?4.91:3,r={s,u,t,on,box:{x:330,y:t-10,w:540,h:11*u+20}};t+=11*u+27;return r})}
+const BACK={x:140,y:812,w:100,h:42},CONT={x:1000,y:812,w:130,h:42},RB={x:330,y:745,w:540,h:125};
+/* menu đầu: mục đang chọn to, mục còn lại nhỏ; HOW TO PLAY (PC) dài hơn nên dùng ô nhỏ hơn (chọn: 3.1 ≈ bề ngang START GAME khi chọn; không chọn: 2) để luôn trông nhỏ hơn START GAME */
+function menuRows(){let t=614;return[['START GAME',4.91,3],['HOW TO PLAY (PC)',3.1,2]].map(([s,a,b],i)=>{const on=i===tsel,u=on?a:b,r={s,u,t,on,box:{x:330,y:t-10,w:540,h:11*u+20}};t+=11*u+27;return r})}
 const PAN={x:67,y:79,w:704.5,h:540.5,r:15};
 /* khung chọn: idle (F1→F2) 2 vòng rồi nhảy 1 lần (F1→F5 lên-xuống kèm bụi F11→F1), lặp lại */
 const IDLE2=1600,PJT=640,PJH=80;
@@ -163,15 +163,12 @@ const upTri=(cx,col)=>tri([cx-19.5,773,cx,752,cx+19.5,773],col);
 function guide(){txt('use arrow keys to navigate',600,92,24,C.wht,'center');txt('space to select',600,120.5,24,C.wht,'center')}
 const back=()=>txt('back',148.5,844,35,C.yel,'left');
 
-function cursor(top,u,tx){const h=37*u/4.91,w=23*u/4.91,g=40*u/4.91,cy=top+5.5*u,ax=tx-g;tri([ax-w,cy-h/2,ax,cy,ax-w,cy+h/2],C.red)}
+function cursor(top,u,tx){const h=37,w=23,g=40,cy=top+5.5*u,ax=tx-g;tri([ax-w,cy-h/2,ax,cy,ax-w,cy+h/2],C.red)}
 function dTitle(){X.drawImage(IMG.title_bg,0,0,W,H);X.drawImage(IMG.halo,80,120);X.drawImage(IMG.logo,99,139,1010,238);
   menuRows().forEach(r=>{const tx=600-bhW(r.s)*r.u/2;bh(r.s,tx,r.t,r.u,C.wht,0);if(r.on)cursor(r.t,r.u,tx)});
   txt('dec 2026',600,825,24,C.wht,'center','BCProp');txt('something big is coming',600,848,24,C.wht,'center','BCProp');
-  /* chữ nhắc chớp tắt kiểu CRT cũ: sáng 0.9s, mờ dần về đen, tắt, rồi sáng lại */
-  const p=TT%1600,a=p<900?1:p<1050?1-(p-900)/150:p<1450?0:(p-1450)/150;
-  if(a>0){X.globalAlpha=a;txt('use arrows to navigate',600,508,24,C.wht,'center');X.globalAlpha=1}
-  /* vào màn mở đầu: hiện dần từ màn đen */
-  if(TT<600){const f=1-TT/600;X.fillStyle='rgba(0,0,0,'+(f*f).toFixed(3)+')';X.fillRect(0,0,W,H)}}
+  /* khung đen + 2 dòng hướng dẫn (như màn chọn nhân vật) chớp tắt 3 lần kiểu CRT cũ (sáng 0.6s, tắt 0.25s) rồi tắt hẳn */
+  if(TT<2300&&TT%850<600){X.fillStyle=C.blk;X.fillRect(421,464,358,76);txt('use arrows to navigate',600,493,24,C.wht,'center');txt('space to select',600,521.5,24,C.wht,'center')}}
 function dSelP(){guide();const cs=[FT.td,FT.ap];
   PB.forEach((b,i)=>{portrait(b,cs[i],i===sel,212);frame(b,i===sel);bh(cs[i].name,b.x+b.w/2,693.5,2.78,C.wht,.5)});
   upTri(PB[sel].x+PB[sel].w/2,C.red);bh('SELECT PLAYER',600,792,4.91,C.wht,.5);back()}
@@ -301,7 +298,10 @@ function hud(){const p=M.p,o=M.o;bar(40,p,-1);bar(690,o,1);
   bh(p.c.name,488,100,2.78,nameCol,1,C.blk);bh(o.c.name,705,100,2.78,nameCol,0,C.blk)}
 const mid=n=>{const i=IMG[n],s=3;X.drawImage(i,600-i.width*s/2,440-i.height*s/2,i.width*s,i.height*s)};
 function restart(){const u=4.91,tx=600-bhW('RESTART')*u/2,ax=tx-40;
-  bh('RESTART',tx,792,u,C.wht,0,C.blk);tri([ax-27,794,ax+5,819,ax-27,844],C.blk);tri([ax-23,800.5,ax,819,ax-23,837.5],C.red)}
+  bh('RESTART',tx,765,u,C.wht,0,C.blk);tri([ax-27,767,ax+5,792,ax-27,817],C.blk);tri([ax-23,773.5,ax,792,ax-23,810.5],C.red);
+  /* chữ nhỏ cỡ chữ hướng dẫn màn chọn nhân vật, viền đen như chữ RESTART để đọc được trên nền sân */
+  const s='press space to restart';X.font='500 24px BCGrid, monospace';X.textAlign='center';X.textBaseline='alphabetic';
+  X.lineJoin='round';X.lineWidth=5;X.strokeStyle=C.blk;X.strokeText(s,600,851);X.fillStyle=C.wht;X.fillText(s,600,851)}
 function dFight(){X.drawImage(IMG.court,100,0,1335.7,1024,0,0,W,H);
   const fs=M.o.st==='bonk'&&M.p.st!=='bonk'?[M.p,M.o]:[M.o,M.p];
   for(const f of fs)if(f.dust)drawDust(f);
