@@ -109,7 +109,7 @@ let tap=null,ptrKey=null;
 const lp=e=>{const r=cv.getBoundingClientRect();let u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;if(CRT.on){u=(u-CRT.mx)/(1-2*CRT.mx);v=(v-CRT.my)/(1-2*CRT.my);[u,v]=curve(u,v)}return{x:u*W,y:v*H}};
 const inR=(p,b,pad=0)=>p&&p.x>=b.x-pad&&p.x<=b.x+b.w+pad&&p.y>=b.y-pad&&p.y<=b.y+b.h+pad;
 cv.addEventListener('pointerdown',e=>{au();cv.focus();const p=lp(e);tap=p;
-  if(scene==='htp')for(const k of KEYB)if(inR(p,k,4)){ptrKey=k.k;held[k.k]=1;buf[k.k]=6;tap=null}});
+  if(scene==='htp'&&!isT())for(const k of KEYB)if(inR(p,k,4)){ptrKey=k.k;held[k.k]=1;buf[k.k]=6;tap=null}});
 const ptrUp=()=>{au();if(ptrKey){held[ptrKey]=0;ptrKey=null}};
 addEventListener('pointerup',ptrUp);addEventListener('pointercancel',ptrUp);
 /* điện thoại, iPad: chặn phóng to khi chạm nhanh 2 lần hoặc chụm ngón (trang không cần cuộn hay phóng to) */
@@ -151,8 +151,8 @@ let scene='title',tsel=0,sel=0,osel=0,P=FT.td,M=null,PR=null,selT=0,GT=0,TT=0;
 const PB=[{x:164.5,y:183,w:340,h:487},{x:695.5,y:183,w:340,h:487}];
 const OB=[0,1,2,3].map(i=>({x:72.5+i*270,y:183,w:245,h:487}));
 const BACK={x:140,y:812,w:100,h:42},CONT={x:1000,y:812,w:130,h:42},RB={x:330,y:745,w:540,h:125};
-/* menu đầu: mục đang chọn to, mục còn lại nhỏ; HOW TO PLAY (PC) dài hơn nên dùng ô nhỏ hơn (chọn: 3.1 ≈ bề ngang START GAME khi chọn; không chọn: 2) để luôn trông nhỏ hơn START GAME */
-function menuRows(){let t=614;return[['START GAME',4.91,3],['HOW TO PLAY (PC)',3.1,2]].map(([s,a,b],i)=>{const on=i===tsel,u=on?a:b,r={s,u,t,on,box:{x:330,y:t-10,w:540,h:11*u+20}};t+=11*u+27;return r})}
+/* menu đầu: mục đang chọn to, mục còn lại nhỏ; HOW TO PLAY dùng ô nhỏ hơn (chọn: 3.1, không chọn: 2) để luôn trông nhỏ hơn START GAME */
+function menuRows(){let t=614;return[['START GAME',4.91,3],['HOW TO PLAY',3.1,2]].map(([s,a,b],i)=>{const on=i===tsel,u=on?a:b,r={s,u,t,on,box:{x:330,y:t-10,w:540,h:11*u+20}};t+=11*u+27;return r})}
 const PAN={x:67,y:79,w:704.5,h:540.5,r:15};
 /* khung chọn: idle (F1→F2) 2 vòng rồi nhảy 1 lần (F1→F5 lên-xuống kèm bụi F11→F1), lặp lại */
 const IDLE2=1600,PJT=640,PJH=80;
@@ -179,16 +179,17 @@ function cursor(top,u,tx){const h=37,w=23,g=40,cy=top+5.5*u,ax=tx-g;tri([ax-w,cy
 function dTitle(){X.drawImage(IMG.title_bg,0,0,W,H);X.drawImage(IMG.halo,80,120);X.drawImage(IMG.logo,99,139,1010,238);
   menuRows().forEach(r=>{const tx=600-bhW(r.s)*r.u/2;bh(r.s,tx,r.t,r.u,C.wht,0);if(r.on)cursor(r.t,r.u,tx)});
   txt('dec 2026',600,825,24,C.wht,'center','BCProp');txt('something big is coming',600,848,24,C.wht,'center','BCProp');
-  /* chớp 5 lần kiểu CRT cũ: lớp phủ đen làm tối cả màn hình + khung đen + 2 dòng hướng dẫn (như màn chọn nhân vật)
-     hiện 1.2s cho kịp đọc, tắt 0.4s; sau lần thứ 5 thì tắt hẳn */
-  if(TT<7600&&TT%1600<1200){X.fillStyle='rgba(0,0,0,.6)';X.fillRect(0,0,W,H);X.fillStyle=C.blk;X.fillRect(421,464,358,76);
-    txt('use arrows to navigate',600,493,24,C.wht,'center');txt(SPC()+' to select',600,521.5,24,C.wht,'center')}}
+  /* 3 lần: lớp phủ đen làm tối màn hình + khung đen + 2 dòng hướng dẫn (như màn chọn nhân vật)
+     hiện dần 0.45s, giữ 1.2s, mờ dần 0.45s, nghỉ 0.3s; sau lần thứ 3 thì tắt hẳn */
+  if(TT<7200){const p=TT%2400,e=v=>v*v*(3-2*v),a=p<450?e(p/450):p<1650?1:p<2100?e(1-(p-1650)/450):0;
+    if(a>0){X.fillStyle='rgba(0,0,0,'+(.6*a).toFixed(3)+')';X.fillRect(0,0,W,H);X.globalAlpha=a;X.fillStyle=C.blk;X.fillRect(421,464,358,76);
+      txt('use arrows to navigate',600,493,24,C.wht,'center');txt(SPC()+' to select',600,521.5,24,C.wht,'center');X.globalAlpha=1}}}
 function dSelP(){guide();const cs=[FT.td,FT.ap];
   PB.forEach((b,i)=>{portrait(b,cs[i],i===sel,212);frame(b,i===sel);bh(cs[i].name,b.x+b.w/2,693.5,2.78,C.wht,.5)});
-  upTri(PB[sel].x+PB[sel].w/2,C.red);bh('SELECT PLAYER',600,792,4.91,C.wht,.5);back()}
+  upTri(PB[sel].x+PB[sel].w/2,C.red);bh('SELECT PLAYER',600,792,4.91,C.wht,.5);if(!isT())back()}
 function dSelO(){guide();
   OB.forEach((b,i)=>{if(i===0)portrait(b,FT.ch,osel===0,261.7);else q(b);frame(b,i===osel)});
-  bh('CHAIEN',OB[0].x+OB[0].w/2,693.5,2.78,C.wht,.5);upTri(OB[osel].x+OB[osel].w/2,C.red);bh('SELECT OPP',600,792,4.91,C.wht,.5);back()}
+  bh('CHAIEN',OB[0].x+OB[0].w/2,693.5,2.78,C.wht,.5);upTri(OB[osel].x+OB[osel].w/2,C.red);bh('SELECT OPP',600,792,4.91,C.wht,.5);if(!isT())back()}
 
 /* ================= HOW TO PLAY: tập thử trong khung ================= */
 /* khung tập là một góc nhìn thu nhỏ của sân đấu: x_khung = 139.7 + 0.8009·x, y_khung = -118.6 + 0.8009·y */
@@ -208,7 +209,8 @@ function dHtp(){const p=PAN;X.save();X.beginPath();X.roundRect(p.x,p.y,p.w,p.h,p
   X.translate(139.7,-118.6);X.scale(.8009,.8009);X.drawImage(IMG.court,-89.84,0,1379.9,920);
   if(PR.dust)drawDust(PR);drawF(PR);X.restore();
   htpl().forEach((s,i)=>tr(s,814,117+i*47,3.16,C.wht));
-  KEYB.forEach(key);bh('HOW TO PLAY',600,792,4.91,C.wht,.5);
+  /* điện thoại, iPad: không vẽ bàn phím mô phỏng */
+  if(!isT())KEYB.forEach(key);bh('HOW TO PLAY',600,792,4.91,C.wht,.5);
   /* điện thoại, iPad: back / continue nằm dưới d-pad và nút cốc (ngoài khung game) */
   if(!isT()){back();txt('continue',1120.5,844,35,C.yel,'right')}}
 
@@ -415,6 +417,17 @@ const mq=matchMedia('(hover: none) and (pointer: coarse)');
 let TOUCH=mq.matches,READY=false;
 const $=id=>document.getElementById(id),ZL=$('zl'),ZR=$('zr'),DP=$('dp'),BT=$('bt'),LM=$('lm'),LH=$('lh'),HN=$('hn'),NBK=$('nbk'),NCT=$('nct');
 const ROT='rotate the device for fuller experience';
+/* icon pixel trắng: điện thoại dọc, mũi tên cong, điện thoại ngang */
+const RIC=['.###......................',
+           '#...#....###..............',
+           '#...#...#...#.............',
+           '#...#..#.....#............',
+           '#...#..#...#####..........',
+           '#...#.......###..########.',
+           '#...#........#..#........#',
+           '#.#.#...........#......#.#',
+           '#...#...........#........#',
+           '.###.............########.'];
 const TU={ok:false,dpk:-1,btf:-1};
 const ip=document.createElement('div');ip.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.appendChild(ip);
 function insets(){const s=getComputedStyle(ip);return{t:parseFloat(s.paddingTop)||0,b:parseFloat(s.paddingBottom)||0}}
@@ -449,7 +462,7 @@ function tLayout(){const vw=innerWidth,vh=innerHeight,ins=insets(),land=vw>vh,L=
   const k=hk*s,cb=Math.max(TU.dp.cy+TU.dp.h/2,TU.bt.cy+bw*(.5-16/256)),nt=cb+(land?6:14)*s,nh=land?Math.max(28,Math.min(44*s,vh-ins.b-2-nt)):44*s,nw=Math.max(112,140*s);
   for(const[el,x0]of[[NBK,TU.dp.cx],[NCT,TU.bt.cx]])Object.assign(el.style,{left:(x0-nw/2)+'px',top:nt+'px',width:nw+'px',height:nh+'px',fontSize:Math.max(16,26*k).toFixed(1)+'px'});
   /* dòng gợi ý: vị trí thường và vị trí ở màn HOW TO PLAY (máy dọc: dưới hàng back/continue) */
-  TU.hint={k,d,vw,hx:land?XC(L.crt[0]+L.crt[2]/2):vw/2,top:Y(ht),topH:land?Y(ht):Math.max(Y(ht),nt+nh+8*s)};TU.land=land;TU.hm='';TU.nv=null;
+  TU.hint={k,d,vw,l:TU.dp.cx-TU.dp.w/2,r:TU.bt.cx+bw*110/256,hx:land?XC(L.crt[0]+L.crt[2]/2):vw/2,top:Y(ht),topH:land?Y(ht):Math.max(Y(ht),nt+nh+8*s)};TU.land=land;TU.hm='';TU.nv=null;
   /* vùng chạm: rộng hơn hình nút cho dễ bấm (máy ngang: hai bên khung game; máy dọc: nửa trái/phải phía dưới khung game) */
   if(land){zone(ZL,0,0,cx,vh);zone(ZR,cx+cw,0,vw-cx-cw,vh)}
   else{const yb=cy+cw*920/1200;zone(ZL,0,yb,vw/2,vh-yb);zone(ZR,vw/2,yb,vw/2,vh-yb)}
@@ -457,8 +470,12 @@ function tLayout(){const vw=innerWidth,vh=innerHeight,ins=insets(),land=vw>vh,L=
 /* dòng dưới bảng điều khiển: màn đầu (máy dọc) là lời nhắc xoay máy, máy ngang để trống; các màn khác là gợi ý nhảy qua đầu */
 function drawHint(mode){const H=TU.hint,k=H.k,d=H.d,hh=HI.ih*k;TU.hm=mode;if(mode==='none'){HN.style.display='none';return}HN.style.display='';
   const m=HN.getContext('2d');
-  if(mode==='rot'){let fs=HI.fs*k;m.font='500 '+fs+'px BCGrid, monospace';let w=m.measureText(ROT).width;const mx=H.vw-32;if(w>mx){fs*=mx/w;w=mx}
-    const g=place(HN,H.hx-w/2,H.top,w+2,hh,d);g.setTransform(d,0,0,d,0,0);g.font='500 '+fs.toFixed(2)+'px BCGrid, monospace';g.fillStyle=C.wht;g.textBaseline='middle';g.textAlign='left';g.fillText(ROT,0,hh/2);return}
+  /* icon điện thoại dọc → mũi tên cong → điện thoại ngang, chữ nhỏ; cả hàng nằm gọn giữa mép trái d-pad và mép phải nút cốc */
+  if(mode==='rot'){let fs=HI.fs*k*.75;m.font='500 '+fs+'px BCGrid, monospace';const t0=m.measureText(ROT).width/fs,iw=RIC[0].length,span=(H.r-H.l)*.96;
+    fs=Math.min(fs,span/(t0+iw*.16+.7));const c=Math.max(1,Math.round(fs*.16*d))/d,gap=.7*fs,rw=iw*c+gap+t0*fs,x0=(H.l+H.r)/2-rw/2;
+    const g=place(HN,x0,H.top,rw+2,hh,d);g.setTransform(d,0,0,d,0,0);g.fillStyle=C.wht;const iy=Math.round((hh-RIC.length*c)/2*d)/d;
+    RIC.forEach((row,j)=>{for(let i=0;i<row.length;i++)if(row[i]==='#')g.fillRect(i*c,iy+j*c,c,c)});
+    g.font='500 '+fs.toFixed(2)+'px BCGrid, monospace';g.textBaseline='middle';g.textAlign='left';g.fillText(ROT,iw*c+gap,hh/2);return}
   const f='500 '+(HI.fs*k).toFixed(2)+'px BCGrid, monospace';m.font=f;const tw=m.measureText(HI.txt).width,hw=(2*HI.iw+HI.g1+HI.g2)*k+tw;
   const g=place(HN,H.hx-hw/2,mode==='jumpH'?H.topH:H.top,hw+2,hh,d);g.setTransform(d,0,0,d,0,0);g.imageSmoothingEnabled=false;
   g.drawImage(IMG.dpad,2*115,4*107,115,107,0,0,HI.iw*k,hh);g.drawImage(IMG.dpad,2*115,5*107,115,107,(HI.iw+HI.g1)*k,0,HI.iw*k,hh);
@@ -492,8 +509,9 @@ for(const n of['pointerup','pointercancel','lostpointercapture'])ZR.addEventList
 for(const z of[ZL,ZR])z.addEventListener('contextmenu',e=>e.preventDefault());
 /* khung hình: d-pad nhấn nửa 60ms rồi nhấn hẳn, thả thì nảy 90ms; nút cốc 1 → 2 (giữ), thả 4 → 5 → 0 */
 function tRender(now){if(!TU.ok)return;
-  const hm=scene==='title'?(TU.land?'none':'rot'):scene==='htp'?'jumpH':'jump';if(hm!==TU.hm)drawHint(hm);
-  const nv=scene==='htp';if(nv!==TU.nv){TU.nv=nv;NBK.classList.toggle('on',nv);NCT.classList.toggle('on',nv)}
+  /* gợi ý nhảy chỉ ở màn đấu và HOW TO PLAY; màn đầu (máy dọc) là lời nhắc xoay máy; back ở HOW TO PLAY và 2 màn chọn, continue ở HOW TO PLAY */
+  const hm=scene==='title'?(TU.land?'none':'rot'):scene==='htp'?'jumpH':scene==='fight'?'jump':'none';if(hm!==TU.hm)drawHint(hm);
+  const nv=scene==='htp'?2:scene==='selP'||scene==='selO'?1:0;if(nv!==TU.nv){TU.nv=nv;NBK.classList.toggle('on',nv>0);NCT.classList.toggle('on',nv===2)}
   let r=0,c=0;if(dps.ph==='press'){r=DROW[dps.shown];c=now-dps.t0<60?1:2}else if(dps.ph==='rel'){if(now-dps.t0<90){r=DROW[dps.shown];c=3}else dps.ph='idle'}
   const k=r*4+c;if(k!==TU.dpk){TU.dpk=k;const g=TU.dctx;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,DP.width,DP.height);g.imageSmoothingEnabled=false;g.drawImage(IMG.dpad,c*115,r*107,115,107,0,0,DP.width,DP.height)}
   let f=0;if(bts.ph==='press')f=now-bts.t0<45?1:2;else if(bts.ph==='rel'){const t=now-bts.t0;f=t<55?4:t<125?5:0;if(t>=125)bts.ph='idle'}
@@ -517,10 +535,10 @@ function step(dt){const t=tap;tap=null;GT+=dt;selT+=dt;TT+=dt;
     if(hit('Enter')||nav==='cont'||(!isT()&&inR(t,CONT))){sfx('ok');toSelP()}else if(hit('Escape')||nav==='back'||(!isT()&&inR(t,BACK))){sfx('back');toTitle()}}
   else if(scene==='selP'){const was=sel;if(hit('ArrowLeft'))sel=0;if(hit('ArrowRight'))sel=1;
     let g=ok();PB.forEach((b,i)=>{if(inR(t,b,10)){if(sel===i)g=true;else sel=i}});if(sel!==was){selT=0;sfx('move')}
-    if(g){sfx('pick');P=sel?FT.ap:FT.td;scene='selO';osel=0;selT=0}else if(hit('Escape')||inR(t,BACK)){sfx('back');toTitle()}}
+    if(g){sfx('pick');P=sel?FT.ap:FT.td;scene='selO';osel=0;selT=0}else if(hit('Escape')||nav==='back'||(!isT()&&inR(t,BACK))){sfx('back');toTitle()}}
   else if(scene==='selO'){const was=osel;if(hit('ArrowLeft'))osel=Math.max(0,osel-1);if(hit('ArrowRight'))osel=Math.min(3,osel+1);
     let g=ok();OB.forEach((b,i)=>{if(inR(t,b,10)){if(osel===i)g=true;else osel=i}});if(osel!==was){selT=0;sfx('move')}
-    if(g){if(osel===0){sfx('pick');startFight()}else sfx('deny')}else if(hit('Escape')||inR(t,BACK)){sfx('back');scene='selP';selT=0}}
+    if(g){if(osel===0){sfx('pick');startFight()}else sfx('deny')}else if(hit('Escape')||nav==='back'||(!isT()&&inR(t,BACK))){sfx('back');scene='selP';selT=0}}
   else if(scene==='fight'){
     if(M.ph==='end'&&(ok()||hit('Escape')||inR(t,RB))){sfx('ok');toTitle()}else stepFight(dt)}
   nav=null;for(const k in buf)if(buf[k]>0)buf[k]--}
