@@ -64,7 +64,7 @@ const ro=new ResizeObserver(fit);ro.observe(cv);fit();
 const C={blk:'#070302',wht:'#f3f5f2',red:'#ce3320',gold:'#eea325',yel:'#efc635',lem:'#ecef5e',dgold:'#b28c44',halo:'#020213'};
 
 /* chữ pixel: BitHigh (15 hàng, hàng 2 là đỉnh chữ hoa) và Tallreed (13 hàng, đường chân chữ dưới hàng 9), lấy từ file .ttf */
-const BH={" ":[7,''],"!":[3,'. . # # # # # # # # # . # . .'],"\"":[5,'... ... #.# #.# #.# ... ... ... ... ... ... ... ... ... ...'],"#":[8,'...... ...... .#..#. .#..#. .#..#. ###### .#..#. .#..#. .#..#. ###### .#..#. .#..#. .#..#. ...... ......'],"&":[7,'..... ..... .##.. #..#. #..#. #..#. #.#.. .#... #.#.# #..#. #..#. #..#. .##.# ..... .....'],"'":[3,'. . # # # . . . . . . . . . .'],"(":[4,'.. .# #. #. #. #. #. #. #. #. #. #. #. .# ..'],")":[4,'.. #. .# .# .# .# .# .# .# .# .# .# .# #. ..'],"*":[6,'.... .... .... .... .... .... .... .... #..# .##. #### .##. #..# .... ....'],",":[3,'. . . . . . . . . . . . # # #'],"-":[6,'.... .... .... .... .... .... .... .... .... .... .... .... #### .... ....'],".":[3,'. . . . . . . . . . . . # . .'],"/":[6,'.... .... ...# ...# ...# ..#. ..#. ..#. .#.. .#.. .#.. #... #... #... ....'],"0":[6,'.... .... .##. #..# #..# #..# #.## ##.# #..# #..# #..# #..# .##. .... ....'],"1":[4,'.. .. .# ## .# .# .# .# .# .# .# .# .# .. ..'],"2":[6,'.... .... .##. #..# ...# ...# ...# ..#. .#.. #... #... #... #### .... ....'],"3":[6,'.... .... .##. #..# ...# ...# ...# ..#. ...# ...# ...# #..# .##. .... ....'],"4":[6,'.... .... #..# #..# #..# #..# #..# #### ...# ...# ...# ...# ...# .... ....'],"5":[6,'.... .... #### #... #... #... ###. ...# ...# ...# ...# #..# .##. .... ....'],"6":[6,'.... .... .##. #..# #... #... #... ###. #..# #..# #..# #..# .##. .... ....'],"7":[6,'.... .... #### ...# ...# ...# ...# .### ...# ...# ...# ...# ...# .... ....'],"8":[6,'.... .... .##. #..# #..# #..# #..# .##. #..# #..# #..# #..# .##. .... ....'],"9":[6,'.... .... .##. #..# #..# #..# #..# .### ...# ...# ...# #..# .##. .... ....'],":":[3,'. . . . . . # . . . . . # . .'],";":[3,'. . . . . . # . . . . . # # #'],"<":[6,'.... .... .... .... ...# ..#. .#.. #... #... #... .#.. ..#. ...# .... ....'],"=":[6,'.... .... .... .... .... .... .... #### .... #### .... .... .... .... ....'],">":[6,'.... .... .... .... #... .#.. ..#. ...# ...# ...# ..#. .#.. #... .... ....'],"?":[6,'.... .... .##. #..# ...# ...# ...# ..#. .#.. .#.. .#.. .... .#.. .... ....'],"@":[9,'....... ....... ....... .#####. #.....# #..#..# #.#.#.# #.#.#.# #.#.#.# #.#.#.# #.#...# #..###. #...... .###### .......'],"A":[6,'.... .... .##. #..# #..# #..# #..# #### #..# #..# #..# #..# #..# .... ....'],"B":[6,'.... .... ###. #..# #..# #..# #..# ###. #..# #..# #..# #..# ###. .... ....'],"C":[6,'.... .... .##. #..# #... #... #... #... #... #... #... #..# .##. .... ....'],"D":[6,'.... .... ###. #..# #..# #..# #..# #..# #..# #..# #..# #..# ###. .... ....'],"E":[6,'.... .... #### #... #... #... #... ###. #... #... #... #... #### .... ....'],"F":[6,'.... .... #### #... #... #... #... ###. #... #... #... #... #... .... ....'],"G":[6,'.... .... .##. #..# #... #... #... #.## #..# #..# #..# #..# .##. .... ....'],"H":[6,'.... .... #..# #..# #..# #..# #..# #### #..# #..# #..# #..# #..# .... ....'],"I":[3,'. . # # # # # # # # # # # . .'],"J":[6,'.... .... ...# ...# ...# ...# ...# ...# ...# ...# #..# #..# .##. .... ....'],"K":[6,'.... .... #..# #..# #..# #..# #.#. ##.. #.#. #..# #..# #..# #..# .... ....'],"L":[6,'.... .... #... #... #... #... #... #... #... #... #... #... #### .... ....'],"M":[9,'....... ....... .##.##. #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# ....... .......'],"N":[6,'.... .... .##. #..# #..# #..# #..# #..# #..# #..# #..# #..# #..# .... ....'],"O":[6,'.... .... .##. #..# #..# #..# #..# #..# #..# #..# #..# #..# .##. .... ....'],"P":[6,'.... .... ###. #..# #..# #..# #..# ###. #... #... #... #... #... .... ....'],"Q":[6,'.... .... .##. #..# #..# #..# #..# #..# #..# #..# #..# #.## .### .... ....'],"R":[6,'.... .... ###. #..# #..# #..# #..# ###. #..# #..# #..# #..# #..# .... ....'],"S":[6,'.... .... .##. #..# #... #... #... .##. ...# ...# ...# #..# .##. .... ....'],"T":[5,'... ... ### .#. .#. .#. .#. .#. .#. .#. .#. .#. .#. ... ...'],"U":[6,'.... .... #..# #..# #..# #..# #..# #..# #..# #..# #..# #..# .##. .... ....'],"V":[6,'.... .... #..# #..# #..# #..# #..# #..# #..# #..# #.#. ##.. #... .... ....'],"W":[9,'....... ....... #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# .##.##. ....... .......'],"X":[6,'.... .... #..# #..# #..# #..# #..# .##. #..# #..# #..# #..# #..# .... ....'],"Y":[6,'.... .... #..# #..# #..# #..# #..# .### ...# ...# ...# #..# .##. .... ....'],"Z":[6,'.... .... #### ...# ...# ...# ..#. .#.. #... #... #... #... #### .... ....'],"[":[4,'.. ## #. #. #. #. #. #. #. #. #. #. #. ## ..'],"\\":[6,'.... .... #... #... #... .#.. .#.. .#.. ..#. ..#. ..#. ...# ...# ...# ....'],"]":[4,'.. ## .# .# .# .# .# .# .# .# .# .# .# ## ..'],"^":[5,'... ... .#. #.# ... ... ... ... ... ... ... ... ... ... ...'],"_":[8,'...... ...... ...... ...... ...... ...... ...... ...... ...... ...... ...... ...... ###### ...... ......'],"{":[5,'... ..# .#. .#. .#. .#. .#. #.. .#. .#. .#. .#. .#. ..# ...'],"|":[3,'. # # # # # # # # # # # # . .'],"}":[5,'... #.. .#. .#. .#. .#. .#. ..# .#. .#. .#. .#. .#. #.. ...'],"Ä":[6,'.... #..# .##. #..# #..# #..# #..# #### #..# #..# #..# #..# #..# .... ....'],"Å":[6,'.##. #..# .##. #..# #..# #..# #..# #### #..# #..# #..# #..# #..# .... ....'],"Ö":[6,'.... #..# .##. #..# #..# #..# #..# #..# #..# #..# #..# #..# .##. .... ....'],"":[0,''],"":[7,'']};
+const BH={" ":[7,''],"!":[3,'. . # # # # # # # # # . # . .'],"\"":[5,'... ... #.# #.# #.# ... ... ... ... ... ... ... ... ... ...'],"#":[8,'...... ...... .#..#. .#..#. .#..#. ###### .#..#. .#..#. .#..#. ###### .#..#. .#..#. .#..#. ...... ......'],"&":[7,'..... ..... .##.. #..#. #..#. #..#. #.#.. .#... #.#.# #..#. #..#. #..#. .##.# ..... .....'],"'":[3,'. . # # # . . . . . . . . . .'],"(":[4,'.. .# #. #. #. #. #. #. #. #. #. #. #. .# ..'],")":[4,'.. #. .# .# .# .# .# .# .# .# .# .# .# #. ..'],"*":[6,'.... .... .... .... .... .... .... .... #..# .##. #### .##. #..# .... ....'],",":[3,'. . . . . . . . . . . . # # #'],"-":[6,'.... .... .... .... .... .... .... .... .... .... .... .... #### .... ....'],".":[3,'. . . . . . . . . . . . # . .'],"/":[6,'.... .... ...# ...# ...# ..#. ..#. ..#. .#.. .#.. .#.. #... #... #... ....'],"0":[6,'.... .... .##. #..# #..# #..# #.## ##.# #..# #..# #..# #..# .##. .... ....'],"1":[4,'.. .. .# ## .# .# .# .# .# .# .# .# .# .. ..'],"2":[6,'.... .... .##. #..# ...# ...# ...# ..#. .#.. #... #... #... #### .... ....'],"3":[6,'.... .... .##. #..# ...# ...# ...# ..#. ...# ...# ...# #..# .##. .... ....'],"4":[6,'.... .... #..# #..# #..# #..# #..# #### ...# ...# ...# ...# ...# .... ....'],"5":[6,'.... .... #### #... #... #... ###. ...# ...# ...# ...# #..# .##. .... ....'],"6":[6,'.... .... .##. #..# #... #... #... ###. #..# #..# #..# #..# .##. .... ....'],"7":[6,'.... .... #### ...# ...# ...# ...# .### ...# ...# ...# ...# ...# .... ....'],"8":[6,'.... .... .##. #..# #..# #..# #..# .##. #..# #..# #..# #..# .##. .... ....'],"9":[6,'.... .... .##. #..# #..# #..# #..# .### ...# ...# ...# #..# .##. .... ....'],":":[3,'. . . . . . # . . . . . # . .'],";":[3,'. . . . . . # . . . . . # # #'],"<":[6,'.... .... .... .... ...# ..#. .#.. #... #... #... .#.. ..#. ...# .... ....'],"=":[6,'.... .... .... .... .... .... .... #### .... #### .... .... .... .... ....'],">":[6,'.... .... .... .... #... .#.. ..#. ...# ...# ...# ..#. .#.. #... .... ....'],"?":[6,'.... .... .##. #..# ...# ...# ...# ..#. .#.. .#.. .#.. .... .#.. .... ....'],"@":[9,'....... ....... ....... .#####. #.....# #..#..# #.#.#.# #.#.#.# #.#.#.# #.#.#.# #.#...# #..###. #...... .###### .......'],"A":[6,'.... .... .##. #..# #..# #..# #..# #### #..# #..# #..# #..# #..# .... ....'],"B":[6,'.... .... ###. #..# #..# #..# #..# ###. #..# #..# #..# #..# ###. .... ....'],"C":[6,'.... .... .##. #..# #... #... #... #... #... #... #... #..# .##. .... ....'],"D":[6,'.... .... ###. #..# #..# #..# #..# #..# #..# #..# #..# #..# ###. .... ....'],"E":[6,'.... .... #### #... #... #... #... ###. #... #... #... #... #### .... ....'],"F":[6,'.... .... #### #... #... #... #... ###. #... #... #... #... #... .... ....'],"G":[6,'.... .... .##. #..# #... #... #... #.## #..# #..# #..# #..# .##. .... ....'],"H":[6,'.... .... #..# #..# #..# #..# #..# #### #..# #..# #..# #..# #..# .... ....'],"I":[3,'. . # # # # # # # # # # # . .'],"J":[6,'.... .... ...# ...# ...# ...# ...# ...# ...# ...# #..# #..# .##. .... ....'],"K":[6,'.... .... #..# #..# #..# #..# #.#. ##.. #.#. #..# #..# #..# #..# .... ....'],"L":[6,'.... .... #... #... #... #... #... #... #... #... #... #... #### .... ....'],"M":[9,'....... ....... .##.##. #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# ....... .......'],"N":[6,'.... .... .##. #..# #..# #..# #..# #..# #..# #..# #..# #..# #..# .... ....'],"O":[6,'.... .... .##. #..# #..# #..# #..# #..# #..# #..# #..# #..# .##. .... ....'],"P":[6,'.... .... ###. #..# #..# #..# #..# ###. #... #... #... #... #... .... ....'],"Q":[6,'.... .... .##. #..# #..# #..# #..# #..# #..# #..# #..# #.## .### .... ....'],"R":[6,'.... .... ###. #..# #..# #..# #..# ###. #..# #..# #..# #..# #..# .... ....'],"S":[6,'.... .... .##. #..# #... #... #... .##. ...# ...# ...# #..# .##. .... ....'],"T":[5,'... ... ### .#. .#. .#. .#. .#. .#. .#. .#. .#. .#. ... ...'],"U":[6,'.... .... #..# #..# #..# #..# #..# #..# #..# #..# #..# #..# .##. .... ....'],"V":[6,'.... .... #..# #..# #..# #..# #..# #..# #..# #..# #.#. ##.. #... .... ....'],"W":[9,'....... ....... #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# .##.##. ....... .......'],"X":[6,'.... .... #..# #..# #..# #..# #..# .##. #..# #..# #..# #..# #..# .... ....'],"Y":[6,'.... .... #..# #..# #..# #..# #..# .### ...# ...# ...# #..# .##. .... ....'],"Z":[6,'.... .... #### ...# ...# ...# ..#. .#.. #... #... #... #... #### .... ....'],"[":[4,'.. ## #. #. #. #. #. #. #. #. #. #. #. ## ..'],"\\":[6,'.... .... #... #... #... .#.. .#.. .#.. ..#. ..#. ..#. ...# ...# ...# ....'],"]":[4,'.. ## .# .# .# .# .# .# .# .# .# .# .# ## ..'],"^":[5,'... ... .#. #.# ... ... ... ... ... ... ... ... ... ... ...'],"_":[8,'...... ...... ...... ...... ...... ...... ...... ...... ...... ...... ...... ...... ###### ...... ......'],"{":[5,'... ..# .#. .#. .#. .#. .#. #.. .#. .#. .#. .#. .#. ..# ...'],"|":[3,'. # # # # # # # # # # # # . .'],"}":[5,'... #.. .#. .#. .#. .#. .#. ..# .#. .#. .#. .#. .#. #.. ...'],"Ä":[6,'.... #..# .##. #..# #..# #..# #..# #### #..# #..# #..# #..# #..# .... ....'],"Å":[6,'.##. #..# .##. #..# #..# #..# #..# #### #..# #..# #..# #..# #..# .... ....'],"Ö":[6,'.... #..# .##. #..# #..# #..# #..# #..# #..# #..# #..# #..# .##. .... ....'],"É":[6,'..#. .#.. #### #... #... #... #... ###. #... #... #... #... #### .... ....'],"":[0,''],"":[7,'']};
 const TR={" ":[4,''],"!":[2,'. . # # # # # # . # . . .'],"\"":[4,'... ... #.# #.# #.# ... ... ... ... ... ... ... ...'],"#":[6,'..... ..... ..... .#.#. ##### .#.#. .#.#. ##### .#.#. ..... ..... ..... .....'],"$":[6,'..... ..#.. .#### #.#.. #.#.. .###. ..#.# ..#.# ..#.# ####. ..#.. ..... .....'],"%":[6,'..... ..... ##..# ##..# ...#. ..#.. ..#.. .#... #..## #..## ..... ..... .....'],"&":[6,'..... ..... .##.. #..#. #..#. .##.. #.#.# #..#. #..#. .##.# ..... ..... .....'],"'":[2,'. . # # # . . . . . . . .'],"(":[3,'.. .. .# #. #. #. #. #. #. #. #. .# ..'],")":[3,'.. .. #. .# .# .# .# .# .# .# .# #. ..'],"*":[6,'..... ..... ..... #.#.# .###. #.#.# ..... ..... ..... ..... ..... ..... .....'],"+":[6,'..... ..... ..... ..... ..#.. ..#.. ##### ..#.. ..#.. ..... ..... ..... .....'],",":[2,'. . . . . . . . . # # . .'],"-":[5,'.... .... .... .... .... .... #### .... .... .... .... .... ....'],".":[2,'. . . . . . . . . # . . .'],"/":[6,'..... ..... ....# ....# ...#. ...#. ..#.. .#... .#... #.... ..... ..... .....'],"0":[5,'.... .##. #..# #..# #.## ##.# #..# #..# #..# .##. .... .... ....'],"1":[5,'.... ..#. .##. ..#. ..#. ..#. ..#. ..#. ..#. .### .... .... ....'],"2":[5,'.... .##. #..# ...# ...# ..#. .#.. #... #... #### .... .... ....'],"3":[5,'.... .##. #..# ...# ...# .##. ...# ...# #..# .##. .... .... ....'],"4":[5,'.... ...# ..## .#.# #..# #..# #### ...# ...# ...# .... .... ....'],"5":[5,'.... #### #... #... ###. ...# ...# ...# #..# .##. .... .... ....'],"6":[5,'.... .##. #... #... ###. #..# #..# #..# #..# .##. .... .... ....'],"7":[5,'.... #### ...# ...# ..#. ..#. .#.. .#.. .#.. .#.. .... .... ....'],"8":[5,'.... .##. #..# #..# #..# .##. #..# #..# #..# .##. .... .... ....'],"9":[5,'.... .##. #..# #..# #..# .### ...# ...# ..#. .#.. .... .... ....'],":":[2,'. . . . . # . . . # . . .'],";":[2,'. . . . . # . . . # # . .'],"<":[5,'.... .... .... ...# ..#. .#.. #... .#.. ..#. ...# .... .... ....'],"=":[5,'.... .... .... .... .... #### .... #### .... .... .... .... ....'],">":[5,'.... .... .... #... .#.. ..#. ...# ..#. .#.. #... .... .... ....'],"?":[6,'..... ..... ####. ....# ....# ..##. ..#.. ..#.. ..... ..#.. ..... ..... .....'],"@":[8,'....... ....... .#####. #.....# #..#### #.#...# #.#...# #..#### #...... ######. ....... ....... .......'],"A":[5,'.... .##. #..# #..# #..# #### #..# #..# #..# #..# .... .... ....'],"B":[5,'.... ###. #..# #..# #..# ###. #..# #..# #..# ###. .... .... ....'],"C":[5,'.... .##. #..# #... #... #... #... #... #..# .##. .... .... ....'],"D":[5,'.... ###. #..# #..# #..# #..# #..# #..# #..# ###. .... .... ....'],"E":[5,'.... #### #... #... #... ###. #... #... #... #### .... .... ....'],"F":[5,'.... #### #... #... #... ###. #... #... #... #... .... .... ....'],"G":[5,'.... .##. #..# #... #... #.## #..# #..# #..# .### .... .... ....'],"H":[5,'.... #..# #..# #..# #..# #### #..# #..# #..# #..# .... .... ....'],"I":[4,'... ### .#. .#. .#. .#. .#. .#. .#. ### ... ... ...'],"J":[5,'.... ..## ...# ...# ...# ...# ...# #..# #..# .##. .... .... ....'],"K":[5,'.... #..# #..# #.#. #.#. ##.. #.#. #.#. #..# #..# .... .... ....'],"L":[5,'.... #... #... #... #... #... #... #... #... #### .... .... ....'],"M":[6,'..... #...# ##.## #.#.# #.#.# #...# #...# #...# #...# #...# ..... ..... .....'],"N":[5,'.... #..# ##.# ##.# #.## #.## #..# #..# #..# #..# .... .... ....'],"O":[5,'.... .##. #..# #..# #..# #..# #..# #..# #..# .##. .... .... ....'],"P":[5,'.... ###. #..# #..# #..# ###. #... #... #... #... .... .... ....'],"Q":[5,'.... .##. #..# #..# #..# #..# #..# #..# #.## .##. ...# .... ....'],"R":[5,'.... ###. #..# #..# #..# ###. #.#. #..# #..# #..# .... .... ....'],"S":[5,'.... .##. #..# #... #... .##. ...# ...# #..# .##. .... .... ....'],"T":[4,'... ### .#. .#. .#. .#. .#. .#. .#. .#. ... ... ...'],"U":[5,'.... #..# #..# #..# #..# #..# #..# #..# #..# .##. .... .... ....'],"V":[6,'..... #...# #...# #...# #...# #...# .#.#. .#.#. ..#.. ..#.. ..... ..... .....'],"W":[6,'..... #...# #...# #...# #...# #...# #.#.# #.#.# ##.## #...# ..... ..... .....'],"X":[5,'.... #..# #..# #..# .##. .##. .##. #..# #..# #..# .... .... ....'],"Y":[4,'... #.# #.# #.# #.# .#. .#. .#. .#. .#. ... ... ...'],"Z":[5,'.... #### ...# ...# ..#. .##. .#.. #... #... #### .... .... ....'],"[":[3,'.. .. ## #. #. #. #. #. #. #. #. ## ..'],"\\":[6,'..... ..... #.... #.... .#... .#... ..#.. ...#. ...#. ....# ..... ..... .....'],"]":[3,'.. .. ## .# .# .# .# .# .# .# .# ## ..'],"^":[6,'..... ..... ..#.. .#.#. #...# ..... ..... ..... ..... ..... ..... ..... .....'],"_":[6,'..... ..... ..... ..... ..... ..... ..... ..... ..... ..... ..... ##### .....'],"`":[3,'#. .# .. .. .. .. .. .. .. .. .. .. ..'],"a":[5,'.... .... .... .... .##. ...# .### #..# #..# .### .... .... ....'],"b":[5,'.... #... #... #... ###. #..# #..# #..# #..# ###. .... .... ....'],"c":[4,'... ... ... ... .## #.. #.. #.. #.. .## ... ... ...'],"d":[5,'.... ...# ...# ...# .### #..# #..# #..# #..# .### .... .... ....'],"e":[5,'.... .... .... .... .##. #..# #### #... #... .### .... .... ....'],"f":[4,'... .## #.. #.. ##. #.. #.. #.. #.. #.. ... ... ...'],"g":[5,'.... .... .... .... .### #..# #..# #..# #..# .### ...# ...# .##.'],"h":[5,'.... #... #... #... ###. #..# #..# #..# #..# #..# .... .... ....'],"i":[2,'. . # . # # # # # # . . .'],"j":[3,'.. .. .# .. .# .# .# .# .# .# .# .# #.'],"k":[4,'... #.. #.. #.. #.# #.# ##. #.# #.# #.# ... ... ...'],"l":[2,'. # # # # # # # # # . . .'],"m":[6,'..... ..... ..... ..... ####. #.#.# #.#.# #.#.# #.#.# #.#.# ..... ..... .....'],"n":[5,'.... .... .... .... ###. #..# #..# #..# #..# #..# .... .... ....'],"o":[5,'.... .... .... .... .##. #..# #..# #..# #..# .##. .... .... ....'],"p":[5,'.... .... .... .... ###. #..# #..# #..# #..# ###. #... #... #...'],"q":[5,'.... .... .... .... .### #..# #..# #..# #..# .### ...# ...# ...#'],"r":[4,'... ... ... ... #.# ##. #.. #.. #.. #.. ... ... ...'],"s":[5,'.... .... .... .... .### #... .##. ...# ...# ###. .... .... ....'],"t":[4,'... ... .#. .#. ### .#. .#. .#. .#. ..# ... ... ...'],"u":[5,'.... .... .... .... #..# #..# #..# #..# #..# .### .... .... ....'],"v":[5,'.... .... .... .... #..# #..# #..# #..# .##. .##. .... .... ....'],"w":[6,'..... ..... ..... ..... #...# #...# #.#.# #.#.# #.#.# .#.#. ..... ..... .....'],"x":[5,'.... .... .... .... #..# #..# .##. .##. #..# #..# .... .... ....'],"y":[5,'.... .... .... .... #..# #..# #..# #..# #..# .### ...# ...# .##.'],"z":[5,'.... .... .... .... #### ...# ..#. .#.. #... #### .... .... ....'],"{":[4,'... ... ..# .#. .#. .#. #.. .#. .#. .#. .#. ..# ...'],"|":[2,'. . # # # # # # # # # # .'],"}":[4,'... ... #.. .#. .#. .#. ..# .#. .#. .#. .#. #.. ...'],"~":[6,'..... ..... ..... ..... ..... .#..# #.##. ..... ..... ..... ..... ..... .....']};
 const mkG=T=>{const o={};for(const k in T)o[k]={a:T[k][0],r:T[k][1]?T[k][1].split(' '):[]};return o};
 const BG=mkG(BH),TG=mkG(TR);
@@ -107,16 +107,17 @@ const FF=[new FontFace('BCGrid','url(fonts/bitcount-grid-single.woff2) format("w
 FF.forEach(f=>document.fonts.add(f));
 
 /* bàn phím + chuột */
-const held={},buf={};
+/* bộ đệm phím: bấm mà nhân vật chưa làm được thì giữ BUF khung (khoảng 150ms), rảnh là ra đòn; ACT: phím hành động lúc đánh */
+const held={},buf={},BUF=9,ACT=['Space','ArrowDown','ArrowUp'];
 const KEYS=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space','Enter','NumpadEnter','Escape'];
-addEventListener('keydown',e=>{au();const k=e.code==='NumpadEnter'?'Enter':e.code;if(!KEYS.includes(e.code))return;e.preventDefault();if(!e.repeat)buf[k]=6;held[k]=1});
+addEventListener('keydown',e=>{au();const k=e.code==='NumpadEnter'?'Enter':e.code;if(!KEYS.includes(e.code))return;e.preventDefault();if(!e.repeat)buf[k]=BUF;held[k]=1});
 addEventListener('keyup',e=>{const k=e.code==='NumpadEnter'?'Enter':e.code;held[k]=0});
 addEventListener('blur',()=>{for(const k in held)held[k]=0});
 let tap=null,ptrKey=null;
 const lp=e=>{const r=cv.getBoundingClientRect();let u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;if(CRT.on){u=(u-CRT.mx)/(1-2*CRT.mx);v=(v-CRT.my)/(1-2*CRT.my);[u,v]=curve(u,v)}return{x:u*W,y:v*H}};
 const inR=(p,b,pad=0)=>p&&p.x>=b.x-pad&&p.x<=b.x+b.w+pad&&p.y>=b.y-pad&&p.y<=b.y+b.h+pad;
 cv.addEventListener('pointerdown',e=>{au();cv.focus();const p=lp(e);tap=p;
-  if(scene==='htp'&&!isT())for(const k of KEYB)if(inR(p,k,4)){ptrKey=k.k;held[k.k]=1;buf[k.k]=6;tap=null}});
+  if(scene==='htp'&&!isT())for(const k of KEYB)if(inR(p,k,4)){ptrKey=k.k;held[k.k]=1;buf[k.k]=BUF;tap=null}});
 const ptrUp=()=>{au();if(ptrKey){held[ptrKey]=0;ptrKey=null}};
 addEventListener('pointerup',ptrUp);addEventListener('pointercancel',ptrUp);
 /* điện thoại, iPad: chặn phóng to khi chạm nhanh 2 lần hoặc chụm ngón (trang không cần cuộn hay phóng to) */
@@ -225,7 +226,14 @@ function dHtp(){const p=PAN;X.save();X.beginPath();rrect(p.x,p.y,p.w,p.h,p.r);X.
   if(!isT()){back();txt('continue',1120.5,844,35,C.yel,'right')}}
 
 /* ================= TRẬN ĐẤU ================= */
-const MINSEP=140,JV=930,GRAV=2900;
+/* nhảy: đỉnh đo theo khung hình ≈ 295 (chân cao hơn đầu Chaien 258), bay 2·JV/GRAV ≈ 0.7s; tốc độ ngang khi nhảy = spd × JX
+   (Thanhdraw, Anh Phan: 510/s, nhảy chéo đi ≈ 350 nên từ 150–200 trước mặt Chaien bay qua đầu sang hẳn phía bên kia) */
+const MINSEP=140,JV=1740,GRAV=4900,JX=1.7,JT=2*JV/GRAV;
+/* LAG: khựng khi đáp ≈ 117ms (7 khung: không đi, không nhảy, không cốc/né; phím bấm lúc này nằm chờ trong bộ đệm)
+   AIR: đang nhảy chỉ miễn đòn khi chân cao hơn 90% đầu Chaien (232): nắm đấm khi cốc của cả 3 nhân vật đều ở tầm đó
+   KBT: thời gian trượt lùi khi bị cốc; HS: khựng hình khi cốc trúng; NET: thời gian hiện chữ NÉ! */
+const LAG=110,AIR=.9*-HEAD.ch[0][1]*FT.ch.s,KBT=140,HS=50,NET=400;
+const ease=q=>1-(1-q)*(1-q);
 const mkF=(c,x,face)=>({c,x,y:0,vy:0,vx:0,face,st:'idle',t:0,hits:0,dcd:0,dust:null,star:0,lo:XL,hi:XR});
 const newAI=()=>({cd:900,react:false,open:false,mode:'space',t:700,jit:0,jdx:0,spam:0,rt:999});
 function startFight(){const o=mkF(FT.ch,900,-1);o.rec=AIP.rec;o.dcdAfter=AIP.dcd;const p=mkF(P,305,1);p.rec=AIP.prec;sfx('fight');M={p,o,ph:'intro',t:0,clock:99,ct:0,res:null,lose:null,ai:newAI()};scene='fight'}
@@ -233,31 +241,42 @@ const go=(f,st)=>{if(f.st!==st){f.st=st;f.t=0}};
 function fidx(f){const t=f.t;switch(f.st){
   case 'idle':case 'rec':return t%800<400?0:1;case 'walk':return t%320<160?2:3;case 'jump':return 4;
   case 'bonk':return t<140+(f.wind||0)?5:6;case 'dodge':return 7;case 'hit':return 8;case 'ko':return t<320?8:9}return 0}
-function tryHit(a,d){if(!d||d.st==='ko'||d.st==='dodge'||d.y<-100)return;const dx=(d.x-a.x)*a.face;if(dx<=0||dx>a.c.reach)return;
-  d.hits++;d.vx=0;d.landed=0;if(d.hits>=10){sfx('ko');d.st='ko';d.t=0;d.star=Infinity;M.ph='ko';M.lose=d}else{d.combo=d.st==='hit'||d.woke>0?(d.combo||0)+1:0;d.st='hit';d.t=0;d.star=900;d.x+=a.face*(36+22*Math.min(3,d.combo))}return true}
-function stepF(f,o,I,dt){f.t+=dt;if(f.dcd>0)f.dcd-=dt;if(f.star>0)f.star-=dt;const s=dt/1000,sp=f.c.spd;
+function tryHit(a,d){if(!d||d.st==='ko'||d.y<-AIR)return;const dx=(d.x-a.x)*a.face;if(dx<=0||dx>a.c.reach)return;
+  /* trong tầm mà trượt vì Chaien đang né: hiện chữ NÉ! trên đầu Chaien */
+  if(d.st==='dodge'){if(d===M.o)d.ne=NET;return}
+  M.hs=HS;d.hits++;d.vx=0;d.landed=0;if(d.hits>=10){sfx('ko');d.st='ko';d.t=0;d.star=Infinity;M.ph='ko';M.lose=d}else{d.combo=d.st==='hit'||d.woke>0?(d.combo||0)+1:0;d.st='hit';d.t=0;d.star=900;push(d,a.face*(36+22*Math.min(3,d.combo)))}return true}
+/* bị cốc thì trượt lùi: tổng quãng như cũ nhưng trải ra KBT ms, chậm dần về cuối (phần đẩy cũ chưa trượt hết thì cộng dồn) */
+function push(d,dist){const k=d.kb,r=k?k.d*(1-ease(Math.min(1,k.t/KBT))):0;d.kb={d:dist+r,t:0}}
+function stepF(f,o,I,dt){f.t+=dt;if(f.dcd>0)f.dcd-=dt;if(f.star>0)f.star-=dt;if(f.ne>0)f.ne-=dt;const s=dt/1000,sp=f.c.spd;
   switch(f.st){
     case 'bonk':{const w=f.wind||0;if(f.t-dt<140+w&&f.t>=140+w){f.landed=tryHit(f,o);sfx(f.landed?'bonk':'swing')}if(f.t>=360+w)go(f,f.rec&&!f.landed?'rec':'idle')}break;
     case 'rec':if(f.t>=f.rec)go(f,'idle');break;
     case 'dodge':if(f.t>=300){go(f,'idle');f.dcd=f.dcdAfter||250}break;
     case 'hit':if(f.t>=320){go(f,'idle');f.woke=1}break;
     case 'ko':break;
-    case 'jump':if(I&&I.dx)f.vx+=(I.dx*sp-f.vx)*Math.min(1,8*s);f.x+=f.vx*s;break;
+    case 'jump':if(I&&I.dx)f.vx+=(I.dx*sp*JX-f.vx)*Math.min(1,8*s);f.x+=f.vx*s;break;
     default:
-      if(!I){go(f,'idle');break}
+      if(!I||f.lag>0){go(f,'idle');break}
       if(I.bonk){go(f,'bonk');f.landed=false;f.wind=I.wind||0;break}
       if(I.dodge&&f.dcd<=0){go(f,'dodge');sfx('dodge');break}
-      if(I.jump){go(f,'jump');sfx('jump');f.vy=-JV;f.vx=I.dx*sp*1.05;f.dust={x:f.x,face:f.face};break}
+      if(I.jump){go(f,'jump');sfx('jump');f.vy=-JV;f.vx=I.dx*sp*JX;f.dust={x:f.x,face:f.face};break}
       if(I.dx){go(f,'walk');f.x+=I.dx*sp*(I.sp||1)*s}else go(f,'idle')}
-  if(f.y<0||f.vy<0){f.vy+=GRAV*s;f.y+=f.vy*s;if(f.y>=0){f.y=0;f.vy=0;f.vx=0;f.dust=null;if(f.st==='jump')go(f,'idle')}}
+  if(f.lag>0)f.lag-=dt;
+  if(f.y<0||f.vy<0){f.vy+=GRAV*s;f.y+=f.vy*s;if(f.y>=0){f.y=0;f.vy=0;f.vx=0;f.dust=null;if(f.st==='jump'){go(f,'idle');f.lag=LAG}}}
   if(f.st==='idle'||f.st==='walk'||f.st==='jump'){if(o){const d=o.x-f.x;if(Math.abs(d)>4)f.face=d>0?1:-1}else if(I&&I.dx)f.face=I.dx}
+  /* trượt lùi khi bị cốc */
+  if(f.kb){const k=f.kb,q0=ease(Math.min(1,k.t/KBT));k.t+=dt;f.x+=k.d*(ease(Math.min(1,k.t/KBT))-q0);if(k.t>=KBT)f.kb=null}
   f.x=Math.max(f.lo,Math.min(f.hi,f.x))}
 function sep(a,b){if(a.st==='ko'||b.st==='ko'||a.y<-60||b.y<-60)return;const d=b.x-a.x,ad=Math.abs(d);if(ad>=MINSEP)return;
   const s=d===0?a.face:Math.sign(d),p=(MINSEP-ad)/2;a.x-=s*p;b.x+=s*p;
   for(const f of[a,b])f.x=Math.max(XL,Math.min(XR,f.x));const r=MINSEP-Math.abs(b.x-a.x);
   if(r>0){if(a.x<=XL||a.x>=XR)b.x+=s*r;else a.x-=s*r}}
-/* giữ ↑ cùng ← / → là nhảy chéo; giữ ↑ thì đáp xuống nhảy tiếp */
-function pin(){const dx=(held.ArrowRight?1:0)-(held.ArrowLeft?1:0);return{dx,bonk:hit('Space'),dodge:hit('ArrowDown'),jump:hit('ArrowUp')||!!held.ArrowUp}}
+/* ↑ cùng ← / → là nhảy chéo; muốn nhảy tiếp phải nhả ↑ rồi bấm lại.
+   Chỉ lấy phím khỏi bộ đệm khi nhân vật làm được (đang đứng/đi, hết khựng khi đáp; né thì phải hết thời gian chờ né),
+   còn không thì phím nằm chờ trong bộ đệm; mỗi lần lấy 1 hành động: cốc > né > nhảy */
+const free=f=>(f.st==='idle'||f.st==='walk')&&!(f.lag>0);
+function pin(f){const I={dx:(held.ArrowRight?1:0)-(held.ArrowLeft?1:0)};if(!free(f))return I;
+  if(hit('Space'))I.bonk=1;else if(f.dcd<=0&&hit('ArrowDown'))I.dodge=1;else if(hit('ArrowUp'))I.jump=1;return I}
 
 /* thông số độ khó của Chaien */
 const AIP={prec:160,d0:.5,dmax:.6,wake:.5,open:.7,orng:70,wind:200,D:20,rec:220,dcd:550,cd0:500,cdR:350};
@@ -277,14 +296,15 @@ function aiIn(c,p,dt){const A=M.ai,I={dx:0},dist=Math.abs(p.x-c.x),dir=Math.sign
   A.cd-=dt;A.t-=dt;A.spam*=Math.exp(-dt/1600);if(p.st==='bonk'&&p.t<=dt){A.spam++;A.rt=80+Math.random()*120;A.react=false}
   const woke=c.woke;c.woke=0;
   if(c.st==='jump'){I.dx=A.jdx;return I}
-  if(c.st!=='idle'&&c.st!=='walk'||p.st==='ko')return I;
+  if(c.st!=='idle'&&c.st!=='walk'||c.lag>0||p.st==='ko')return I;
   const fwd=()=>{I.dx=dir},bk=()=>{if(behind>70)I.dx=-dir},strike=w=>{I.bonk=1;I.wind=w;afterBonk(A);return I};
   /* vừa hết choáng mà người chơi đang cốc tiếp: thường né để không bị cốc liên hoàn */
   if(woke&&p.st==='bonk'&&p.t<125&&dist<=pR+15&&Math.random()<AIP.wake){I.dodge=1;A.react=true;A.mode='punish';A.t=700;return I}
   /* né như người thật: chỉ kịp nếu phản ứng nhanh hơn 130ms (khoảng 4 lần trong 10) */
   if(p.st==='bonk'&&!A.react&&p.t>=A.rt){A.react=true;
     if(p.t<130&&dist<=pR+15&&c.dcd<=0&&Math.random()<Math.min(AIP.dmax,AIP.d0+.04*A.spam)){I.dodge=1;A.mode='punish';A.t=700;return I}}
-  const open=(p.st==='bonk'&&p.t>=150)||(p.st==='dodge'&&p.t>180)||(p.st==='jump'&&p.vy>200&&p.y>-80);
+  /* người chơi hở: cốc hụt, né xong, sắp đáp (khoảng 100ms cuối cú nhảy như trước) và lúc khựng khi đáp */
+  const open=(p.st==='bonk'&&p.t>=150)||(p.st==='dodge'&&p.t>180)||(p.st==='jump'&&p.vy>200&&p.y>-150)||p.lag>0;
   if(open&&!A.open&&dist<=cR+AIP.orng&&Math.random()<AIP.open){A.mode='punish';A.t=650}A.open=open;
   const inr=dist<=cR-8;
   switch(A.mode){
@@ -292,16 +312,19 @@ function aiIn(c,p,dt){const A=M.ai,I={dx:0},dist=Math.abs(p.x-c.x),dir=Math.sign
     case 'poke':if(inr&&A.cd<=0)return strike(AIP.wind);fwd();I.sp=1.15;if(A.t<=0)pick(A,c,p);break;
     case 'retreat':bk();I.sp=.95;if(A.t<=0||behind<=70)pick(A,c,p);break;
     case 'bait':{const D=A.t>450?pR-15:pR+70;if(dist>D+12)fwd();else if(dist<D-12)bk();if(A.t<=0)pick(A,c,p)}break;
-    case 'jumpin':if(dist<430&&dist>170){I.jump=1;I.dx=dir;A.jdx=dir;A.mode='poke';A.t=900}else if(dist>=430)fwd();else bk();if(A.t<=0)pick(A,c,p);break;
+    /* nhảy áp sát: đáp xuống cách người chơi 20–280 như trước (nhảy giờ xa hơn nên tính theo quãng bay, không bay qua đầu người chơi) */
+    case 'jumpin':{const land=dist-c.c.spd*JX*JT;if(land>20&&land<280){I.jump=1;I.dx=dir;A.jdx=dir;A.mode='poke';A.t=900}else if(land>=280)fwd();else bk();if(A.t<=0)pick(A,c,p)}break;
     case 'wait':if(A.t<=0)pick(A,c,p);break;
     default:{const D=pR+AIP.D+A.jit;if(dist>D+20)fwd();else if(dist<D-20)bk();if(A.t<=0)pick(A,c,p)}}
   if(!I.jump&&inr&&A.cd<=0&&A.mode!=='retreat'&&A.mode!=='bait'&&Math.random()<.08)return strike(AIP.wind);
   return I}
 function stepFight(dt){const p=M.p,o=M.o;M.t+=dt;
   if(M.ph==='end')return;
+  /* khựng hình khi cốc trúng: dừng cả 2 nhân vật, phím bấm lúc này nằm chờ trong bộ đệm */
+  if(M.hs>0){M.hs-=dt;return}
   const live=M.ph==='fight';
   if(M.ph==='intro'&&M.t>=1200){M.ph='fight';M.t=0}
-  stepF(p,o,live?pin():null,dt);stepF(o,p,live?aiIn(o,p,dt):null,dt);sep(p,o);
+  stepF(p,o,live?pin(p):null,dt);stepF(o,p,live?aiIn(o,p,dt):null,dt);sep(p,o);
   if(live){M.ct+=dt;while(M.ct>=1000&&M.ph==='fight'){M.ct-=1000;M.clock--;if(M.clock<=0){M.clock=0;M.ph='end';M.res=o.hits>p.hits?'win':'ko';sfx(M.res==='win'?'win':'lose')}}}
   if(M.ph==='ko'&&M.lose){if(M.lose.t>=320&&!M.res){M.res=M.lose===o?'win':'ko';sfx(M.res==='win'?'win':'lose')}if(M.lose.t>=1720)M.ph='end'}}
 
@@ -320,6 +343,8 @@ function bar(x,f,side){const y=50,w=470,h=38,ix=x+4,iw=w-8,dm=Math.min(10,f.hits
   X.fillStyle=C.blk;X.fillRect(x-2,y-2,w+4,h+4);X.fillStyle=C.wht;X.fillRect(x,y,w,h);
   X.fillStyle=C.lem;X.fillRect(ix,y+4,iw,h-8);X.fillStyle=C.red;X.fillRect(side<0?ix:ix+iw-dm,y+4,dm,h-8)}
 const nameCol=j=>j<5?C.yel:C.gold;
+/* chữ NÉ! nhỏ trên đầu Chaien khi cú cốc trượt vì Chaien né: màu và viền như tên trên HUD; đặt theo đầu ở dáng đứng để chữ không nhảy khi đổi dáng */
+function neTxt(f){if(!(f.ne>0))return;const h=HEAD[f.c.k][0],s=f.c.s,u=2.78;bh('NÉ!',f.x+f.face*h[0]*s,GROUND+f.y+h[1]*s-11*u-22,u,nameCol,.5,C.blk)}
 function hud(){const p=M.p,o=M.o;bar(40,p,-1);bar(690,o,1);
   const v=String(M.clock).padStart(2,'0'),s=3.9;for(let i=0;i<2;i++)X.drawImage(IMG.digits,+v[i]*10,0,10,14,600-10*s+i*10*s,40,10*s,14*s);
   const vs=IMG.vs;X.drawImage(vs,600-vs.width*1.1,100,vs.width*2.2,vs.height*2.2);
@@ -334,7 +359,7 @@ function dFight(){X.drawImage(IMG.court,100,0,1335.7,1024,0,0,W,H);
   const fs=M.o.st==='bonk'&&M.p.st!=='bonk'?[M.p,M.o]:[M.o,M.p];
   for(const f of fs)if(f.dust)drawDust(f);
   for(const f of fs){stars(f,false);drawF(f);stars(f,true)}
-  hud();if(M.ph==='intro')mid('fight');if(M.res)mid(M.res==='win'?'win':'ko');if(M.ph==='end')restart()}
+  neTxt(M.o);hud();if(M.ph==='intro')mid('fight');if(M.res)mid(M.res==='win'?'win':'ko');if(M.ph==='end')restart()}
 
 
 /* ================= CRT: màn hình hơi cong, đường quét ngang, lưới RGB mờ, loè sáng nhẹ, tách màu ở viền, tối góc ================= */
@@ -522,19 +547,21 @@ function drawHint(mode){const H=TU.hint,k=H.k,d=H.d,hh=HI.ih*k;TU.hm=mode;if(mod
 let nav=null;
 for(const[el,v]of[[NBK,'back'],[NCT,'cont']]){el.addEventListener('pointerdown',e=>{e.preventDefault();au();nav=v});el.addEventListener('contextmenu',e=>e.preventDefault())}
 /* d-pad: 6 hướng như sprite sheet (lên, xuống, trái, phải, chéo trái lên, chéo phải lên); chéo xuống tính là xuống (né).
-   Góc chéo lên rộng 50° để dễ bấm lên + tiến/lùi cùng lúc; đặt 2 ngón (một ngón lên, một ngón trái/phải) cũng thành chéo */
+   Góc (0° = phải, ngược chiều kim đồng hồ): phải 315–35°, chéo phải-lên 35–65°, lên 65–115°, chéo trái-lên 115–145°, trái 145–225°, xuống 225–315°.
+   Trái/phải rộng để đi ngang mà ngón cái lệch lên chút không thành nhảy; vùng chết giữa bán kính 15% bề rộng d-pad.
+   Đặt 2 ngón (một ngón lên, một ngón trái/phải) cũng thành chéo */
 const DK={up:['ArrowUp'],down:['ArrowDown'],left:['ArrowLeft'],right:['ArrowRight'],ul:['ArrowUp','ArrowLeft'],ur:['ArrowUp','ArrowRight']};
 const DROW={up:0,down:1,left:2,right:3,ul:4,ur:5};
 const dps={dir:null,shown:'up',ph:'idle',t0:0,ptr:new Map()},bts={ph:'idle',t0:0,id:null};
-function dirAt(e){const D=TU.dp,dx=e.clientX-D.cx,dy=D.cy-e.clientY;if(Math.hypot(dx,dy)<D.w*.08)return null;
-  let a=Math.atan2(dy,dx)*180/Math.PI;if(a<0)a+=360;return a<25||a>=315?'right':a<75?'ur':a<105?'up':a<155?'ul':a<225?'left':'down'}
+function dirAt(e){const D=TU.dp,dx=e.clientX-D.cx,dy=D.cy-e.clientY;if(Math.hypot(dx,dy)<D.w*.15)return null;
+  let a=Math.atan2(dy,dx)*180/Math.PI;if(a<0)a+=360;return a<35||a>=315?'right':a<65?'ur':a<115?'up':a<145?'ul':a<225?'left':'down'}
 /* gộp hướng của các ngón đang chạm d-pad: lên + trái/phải thành chéo; trái và phải cùng lúc thì lấy ngón chạm sau */
 function dpUpd(){let up=0,dn=0,l=0,r=0,lt=-1,rt=-1;
   for(const p of dps.ptr.values()){const ks=p.dir?DK[p.dir]:[];if(ks.includes('ArrowUp'))up=1;if(ks.includes('ArrowDown'))dn=1;
     if(ks.includes('ArrowLeft')&&p.t>lt){l=1;lt=p.t}if(ks.includes('ArrowRight')&&p.t>rt){r=1;rt=p.t}}
   if(l&&r){if(lt>rt)r=0;else l=0}setDir(up?(l?'ul':r?'ur':'up'):dn?'down':l?'left':r?'right':null)}
 function setDir(n){if(n===dps.dir)return;const a=dps.dir?DK[dps.dir]:[],b=n?DK[n]:[];
-  for(const k of a)if(!b.includes(k))held[k]=0;for(const k of b)if(!a.includes(k)){held[k]=1;buf[k]=6}
+  for(const k of a)if(!b.includes(k))held[k]=0;for(const k of b)if(!a.includes(k)){held[k]=1;buf[k]=BUF}
   if(n){dps.shown=n;dps.ph='press'}else if(dps.dir)dps.ph='rel';dps.t0=performance.now();dps.dir=n}
 /* chạm có nằm trong hình tròn của nút không (góc ô vuông của vùng chạm không tính) */
 const inZ=(e,z)=>z&&Math.hypot(e.clientX-z.cx,e.clientY-z.cy)<=z.R;
@@ -544,7 +571,7 @@ ZL.addEventListener('pointermove',e=>{const p=dps.ptr.get(e.pointerId);if(!p)ret
 const dpEnd=e=>{if(dps.ptr.delete(e.pointerId))dpUpd()};
 for(const n of['pointerup','pointercancel','lostpointercapture'])ZL.addEventListener(n,dpEnd);
 ZR.addEventListener('pointerdown',e=>{if(!inZ(e,TU.zr))return;e.preventDefault();au();if(bts.id!==null)return;bts.id=e.pointerId;try{ZR.setPointerCapture(e.pointerId)}catch(_){}
-  held.Space=1;buf.Space=6;bts.ph='press';bts.t0=performance.now()});
+  held.Space=1;buf.Space=BUF;bts.ph='press';bts.t0=performance.now()});
 const btEnd=e=>{if(e.pointerId===bts.id){bts.id=null;held.Space=0;bts.ph='rel';bts.t0=performance.now()}};
 for(const n of['pointerup','pointercancel','lostpointercapture'])ZR.addEventListener(n,btEnd);
 for(const z of[ZL,ZR])z.addEventListener('contextmenu',e=>e.preventDefault());
@@ -570,11 +597,11 @@ addEventListener('touchstart',()=>{if(!TOUCH){TOUCH=true;setMode()}},{passive:tr
 /* ================= VÒNG LẶP ================= */
 const toTitle=()=>{scene='title';tsel=0;M=null;PR=null;TT=0};
 const toSelP=()=>{scene='selP';sel=0;selT=0;PR=null};
-function step(dt){const t=tap;tap=null;GT+=dt;selT+=dt;TT+=dt;
+function step(dt){const t=tap,sc=scene;tap=null;GT+=dt;selT+=dt;TT+=dt;
   if(scene==='title'){const was=tsel;if(hit('ArrowUp'))tsel=0;if(hit('ArrowDown'))tsel=1;
     let g=ok();menuRows().forEach((r,i)=>{if(inR(t,r.box)){if(tsel===i)g=true;else tsel=i}});if(tsel!==was)sfx('move');
     if(g){sfx('ok');if(tsel===0)toSelP();else startPractice()}}
-  else if(scene==='htp'){stepF(PR,null,pin(),dt);
+  else if(scene==='htp'){stepF(PR,null,pin(PR),dt);
     if(hit('Enter')||nav==='cont'||(!isT()&&inR(t,CONT))){sfx('ok');toSelP()}else if(hit('Escape')||nav==='back'||(!isT()&&inR(t,BACK))){sfx('back');toTitle()}}
   else if(scene==='selP'){const was=sel;if(hit('ArrowLeft'))sel=0;if(hit('ArrowRight'))sel=1;
     let g=ok();PB.forEach((b,i)=>{if(inR(t,b,10)){if(sel===i)g=true;else sel=i}});if(sel!==was){selT=0;sfx('move')}
@@ -584,7 +611,10 @@ function step(dt){const t=tap;tap=null;GT+=dt;selT+=dt;TT+=dt;
     if(g){if(osel===0){sfx('pick');startFight()}else sfx('deny')}else if(hit('Escape')||nav==='back'||(!isT()&&inR(t,BACK))){sfx('back');scene='selP';selT=0}}
   else if(scene==='fight'){
     if(M.ph==='end'&&(ok()||hit('Escape')||inR(t,RB))){sfx('ok');toTitle()}else stepFight(dt)}
-  nav=null;for(const k in buf)if(buf[k]>0)buf[k]--}
+  /* đang khựng khi đáp: phím cốc / né / nhảy không bị trừ bộ đệm, nên bấm trong 150ms cuối cú nhảy hay lúc khựng thì ra ngay khi hết khựng.
+     Đổi màn thì xoá bộ đệm để phím bấm dở ở màn trước không lọt sang màn sau */
+  const me=scene==='htp'?PR:scene==='fight'&&M?M.p:null,keep=me&&me.lag>0;
+  nav=null;for(const k in buf)if(scene!==sc)buf[k]=0;else if(buf[k]>0&&!(keep&&ACT.includes(k)))buf[k]--}
 const DR={title:dTitle,htp:dHtp,selP:dSelP,selO:dSelO,fight:dFight};
 function draw(){X.setTransform(K,0,0,K,0,0);X.imageSmoothingEnabled=false;X.fillStyle='#000';X.fillRect(0,0,W,H);DR[scene]()}
 let last=0,acc=0;const DT=1000/60;
