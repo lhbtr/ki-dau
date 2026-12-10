@@ -86,13 +86,17 @@ function ring(x,y,w,h,o,t,col){X.fillStyle=col;x+=o;y+=o;w-=2*o;h-=2*o;X.fillRec
 function txt(s,x,y,size,col,al,fam){X.fillStyle=col;X.textAlign=al;X.textBaseline='alphabetic';X.font='500 '+size+'px '+(fam||'BCGrid')+', monospace';X.fillText(s,x,y)}
 
 /* sprite sheet: [x,y,w,h,neo] cho F1..F10, 2 cụm bụi F11 */
-const SPD={"td":{"fr":[[0,8,114,242,49.5],[172,10,114,240,51.5],[378,18,114,232,49.5],[596,16,100,234,49.5],[780,50,116,200,63.5],[960,0,100,250,49.5],[1120,32,158,218,49.5],[1342,48,162,204,51.5],[1584,32,80,220,63.5],[1732,194,220,58,51.5],[1976,210,58,42,29.0],[2060,210,58,42,29.0]],"feet":[-49.5,51.5]},"ap":{"fr":[[65,18,158,329,75.5],[305,18,159,329,76.5],[575,24,163,323,76.5],[862,20,136,327,77.5],[1095,67,155,280,89.5],[1336,1,132,346,78.5],[1535,45,216,302,75.5],[1817,58,232,290,95.5],[2137,46,123,305,86.5],[2302,272,291,79,79.5],[2646,296,77,52,38.5],[2757,298,77,50,38.5]],"feet":[-75.5,76.5]},"ch":{"fr":[[31,16,142,246,58.0],[250,19,134,243,58.0],[448,20,151,242,62.0],[629,13,141,249,76.0],[820,4,148,247,94.0],[1031,1,141,261,58.0],[1230,5,160,257,58.0],[1423,32,159,229,92.0],[1627,33,127,229,63.0],[1780,194,212,67,67.0],[2026,218,58,42,29.0],[2110,218,58,42,29.0]],"feet":[-58.0,78.0],"h1":246}};
+const SPD={"td":{"fr":[[0,8,114,242,49.5],[172,10,114,240,51.5],[378,18,114,232,49.5],[596,16,100,234,49.5],[780,50,116,200,63.5],[960,0,100,250,49.5],[1120,32,158,218,49.5],[1342,48,162,204,51.5],[1584,32,80,220,63.5],[1732,194,220,58,51.5],[1976,210,58,42,29.0],[2060,210,58,42,29.0]],"feet":[-49.5,51.5]},"ap":{"fr":[[65,18,158,329,75.5],[305,18,159,329,76.5],[575,24,163,323,76.5],[862,20,136,327,77.5],[1095,67,155,280,89.5],[1336,1,132,346,78.5],[1535,45,216,302,75.5],[1817,58,232,290,95.5],[2137,46,123,305,86.5],[2302,272,291,79,79.5],[2646,296,77,52,38.5],[2757,298,77,50,38.5]],"feet":[-75.5,76.5]},"ch":{"fr":[[31,16,142,246,58.0],[250,19,134,243,58.0],[448,20,151,242,62.0],[629,13,141,249,76.0],[820,4,148,247,94.0],[1031,1,141,261,58.0],[1230,5,160,257,58.0],[1423,32,159,229,92.0],[1627,33,127,229,63.0],[1780,194,212,67,67.0],[2026,218,58,42,29.0],[2110,218,58,42,29.0]],"feet":[-58.0,78.0],"h1":246},"bl":{"fr":[[8,11,104,177,49],[136,11,105,177,49],[259,11,114,177,51],[403,11,83,177,34],[515,11,114,177,46],[648,11,105,177,50],[768,19,120,169,47],[896,48,120,140,52],[1051,11,66,177,26],[1152,152,120,36,60],[1280,118,120,70,60]],"feet":[-47,53],"dk":"ch","fall":10}};
 /* đỉnh đầu theo từng frame (so với điểm neo, đáy frame) cho hiệu ứng sao */
-const HEAD={"td":[[3,-242],[2,-240],[5,-232],[-8,-234],[3,-200],[3,-242],[3,-242],[-8,-204],[-24,-220],[138,-58]],"ap":[[9,-329],[9,-329],[4,-323],[-18,-327],[5,-280],[9,-329],[9,-329],[-37,-290],[-26,-305],[173,-79]],"ch":[[15,-246],[6,-243],[14,-242],[2,-249],[-12,-247],[15,-246],[15,-246],[-30,-229],[-1,-229],[119,-59]]};
-/* s: tỉ lệ khi đánh (Thanhdraw = Anh Phan cao 340, Chaien cao 258 ~ ngang nắm đấm); ps/pox: tỉ lệ và lề trong khung chọn */
+const HEAD={"td":[[3,-242],[2,-240],[5,-232],[-8,-234],[3,-200],[3,-242],[3,-242],[-8,-204],[-24,-220],[138,-58]],"ap":[[9,-329],[9,-329],[4,-323],[-18,-327],[5,-280],[9,-329],[9,-329],[-37,-290],[-26,-305],[173,-79]],"ch":[[15,-246],[6,-243],[14,-242],[2,-249],[-12,-247],[15,-246],[15,-246],[-30,-229],[-1,-229],[119,-59]],"bl":[[12,-177],[12,-177],[11,-177],[14,-177],[28,-175],[7,-161],[14,-167],[-36,-138],[16,-156],[-48,-35],[5,-55]]};
+/* s: tỉ lệ khi đánh (Thanhdraw = Anh Phan cao 340, Chaien = Bully cao 258 ~ ngang nắm đấm); ps/pox: tỉ lệ và lề trong khung chọn.
+   Bully dùng chung tốc độ, tầm cốc và AI với Chaien; sheet của Bully không có khung khói nên mượn khói của Chaien (SPD.bl.dk) */
 const FT={td:{name:'THANHDRAW',k:'td',s:1.405,ps:1.566,pox:77.8,spd:300,reach:210},
   ap:{name:'ANH PHAN',k:'ap',s:1.033,ps:1.191,pox:61.9,spd:300,reach:210},
-  ch:{name:'CHAIEN',k:'ch',s:1.049,ps:1.435,pox:20.6,spd:230,reach:188}};
+  ch:{name:'CHAIEN',k:'ch',s:1.049,ps:1.435,pox:20.6,spd:230,reach:188},
+  bl:{name:'BULLY',k:'bl',s:1.458,ps:2,pox:18.5,spd:230,reach:188}};
+/* đối thủ trong màn SELECT OPP theo thứ tự ô (ô còn lại là dấu ?), OCX: đoạn ảnh sân làm nền cho từng ô */
+const OPS=[FT.ch,FT.bl],OCX=[261.7,900];
 
 const IMG={},WHT={},FAIL=[];
 /* mạng chập chờn: ảnh lỗi thì thử tải lại 2 lần; vẫn lỗi thì báo người chơi tải lại trang thay vì để màn hình đen */
@@ -170,7 +174,8 @@ function portrait(b,c,on,cx){X.save();X.beginPath();X.rect(b.x,b.y,b.w,b.h);X.cl
   if(on){const t=selT%(IDLE2+PJT);
     if(t<IDLE2)fi=t%800<400?0:1;
     else{const u=(t-IDLE2)/PJT;fi=4;y=-PJH*4*u*(1-u);
-      [[10,d.feet[0]],[11,d.feet[1]]].forEach(([i,o])=>{const f=d.fr[i];X.drawImage(IMG[c.k],f[0],f[1],f[2],f[3],ax+o*ps-f[2]*ps/2,gy-f[3]*ps,f[2]*ps,f[3]*ps)})}}
+      const dk=d.dk||c.k,dp=FT[dk].ps,e=ease(Math.min(1,u*PJT/DRT))*DRIFTP;
+      [[10,d.feet[0]],[11,d.feet[1]]].forEach(([i,o])=>{const f=SPD[dk].fr[i];X.drawImage(IMG[dk],f[0],f[1],f[2],f[3],ax+o*ps+Math.sign(o)*e-f[2]*dp/2,gy-f[3]*dp,f[2]*dp,f[3]*dp)})}}
   const f=d.fr[fi];X.drawImage(IMG[c.k],f[0],f[1],f[2],f[3],ax-f[4]*ps,gy+y-f[3]*ps,f[2]*ps,f[3]*ps);X.restore()}
 function frame(b,on){const{x,y,w,h}=b;
   if(!on){ring(x,y,w,h,0,5,C.gold);return}
@@ -196,8 +201,8 @@ function dSelP(){guide();const cs=[FT.td,FT.ap];
   PB.forEach((b,i)=>{portrait(b,cs[i],i===sel,212);frame(b,i===sel);bh(cs[i].name,b.x+b.w/2,693.5,2.78,C.wht,.5)});
   upTri(PB[sel].x+PB[sel].w/2,C.red);bh('SELECT PLAYER',600,792,4.91,C.wht,.5);if(!isT())back()}
 function dSelO(){guide();
-  OB.forEach((b,i)=>{if(i===0)portrait(b,FT.ch,osel===0,261.7);else q(b);frame(b,i===osel)});
-  bh('CHAIEN',OB[0].x+OB[0].w/2,693.5,2.78,C.wht,.5);upTri(OB[osel].x+OB[osel].w/2,C.red);bh('SELECT OPP',600,792,4.91,C.wht,.5);if(!isT())back()}
+  OB.forEach((b,i)=>{if(OPS[i])portrait(b,OPS[i],osel===i,OCX[i]);else q(b);frame(b,i===osel)});
+  OPS.forEach((c,i)=>bh(c.name,OB[i].x+OB[i].w/2,693.5,2.78,C.wht,.5));upTri(OB[osel].x+OB[osel].w/2,C.red);bh('SELECT OPP',600,792,4.91,C.wht,.5);if(!isT())back()}
 
 /* ================= HOW TO PLAY: tập thử trong khung ================= */
 /* khung tập là một góc nhìn thu nhỏ của sân đấu: x_khung = 139.7 + 0.8009·x, y_khung = -118.6 + 0.8009·y */
@@ -212,7 +217,8 @@ function key(b){const u=b.h/12,cw=Math.round(b.w/u),on=!!held[b.k],face=on?C.yel
   const o=on?1:0;for(let j=1;j<11;j++)for(let i=1;i<cw-1;i++)P(i,j,j===10&&!on?C.dgold:(j<1+o?C.blk:face));
   if(b.g){const vert=b.g==='u'||b.g==='d',gw=vert?7:6,gh=vert?6:7,gx=Math.floor((cw-gw)/2),gy=(vert?3:2)+o;
     for(let j=0;j<gh;j++)for(let i=0;i<gw;i++)if(glyphAt(b.g,i,j))P(gx+i,gy+j,gl)}}
-function startPractice(){PR=mkF(FT.td,355,1);PR.lo=40;PR.hi=680;scene='htp'}
+/* màn tập: nhảy thấp như trước (JV 930, GRAV 2900, đỉnh ≈ 140) để đầu không chạm mép trên khung tập; màn đấu vẫn nhảy cao qua đầu đối thủ */
+function startPractice(){PR=mkF(FT.td,355,1);PR.lo=40;PR.hi=680;PR.jv=930;PR.g=2900;scene='htp'}
 /* roundRect chỉ có từ Safari 16 / Chrome 99: máy cũ tự vẽ góc bo bằng arcTo, không thì game đứng hình ở HOW TO PLAY */
 function rrect(x,y,w,h,r){if(X.roundRect){X.roundRect(x,y,w,h,r);return}
   X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.arcTo(x+w,y+h,x,y+h,r);X.arcTo(x,y+h,x,y,r);X.arcTo(x,y,x+w,y,r);X.closePath()}
@@ -236,18 +242,18 @@ const LAG=110,AIR=.9*-HEAD.ch[0][1]*FT.ch.s,KBT=140,HS=50,NET=400;
 const ease=q=>1-(1-q)*(1-q);
 const mkF=(c,x,face)=>({c,x,y:0,vy:0,vx:0,face,st:'idle',t:0,hits:0,dcd:0,dust:null,star:0,lo:XL,hi:XR});
 const newAI=()=>({cd:900,react:false,open:false,mode:'space',t:700,jit:0,jdx:0,spam:0,rt:999});
-function startFight(){const o=mkF(FT.ch,900,-1);o.rec=AIP.rec;o.dcdAfter=AIP.dcd;const p=mkF(P,305,1);p.rec=AIP.prec;sfx('fight');M={p,o,ph:'intro',t:0,clock:99,ct:0,res:null,lose:null,ai:newAI()};scene='fight'}
+function startFight(){const o=mkF(OPS[osel],900,-1);o.rec=AIP.rec;o.dcdAfter=AIP.dcd;const p=mkF(P,305,1);p.rec=AIP.prec;sfx('fight');M={p,o,ph:'intro',t:0,clock:99,ct:0,res:null,lose:null,ai:newAI()};scene='fight'}
 const go=(f,st)=>{if(f.st!==st){f.st=st;f.t=0}};
 function fidx(f){const t=f.t;switch(f.st){
   case 'idle':case 'rec':return t%800<400?0:1;case 'walk':return t%320<160?2:3;case 'jump':return 4;
-  case 'bonk':return t<140+(f.wind||0)?5:6;case 'dodge':return 7;case 'hit':return 8;case 'ko':return t<320?8:9}return 0}
+  case 'bonk':return t<140+(f.wind||0)?5:6;case 'dodge':return 7;case 'hit':return 8;case 'ko':{const fl=SPD[f.c.k].fall;return t<320?8:fl&&t<720?fl:9}}return 0}
 function tryHit(a,d){if(!d||d.st==='ko'||d.y<-AIR)return;const dx=(d.x-a.x)*a.face;if(dx<=0||dx>a.c.reach)return;
-  /* trong tầm mà trượt vì Chaien đang né: hiện chữ NÉ! trên đầu Chaien */
+  /* trong tầm mà trượt vì đối thủ (Chaien, Bully) đang né: hiện chữ NÉ! trên đầu đối thủ */
   if(d.st==='dodge'){if(d===M.o)d.ne=NET;return}
   M.hs=HS;d.hits++;d.vx=0;d.landed=0;if(d.hits>=10){sfx('ko');d.st='ko';d.t=0;d.star=Infinity;M.ph='ko';M.lose=d}else{d.combo=d.st==='hit'||d.woke>0?(d.combo||0)+1:0;d.st='hit';d.t=0;d.star=900;push(d,a.face*(36+22*Math.min(3,d.combo)))}return true}
 /* bị cốc thì trượt lùi: tổng quãng như cũ nhưng trải ra KBT ms, chậm dần về cuối (phần đẩy cũ chưa trượt hết thì cộng dồn) */
 function push(d,dist){const k=d.kb,r=k?k.d*(1-ease(Math.min(1,k.t/KBT))):0;d.kb={d:dist+r,t:0}}
-function stepF(f,o,I,dt){f.t+=dt;if(f.dcd>0)f.dcd-=dt;if(f.star>0)f.star-=dt;if(f.ne>0)f.ne-=dt;const s=dt/1000,sp=f.c.spd;
+function stepF(f,o,I,dt){f.t+=dt;if(f.dust)f.dust.t+=dt;if(f.dcd>0)f.dcd-=dt;if(f.star>0)f.star-=dt;if(f.ne>0)f.ne-=dt;const s=dt/1000,sp=f.c.spd;
   switch(f.st){
     case 'bonk':{const w=f.wind||0;if(f.t-dt<140+w&&f.t>=140+w){f.landed=tryHit(f,o);sfx(f.landed?'bonk':'swing')}if(f.t>=360+w)go(f,f.rec&&!f.landed?'rec':'idle')}break;
     case 'rec':if(f.t>=f.rec)go(f,'idle');break;
@@ -259,10 +265,10 @@ function stepF(f,o,I,dt){f.t+=dt;if(f.dcd>0)f.dcd-=dt;if(f.star>0)f.star-=dt;if(
       if(!I||f.lag>0){go(f,'idle');break}
       if(I.bonk){go(f,'bonk');f.landed=false;f.wind=I.wind||0;break}
       if(I.dodge&&f.dcd<=0){go(f,'dodge');sfx('dodge');break}
-      if(I.jump){go(f,'jump');sfx('jump');f.vy=-JV;f.vx=I.dx*sp*JX;f.dust={x:f.x,face:f.face};break}
+      if(I.jump){go(f,'jump');sfx('jump');f.vy=-(f.jv||JV);f.vx=I.dx*sp*JX;f.dust={x:f.x,face:f.face,t:0};break}
       if(I.dx){go(f,'walk');f.x+=I.dx*sp*(I.sp||1)*s}else go(f,'idle')}
   if(f.lag>0)f.lag-=dt;
-  if(f.y<0||f.vy<0){f.vy+=GRAV*s;f.y+=f.vy*s;if(f.y>=0){f.y=0;f.vy=0;f.vx=0;f.dust=null;if(f.st==='jump'){go(f,'idle');f.lag=LAG}}}
+  if(f.y<0||f.vy<0){f.vy+=(f.g||GRAV)*s;f.y+=f.vy*s;if(f.y>=0){f.y=0;f.vy=0;f.vx=0;f.dust=null;if(f.st==='jump'){go(f,'idle');f.lag=LAG}}}
   if(f.st==='idle'||f.st==='walk'||f.st==='jump'){if(o){const d=o.x-f.x;if(Math.abs(d)>4)f.face=d>0?1:-1}else if(I&&I.dx)f.face=I.dx}
   /* trượt lùi khi bị cốc */
   if(f.kb){const k=f.kb,q0=ease(Math.min(1,k.t/KBT));k.t+=dt;f.x+=k.d*(ease(Math.min(1,k.t/KBT))-q0);if(k.t>=KBT)f.kb=null}
@@ -332,8 +338,12 @@ function stepFight(dt){const p=M.p,o=M.o;M.t+=dt;
 const flash=f=>(f.st==='hit'||f.st==='ko')&&(f.t<80||(f.t>=160&&f.t<240));
 function drawF(f){const[sx,sy,sw,sh,ax]=SPD[f.c.k].fr[fidx(f)],s=f.c.s;X.save();X.translate(f.x,0);X.scale(f.face,1);
   X.drawImage(flash(f)?WHT[f.c.k]:IMG[f.c.k],sx,sy,sw,sh,-ax*s,GROUND+f.y-sh*s,sw*s,sh*s);X.restore()}
-function drawDust(f){const D=f.dust,d=SPD[f.c.k],s=f.c.s;
-  [[10,d.feet[0]],[11,d.feet[1]]].forEach(([i,off])=>{const[sx,sy,sw,sh]=d.fr[i],cx=D.x+D.face*off*s;X.drawImage(IMG[f.c.k],sx,sy,sw,sh,cx-sw*s/2,GROUND-sh*s,sw*s,sh*s)})}
+/* khói dưới chân lúc bật nhảy: 2 cụm tản dần sang 2 bên, đi DRIFT px trong DRT ms, chậm dần về cuối, tới lúc đáp thì tắt.
+   DRIFTP: quãng tản trong ô chọn nhân vật (ô hẹp nên đi ít hơn cho khói không trôi ra ngoài ô).
+   Nhân vật không có khung khói (Bully) thì mượn khói của nhân vật dk, giữ đúng cỡ khói của nhân vật đó */
+const DRIFT=40,DRIFTP=24,DRT=500;
+function drawDust(f){const D=f.dust,d=SPD[f.c.k],dk=d.dk||f.c.k,ds=FT[dk].s,s=f.c.s,e=ease(Math.min(1,D.t/DRT))*DRIFT;
+  [[10,d.feet[0]],[11,d.feet[1]]].forEach(([i,off])=>{const[sx,sy,sw,sh]=SPD[dk].fr[i],cx=D.x+D.face*off*s+Math.sign(D.face*off)*e;X.drawImage(IMG[dk],sx,sy,sw,sh,cx-sw*ds/2,GROUND-sh*ds,sw*ds,sh*ds)})}
 /* sao vàng bay vòng quanh đầu khi bị cốc: sao lớn ở phía trước, sao nhỏ ở phía sau đầu */
 function stars(f,front){if(!(f.star>0))return;const h=HEAD[f.c.k][fidx(f)],s=f.c.s,cx=f.x+f.face*h[0]*s,cy=GROUND+f.y+h[1]*s-6;
   for(let i=0;i<3;i++){const a=GT/650*6.2832+i*2.0944,sa=Math.sin(a);if(sa>0!==front)continue;
@@ -608,7 +618,7 @@ function step(dt){const t=tap,sc=scene;tap=null;GT+=dt;selT+=dt;TT+=dt;
     if(g){sfx('pick');P=sel?FT.ap:FT.td;scene='selO';osel=0;selT=0}else if(hit('Escape')||nav==='back'||(!isT()&&inR(t,BACK))){sfx('back');toTitle()}}
   else if(scene==='selO'){const was=osel;if(hit('ArrowLeft'))osel=Math.max(0,osel-1);if(hit('ArrowRight'))osel=Math.min(3,osel+1);
     let g=ok();OB.forEach((b,i)=>{if(inR(t,b,10)){if(osel===i)g=true;else osel=i}});if(osel!==was){selT=0;sfx('move')}
-    if(g){if(osel===0){sfx('pick');startFight()}else sfx('deny')}else if(hit('Escape')||nav==='back'||(!isT()&&inR(t,BACK))){sfx('back');scene='selP';selT=0}}
+    if(g){if(OPS[osel]){sfx('pick');startFight()}else sfx('deny')}else if(hit('Escape')||nav==='back'||(!isT()&&inR(t,BACK))){sfx('back');scene='selP';selT=0}}
   else if(scene==='fight'){
     if(M.ph==='end'&&(ok()||hit('Escape')||inR(t,RB))){sfx('ok');toTitle()}else stepFight(dt)}
   /* đang khựng khi đáp: phím cốc / né / nhảy không bị trừ bộ đệm, nên bấm trong 150ms cuối cú nhảy hay lúc khựng thì ra ngay khi hết khựng.
@@ -621,9 +631,9 @@ let last=0,acc=0;const DT=1000/60;
 /* hẹn khung hình kế trước khi vẽ: lỡ một khung hình lỗi thì game vẫn chạy tiếp, không đứng hẳn */
 function loop(now){requestAnimationFrame(loop);acc+=Math.min(200,now-last);last=now;while(acc>=DT){step(DT);acc-=DT}draw();CRT.render();
   if(TOUCH)tRender(now);else sRender()}
-Promise.all([...['court','td','ap','ch','title_bg','logo','halo','fight','win','ko','digits','vs','star','star2','dpad','btn'].map(loadImg),...FF.map(f=>f.load().catch(()=>0))]).then(()=>{
+Promise.all([...['court','td','ap','ch','bl','title_bg','logo','halo','fight','win','ko','digits','vs','star','star2','dpad','btn'].map(loadImg),...FF.map(f=>f.load().catch(()=>0))]).then(()=>{
   if(FAIL.length){loadFail();return}
-  for(const k of['td','ap','ch'])WHT[k]=whiten(IMG[k]);READY=true;setMode();if(!TOUCH)cv.focus();last=performance.now();requestAnimationFrame(loop)});
+  for(const k of['td','ap','ch','bl'])WHT[k]=whiten(IMG[k]);READY=true;setMode();if(!TOUCH)cv.focus();last=performance.now();requestAnimationFrame(loop)});
 }
 </script>
 </body>
