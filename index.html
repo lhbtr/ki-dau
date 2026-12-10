@@ -76,16 +76,16 @@ const ro=new ResizeObserver(fit);ro.observe(cv);fit();
 
 /* bảng màu */
 const C={blk:'#070302',wht:'#f3f5f2',red:'#ce3320',gold:'#eea325',yel:'#efc635',lem:'#ecef5e',dgold:'#b28c44',halo:'#020213'};
-/* nhịp game: TURBO = trận đấu và màn tập chạy nhanh hơn 20% (di chuyển, nhảy, ra đòn, AI; đồng hồ 99 giây và thời gian hồi skill vẫn theo giờ thật);
-   LOOP = vòng đứng thở / bước đi nhanh hơn 35% ở mọi màn (cả khung chọn nhân vật) */
-const TURBO=1.2,LOOP=1.35;
+/* nhịp game: TURBO = trận đấu và màn tập chạy nhanh hơn 8% so với bản đầu (di chuyển, nhảy, ra đòn, AI; đồng hồ 99 giây và thời gian hồi skill vẫn theo giờ thật);
+   LOOP = vòng đứng thở / bước đi nhanh hơn 12% ở mọi màn (cả khung chọn nhân vật) */
+const TURBO=1.08,LOOP=1.12;
 
-/* ================= CHỮ: mọi chữ trong game là ảnh cắt từ assets/text.png (dựng bằng tools/text-atlas.html) =================
+/* ================= CHỮ: mọi chữ trong game là ảnh cắt từ assets/text.png, không dùng font =================
    TXA["kiểu|chữ"] = [x, y, rộng, cao, bề rộng chữ, gốc x, gốc y, cỡ dựng].
    bw / bn / bo: BitHigh trắng / vàng trên cam dưới viền đen (tên nhân vật lúc đánh, MOVE, HIT) / trắng viền đen; tw: Tallreed trắng.
    2 loại này 1 ô chữ = 1 điểm ảnh, phóng to giữ cạnh vuông. gw / gs / gy: Bitcount Grid trắng / trắng viền đen / vàng, pw: Bitcount Prop trắng,
    dựng sẵn ở cỡ lớn rồi thu nhỏ mượt. TXMID: khoảng từ đường chân chữ lên đường giữa của Bitcount (theo 1px cỡ chữ).
-   Thêm chữ mới: thêm vào danh sách trong tools/text-atlas.html, mở trang đó, thay assets/text.png và dòng TXA bên dưới */
+   Thêm chữ mới thì phải dựng lại assets/text.png và dòng TXA bên dưới */
 const TXA={"gy|back":[0,0,229,66,230.4,4,62,96],"gy|continue":[231,0,460,66,460.8,4,62,96],"gw|jump overhead the opp":[693,0,902,58,907.2,-3,47,72],"gw|jump overhead":[0,68,556,58,561.6,-3,47,72],"gw|the opp":[558,68,304,58,302.4,4,47,72],"gw|rotate the device for fuller experience":[0,128,1686,58,1684.8,4,47,72],"gw|hold hit button to use skill":[0,188,1211,51,1209.6,4,47,72],"gw|hold hit button":[1213,188,649,51,648,4,47,72],"gw|to use skill":[0,241,520,51,518.4,4,47,72],"gs|press space to restart":[522,241,645,50,633.6,8,37,48],"gs|press hit button to restart":[1169,241,789,50,777.6,8,37,48],"pw|something big is coming":[0,294,570,47,566.4,4,38,48],"gs|skills need 5 seconds to reload":[572,294,905,45,892.8,8,37,48],"gs|JUMP TO DODGE":[1479,294,386,45,374.4,8,37,48],"gs|SKILL RELOADING":[0,343,444,45,432,8,37,48],"gw|use arrow keys to navigate":[446,343,753,42,748.8,4,33,48],"gw|space to select":[1201,343,436,42,432,4,33,48],"gw|use arrows to navigate":[0,390,637,42,633.6,4,33,48],"gw|loading":[639,390,205,42,201.6,4,33,48],"gw|hit button to select":[846,390,580,37,576,4,33,48],"pw|dec 2026":[1428,390,234,37,235.2,4,33,48],"bn|THANHDRAW":[1664,390,56,17,54,1,1,1],"bn|ANH PHAN":[1722,390,49,17,47,1,1,1],"bn|CHAIEN":[1773,390,33,17,31,1,1,1],"bn|BULLY":[1808,390,30,17,28,1,1,1],"bn|ZỊT":[1840,390,14,17,12,1,1,1],"bn|DÉ":[1856,390,12,17,10,1,1,1],"bn|MOVE":[1870,390,27,17,25,1,1,1],"bn|HIT":[1899,390,14,17,12,1,1,1],"bo|RESTART":[1915,390,40,17,38,1,1,1],"bw|START GAME":[1957,390,60,15,60,0,0,1],"bw|HOW TO PLAY":[0,434,68,15,68,0,0,1],"bw|SELECT PLAYER":[70,434,76,15,76,0,0,1],"bw|SELECT OPP":[148,434,58,15,58,0,0,1],"bw|THANHDRAW":[208,434,54,15,54,0,0,1],"bw|ANH PHAN":[264,434,47,15,47,0,0,1],"bw|CHAIEN":[313,434,31,15,31,0,0,1],"bw|BULLY":[346,434,28,15,28,0,0,1],"bw|ZỊT":[376,434,12,15,12,0,0,1],"bw|DÉ":[390,434,10,15,10,0,0,1],"tw|arrow keys to navigate":[402,434,99,13,99,0,0,1],"tw|down arrow to dodge":[503,434,90,13,90,0,0,1],"tw|space to hit":[595,434,51,13,51,0,0,1],"tw|hold space to use skill":[648,434,95,13,95,0,0,1],"tw|hit button to hit":[745,434,70,13,70,0,0,1],"tw|hold hit button to use skill":[817,434,114,13,114,0,0,1]},TXMID=0.2000;
 const sn=v=>Math.round(v*K)/K;
 function cell(x,y,w,h){const a=sn(x),b=sn(y);X.fillRect(a,b,sn(x+w)-a,sn(y+h)-b)}
@@ -601,16 +601,17 @@ function sRender(){if(!SP.ok)return;const sig=PKEYS.map(k=>held[k.k]?1:0).join('
     PKEYS.forEach(k=>key({k:k.k,g:k.g,x:bx+k.i*kc,y:by+k.j*kc,w:k.cw*kc,h:12*kc}))})}
 
 /* ================= ĐIỆN THOẠI, iPAD: bảng điều khiển cảm ứng ================= */
-/* 3 bố cục theo ảnh thiết kế (đơn vị pt của iPhone 16 và iPad Air 11"), d-pad phóng to và nút back dời xuống dưới nút cốc theo bản vẽ tay;
+/* 3 bố cục theo ảnh thiết kế (đơn vị pt của iPhone 16 và iPad Air 11"), d-pad to và nút back dưới nút cốc theo bản vẽ tay;
    điện thoại ngang không dùng bảng này mà tính trong phoneLand:
-   crt [trái, đỉnh, rộng] của khung game; dp [tâm x, tâm y, rộng] d-pad; bt [tâm x, tâm y, rộng khung] nút cốc; lt đỉnh chữ MOVE/HIT;
-   hint [tỉ lệ, đỉnh] dòng gợi ý (cỡ gốc theo iPad ngang; máy dọc đặt ngay dưới khung game cho d-pad có chỗ to ra); nh: cao nút back / continue;
+   crt [trái, đỉnh, rộng] của khung game; dp [tâm x, tâm y, rộng] d-pad; bt [tâm x, tâm y, rộng khung] nút cốc (đỉnh quả cầu ngang đỉnh d-pad);
+   chữ MOVE / HIT tự đặt cách đỉnh nút của nó cùng một khoảng; nh: cao nút back / continue;
+   hint [tỉ lệ, đỉnh] dòng gợi ý (cỡ gốc theo iPad ngang); máy dọc không ghi đỉnh: dòng gợi ý (gồm lời nhắc xoay máy) nằm dưới cả 2 nút, cách hg;
    bg (máy dọc) [độ dời xuống của ảnh nền, hàng ảnh nền dùng để lấp khoảng trống phía trên] như ảnh thiết kế: rổ bóng nằm ngay trên khung game.
    Máy khác kích thước: thu phóng cả bố cục, cụm trái bám mép trái (iPad ngang), cụm phải bám mép phải, phần thừa chia theo tỉ lệ của thiết kế */
 const TL={
-  pp:{W:393,H:852,crt:[12,162,369],dp:[126,680,232],bt:[318,645,151],lt:538,hint:[.72,453],nh:44,bg:[96,516]},
-  tp:{W:820,H:1180,crt:[24,119,772],dp:[178,1012,300],bt:[660,945,163],lt:838,hint:[1,722],nh:54,bg:[78,812]},
-  tl:{W:1180,H:820,crt:[210,109,760],dp:[112,492,205],bt:[1042.5,480,163],lt:368,hint:[1,697],nh:50}};
+  pp:{W:393,H:852,crt:[12,162,369],dp:[126,601,232],bt:[318,558.5,151],hint:[.72],hg:10,nh:44,bg:[96,516]},
+  tp:{W:820,H:1180,crt:[24,119,772],dp:[178,900.5,300],bt:[660,831.7,163],hint:[1],hg:12,nh:54,bg:[78,812]},
+  tl:{W:1180,H:820,crt:[210,109,760],dp:[112,492,205],bt:[1042.5,480,163],hint:[1,697],nh:50}};
 /* dòng gợi ý cỡ gốc: 2 d-pad nhỏ (chéo trái, chéo phải) rộng 73, cách 15, chữ cách 24, Bitcount 23.6px, chân chữ cách đỉnh 31;
    t2: chữ tách 2 dòng khi chỗ hẹp (điện thoại ngang màn hẹp) */
 const HI={iw:73,ih:68,g1:15,g2:24,fs:23.6,base:31,txt:'jump overhead the opp',t2:['jump overhead','the opp'],
@@ -643,40 +644,44 @@ const zone=(z,x,y,w,h)=>Object.assign(z.style,{left:x+'px',top:y+'px',width:Math
 const HTS=72,hintW=s=>tW('gw|'+s)*HI.fs/HTS;
 /* máy dọc và iPad ngang: thu phóng bố cục thiết kế (TL) cho vừa màn hình.
    back nằm ngay dưới nút cốc; màn HOW TO PLAY thêm continue ngay dưới back */
-const BTB=.5-16/256;
+const BTB=.5-16/256,BTT=.434;
+/* chữ MOVE / HIT (u = cỡ 1 ô): đáy chữ cách đỉnh nút 4 ô; trả về đỉnh chữ hoa */
+const lblTop=(top,u)=>top-4*u-12*u;
 function designLay(vw,vh,ins,land,tab){const L=TL[(tab?'t':'p')+(land?'l':'p')];
-  const ch=L.crt[2]*920/1200,dh=L.dp[2]*107/115,[hk,ht]=L.hint,nt=L.bt[1]+L.bt[2]*BTB+(land?10:8);
-  const by0=Math.min(L.crt[1],L.lt-2),by1=Math.max(L.crt[1]+ch,L.dp[1]+dh/2,nt+2*L.nh+4,ht+hintH(hk,false));
+  const ch=L.crt[2]*920/1200,dh=L.dp[2]*107/115,hk=L.hint[0],nt=L.bt[1]+L.bt[2]*BTB+(land?10:8),nb=nt+2*L.nh+4;
+  const ht=L.hint[1]!=null?L.hint[1]:Math.max(L.dp[1]+dh/2,nb)+L.hg;
+  const lt0=Math.min(lblTop(L.dp[1]-dh/2,2),lblTop(L.bt[1]-L.bt[2]*BTT,2));
+  const by0=Math.min(L.crt[1],lt0-2),by1=Math.max(L.crt[1]+ch,L.dp[1]+dh/2,nb,ht+hintH(hk,false));
   const s=Math.min(vw/L.W,(vh-ins.t-ins.b-12)/(by1-by0),1.6),g0=by0,g1=Math.max(0,L.H-by1),free=vh-(by1-by0)*s;
   const oy=Math.max(ins.t+6,Math.min(vh-ins.b-6-(by1-by0)*s,free*g0/(g0+g1)));
   const Y=v=>oy+(v-by0)*s,XC=v=>vw/2+(v-L.W/2)*s,AL=land?v=>v*s:XC,AR=land?v=>vw-(L.W-v)*s:XC;
-  const dp={cx:AL(L.dp[0]),cy:Y(L.dp[1]),w:L.dp[2]*s},bt={cx:AR(L.bt[0]),cy:Y(L.bt[1]),w:L.bt[2]*s},k=hk*s;
+  const dp={cx:AL(L.dp[0]),cy:Y(L.dp[1]),w:L.dp[2]*s},bt={cx:AR(L.bt[0]),cy:Y(L.bt[1]),w:L.bt[2]*s},k=hk*s,lu=2*s;
   /* cột của nút back: từ mép phải d-pad (máy dọc) hoặc mép phải khung game (máy ngang) tới mép phải màn hình */
   const left=land?XC(L.crt[0]+L.crt[2]*.985):dp.cx+dp.w/2+4,nw=Math.min(bt.w*1.1,2*Math.min(vw-bt.cx-4,bt.cx-left));
-  return{L,crt:[XC(L.crt[0]),Y(L.crt[1]),L.crt[2]*s],dp,bt,lt:Y(L.lt),lu:2*s,
+  return{L,crt:[XC(L.crt[0]),Y(L.crt[1]),L.crt[2]*s],dp,bt,lu,ltL:lblTop(dp.cy-dp.w*107/115/2,lu),ltR:lblTop(bt.cy-bt.w*BTT,lu),
     hint:{k,two:false,hx:land?XC(L.crt[0]+L.crt[2]/2):vw/2,top:Y(ht)},
     nav:{w:nw,h:L.nh*s,sel:Y(nt),htp:Y(nt)}}}
 /* điện thoại ngang: thanh tab của trình duyệt lấy mất nhiều chiều cao, nên khung game cao gần hết màn hình (chừa mỗi bên ít nhất 150 cho nút).
-   Cột trái: MOVE và d-pad to hết cột. Cột phải: HIT, nút cốc, back ngay dưới nút cốc; ở màn đấu và HOW TO PLAY dòng gợi ý nhảy nằm dưới nút cốc,
-   HOW TO PLAY thì back và continue nằm dưới dòng gợi ý. Mép trong của 2 cột cách khung game 14 */
+   Cột trái: MOVE, d-pad to hết cột, dòng gợi ý nhảy ngay dưới d-pad; cả khối nằm giữa theo chiều dọc.
+   Cột phải: HIT, nút cốc (đỉnh quả cầu ngang đỉnh d-pad), back ngay dưới nút cốc, HOW TO PLAY thêm continue dưới back. Mép trong của 2 cột cách khung game 14 */
 function phoneLand(vw,vh,ins){const m=4,bot=Math.max(m,ins.b*.4),side=Math.max(ins.l,ins.r)+4,gap=14;
   const cw=Math.max(160,Math.min((vh-m-bot)*1200/920,vw-2*(side+150+gap))),ch=cw*920/1200,cx=(vw-cw)/2,cy=m+Math.max(0,(vh-m-bot-ch)/2);
   /* mép viền vàng nằm trong hộp khung game một đoạn (phần bóng đổ) */
   const rim=cw*.018+1,lL=ins.l+4,lR=cx+rim-gap,rL=cx+cw-rim+gap,rR=vw-ins.r-4,colW=Math.min(lR-lL,rR-rL);
   const top=m+2,A=vh-Math.max(6,ins.b*.6)-top;
-  /* chữ MOVE / HIT cao 13 ô, cả khối chữ (gồm khoảng cách tới nút) 22 ô */
-  const lu=Math.max(1.2,Math.min(2,colW/86)),LH=22*lu;
-  /* d-pad to hết cột (theo bề rộng hay chiều cao, cái nào hết trước), nằm giữa phần cột dưới chữ MOVE */
-  const dw=Math.max(60,Math.min(colW,(A-LH)*115/107)),dh=dw*107/115,dp={cx:(lL+lR)/2,cy:top+LH+(A-LH)/2,w:dw};
+  /* chữ MOVE / HIT: cả khối chữ (gồm khoảng cách tới nút) 16 ô */
+  const lu=Math.max(1.2,Math.min(2,colW/86)),LH=16*lu;
   /* dòng gợi ý (nhảy + dòng chỉ dẫn skill bên dưới): một hàng nếu cột đủ rộng, không thì chữ xuống 2 dòng cho khỏi quá nhỏ */
   const ic=2*HI.iw+HI.g1+HI.g2,b1=Math.max(ic+hintW(HI.txt),hintW(HI.s1[0])),b2=Math.max(ic+hintW(HI.t2[0]),...HI.s2.map(hintW));
-  const k1=Math.min(.6,colW/b1),k2=Math.min(.6,colW/b2),two=k1<.38&&k2>k1,k=two?k2:k1,hh=hintH(k,two);
-  /* nút cốc to hết phần còn lại của cột phải sau khi chừa dòng gợi ý và 2 nút back / continue */
-  const nh=Math.max(36,Math.min(48,A*.12)),rest=A-LH-6-hh-8-2*nh-4,bw=Math.max(60,Math.min(colW/.9,dw,rest/(.45+BTB)));
-  const bcx=(rL+rR)/2,bcy=top+LH+bw*.45,bb=bcy+bw*BTB;
-  return{crt:[cx,cy,cw],dp,bt:{cx:bcx,cy:bcy,w:bw},lt:top,lu,
-    hint:{k,two,hx:bcx,top:bb+6},
-    nav:{w:colW,h:nh,sel:bb+8,htp:bb+6+hh+8}}}
+  const k1=Math.min(.6,colW/b1),k2=Math.min(.6,colW/b2),two=k1<.38&&k2>k1,k=two?k2:k1,hh=hintH(k,two),hw=(two?b2:b1)*k;
+  /* d-pad to hết cột sau khi chừa chữ MOVE và dòng gợi ý */
+  const dw=Math.max(60,Math.min(colW,(A-LH-8-hh)*115/107)),dh=dw*107/115,y0=top+Math.max(0,(A-LH-dh-8-hh)/2),dt=y0+LH;
+  const dp={cx:(lL+lR)/2,cy:dt+dh/2,w:dw};
+  /* nút cốc: to hết phần còn lại của cột phải sau khi chừa 2 nút back / continue */
+  const nh=Math.max(36,Math.min(48,A*.12)),bw=Math.max(60,Math.min(colW/.9,dw,(top+A-dt-8-2*nh-4)/(BTT+BTB))),bcx=(rL+rR)/2,bcy=dt+bw*BTT;
+  return{crt:[cx,cy,cw],dp,bt:{cx:bcx,cy:bcy,w:bw},lu,ltL:lblTop(dt,lu),ltR:lblTop(dt,lu),
+    hint:{k,two,hx:Math.max(lL+hw/2,Math.min(lR-hw/2,dp.cx)),top:dt+dh+8},
+    nav:{w:colW,h:nh,sel:bcy+bw*BTB+8,htp:bcy+bw*BTB+8}}}
 /* chữ back / continue: ảnh chữ vàng vẽ vào canvas trong nút, cỡ chữ theo chiều cao nút, chữ continue phải lọt bề rộng nút */
 function navDraw(el,w,fs,d){const t=TXA['gy|'+w],c=el.firstChild,k=fs/t[7],cw=t[2]*k,chh=t[3]*k;
   Object.assign(c.style,{width:cw+'px',height:chh+'px'});c.width=Math.max(1,Math.round(cw*d));c.height=Math.max(1,Math.round(chh*d));
@@ -695,7 +700,7 @@ function tLayout(){const vw=innerWidth,vh=innerHeight,ins=insets(),land=vw>vh,ta
   TU.dctx=place(DP,TU.dp.cx-dw/2,TU.dp.cy-TU.dp.h/2,dw,TU.dp.h,d);TU.bctx=place(BT,TU.bt.cx-bw/2,TU.bt.cy-bw/2,bw,bw,d);TU.dpk=TU.btf=-1;
   /* chữ MOVE / HIT tô như tên nhân vật lúc đánh: vàng trên, cam dưới, viền đen */
   const u=Math.max(1,Math.round(o.lu*d))/d;
-  for(const[c,t,x0]of[[LM,'MOVE',TU.dp.cx],[LH,'HIT',TU.bt.cx]]){const tw=bhW(t)*u,g=place(c,x0-tw/2-u,o.lt-u,tw+2*u,13*u,d);
+  for(const[c,t,x0]of[[LM,'MOVE',TU.dp.cx],[LH,'HIT',TU.bt.cx]]){const tw=bhW(t)*u,g=place(c,x0-tw/2-u,(c===LM?o.ltL:o.ltR)-u,tw+2*u,13*u,d);
     g.setTransform(d,0,0,d,0,0);g.imageSmoothingEnabled=false;on(g,d,()=>bh(t,u,u,u,0,'n'))}
   /* nút back / continue: cùng cột với nút cốc, vùng chạm rộng hết cột; chỉnh dọc trong tRender theo màn */
   const N=o.nav,fs=Math.max(15,Math.min(N.h*.56,(N.w-16)/(tW('gy|continue')/96)));TU.nav=N;
@@ -762,7 +767,7 @@ for(const z of[ZL,ZR])z.addEventListener('contextmenu',e=>e.preventDefault());
 function tRender(now){if(!TU.ok)return;
   /* gợi ý nhảy chỉ ở màn đấu và HOW TO PLAY; màn đầu (máy dọc) là lời nhắc xoay máy; back ở HOW TO PLAY và 2 màn chọn, continue ở HOW TO PLAY */
   const hm=scene==='title'?(TU.land?'none':'rot'):scene==='htp'||scene==='fight'?'jump':'none';if(hm!==TU.hm)drawHint(hm);
-  /* back ngay dưới nút cốc (điện thoại ngang ở HOW TO PLAY thì dưới dòng gợi ý nhảy); HOW TO PLAY thêm continue ngay dưới back */
+  /* back ngay dưới nút cốc; HOW TO PLAY thêm continue ngay dưới back */
   const nv=scene==='htp'?2:scene==='selP'||scene==='selO'?1:0;if(nv!==TU.nv){TU.nv=nv;NBK.classList.toggle('on',nv>0);NCT.classList.toggle('on',nv===2);
     if(nv){const t=nv===2?TU.nav.htp:TU.nav.sel;NBK.style.top=t+'px';NCT.style.top=(t+TU.nav.h+4)+'px'}}
   let r=0,c=0;if(dps.ph==='press'){r=DROW[dps.shown];c=now-dps.t0<60?1:2}else if(dps.ph==='rel'){if(now-dps.t0<90){r=DROW[dps.shown];c=3}else dps.ph='idle'}
