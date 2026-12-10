@@ -72,7 +72,7 @@ const ro=new ResizeObserver(fit);ro.observe(cv);fit();
 const C={blk:'#070302',wht:'#f3f5f2',red:'#ce3320',gold:'#eea325',yel:'#efc635',lem:'#ecef5e',dgold:'#b28c44',halo:'#020213'};
 
 /* chữ pixel: BitHigh (15 hàng, hàng 2 là đỉnh chữ hoa) và Tallreed (13 hàng, đường chân chữ dưới hàng 9), lấy từ file .ttf */
-const BH={" ":[7,''],"!":[3,'. . # # # # # # # # # . # . .'],"\"":[5,'... ... #.# #.# #.# ... ... ... ... ... ... ... ... ... ...'],"#":[8,'...... ...... .#..#. .#..#. .#..#. ###### .#..#. .#..#. .#..#. ###### .#..#. .#..#. .#..#. ...... ......'],"&":[7,'..... ..... .##.. #..#. #..#. #..#. #.#.. .#... #.#.# #..#. #..#. #..#. .##.# ..... .....'],"'":[3,'. . # # # . . . . . . . . . .'],"(":[4,'.. .# #. #. #. #. #. #. #. #. #. #. #. .# ..'],")":[4,'.. #. .# .# .# .# .# .# .# .# .# .# .# #. ..'],"*":[6,'.... .... .... .... .... .... .... .... #..# .##. #### .##. #..# .... ....'],",":[3,'. . . . . . . . . . . . # # #'],"-":[6,'.... .... .... .... .... .... .... .... .... .... .... .... #### .... ....'],".":[3,'. . . . . . . . . . . . # . .'],"/":[6,'.... .... ...# ...# ...# ..#. ..#. ..#. .#.. .#.. .#.. #... #... #... ....'],"0":[6,'.... .... .##. #..# #..# #..# #.## ##.# #..# #..# #..# #..# .##. .... ....'],"1":[4,'.. .. .# ## .# .# .# .# .# .# .# .# .# .. ..'],"2":[6,'.... .... .##. #..# ...# ...# ...# ..#. .#.. #... #... #... #### .... ....'],"3":[6,'.... .... .##. #..# ...# ...# ...# ..#. ...# ...# ...# #..# .##. .... ....'],"4":[6,'.... .... #..# #..# #..# #..# #..# #### ...# ...# ...# ...# ...# .... ....'],"5":[6,'.... .... #### #... #... #... ###. ...# ...# ...# ...# #..# .##. .... ....'],"6":[6,'.... .... .##. #..# #... #... #... ###. #..# #..# #..# #..# .##. .... ....'],"7":[6,'.... .... #### ...# ...# ...# ...# .### ...# ...# ...# ...# ...# .... ....'],"8":[6,'.... .... .##. #..# #..# #..# #..# .##. #..# #..# #..# #..# .##. .... ....'],"9":[6,'.... .... .##. #..# #..# #..# #..# .### ...# ...# ...# #..# .##. .... ....'],":":[3,'. . . . . . # . . . . . # . .'],";":[3,'. . . . . . # . . . . . # # #'],"<":[6,'.... .... .... .... ...# ..#. .#.. #... #... #... .#.. ..#. ...# .... ....'],"=":[6,'.... .... .... .... .... .... .... #### .... #### .... .... .... .... ....'],">":[6,'.... .... .... .... #... .#.. ..#. ...# ...# ...# ..#. .#.. #... .... ....'],"?":[6,'.... .... .##. #..# ...# ...# ...# ..#. .#.. .#.. .#.. .... .#.. .... ....'],"@":[9,'....... ....... ....... .#####. #.....# #..#..# #.#.#.# #.#.#.# #.#.#.# #.#.#.# #.#...# #..###. #...... .###### .......'],"A":[6,'.... .... .##. #..# #..# #..# #..# #### #..# #..# #..# #..# #..# .... ....'],"B":[6,'.... .... ###. #..# #..# #..# #..# ###. #..# #..# #..# #..# ###. .... ....'],"C":[6,'.... .... .##. #..# #... #... #... #... #... #... #... #..# .##. .... ....'],"D":[6,'.... .... ###. #..# #..# #..# #..# #..# #..# #..# #..# #..# ###. .... ....'],"E":[6,'.... .... #### #... #... #... #... ###. #... #... #... #... #### .... ....'],"F":[6,'.... .... #### #... #... #... #... ###. #... #... #... #... #... .... ....'],"G":[6,'.... .... .##. #..# #... #... #... #.## #..# #..# #..# #..# .##. .... ....'],"H":[6,'.... .... #..# #..# #..# #..# #..# #### #..# #..# #..# #..# #..# .... ....'],"I":[3,'. . # # # # # # # # # # # . .'],"J":[6,'.... .... ...# ...# ...# ...# ...# ...# ...# ...# #..# #..# .##. .... ....'],"K":[6,'.... .... #..# #..# #..# #..# #.#. ##.. #.#. #..# #..# #..# #..# .... ....'],"L":[6,'.... .... #... #... #... #... #... #... #... #... #... #... #### .... ....'],"M":[9,'....... ....... .##.##. #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# ....... .......'],"N":[6,'.... .... .##. #..# #..# #..# #..# #..# #..# #..# #..# #..# #..# .... ....'],"O":[6,'.... .... .##. #..# #..# #..# #..# #..# #..# #..# #..# #..# .##. .... ....'],"P":[6,'.... .... ###. #..# #..# #..# #..# ###. #... #... #... #... #... .... ....'],"Q":[6,'.... .... .##. #..# #..# #..# #..# #..# #..# #..# #..# #.## .### .... ....'],"R":[6,'.... .... ###. #..# #..# #..# #..# ###. #..# #..# #..# #..# #..# .... ....'],"S":[6,'.... .... .##. #..# #... #... #... .##. ...# ...# ...# #..# .##. .... ....'],"T":[5,'... ... ### .#. .#. .#. .#. .#. .#. .#. .#. .#. .#. ... ...'],"U":[6,'.... .... #..# #..# #..# #..# #..# #..# #..# #..# #..# #..# .##. .... ....'],"V":[6,'.... .... #..# #..# #..# #..# #..# #..# #..# #..# #.#. ##.. #... .... ....'],"W":[9,'....... ....... #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# .##.##. ....... .......'],"X":[6,'.... .... #..# #..# #..# #..# #..# .##. #..# #..# #..# #..# #..# .... ....'],"Y":[6,'.... .... #..# #..# #..# #..# #..# .### ...# ...# ...# #..# .##. .... ....'],"Z":[6,'.... .... #### ...# ...# ...# ..#. .#.. #... #... #... #... #### .... ....'],"[":[4,'.. ## #. #. #. #. #. #. #. #. #. #. #. ## ..'],"\\":[6,'.... .... #... #... #... .#.. .#.. .#.. ..#. ..#. ..#. ...# ...# ...# ....'],"]":[4,'.. ## .# .# .# .# .# .# .# .# .# .# .# ## ..'],"^":[5,'... ... .#. #.# ... ... ... ... ... ... ... ... ... ... ...'],"_":[8,'...... ...... ...... ...... ...... ...... ...... ...... ...... ...... ...... ...... ###### ...... ......'],"{":[5,'... ..# .#. .#. .#. .#. .#. #.. .#. .#. .#. .#. .#. ..# ...'],"|":[3,'. # # # # # # # # # # # # . .'],"}":[5,'... #.. .#. .#. .#. .#. .#. ..# .#. .#. .#. .#. .#. #.. ...'],"Ä":[6,'.... #..# .##. #..# #..# #..# #..# #### #..# #..# #..# #..# #..# .... ....'],"Å":[6,'.##. #..# .##. #..# #..# #..# #..# #### #..# #..# #..# #..# #..# .... ....'],"Ö":[6,'.... #..# .##. #..# #..# #..# #..# #..# #..# #..# #..# #..# .##. .... ....'],"":[0,''],"":[7,'']};
+const BH={" ":[7,''],"!":[3,'. . # # # # # # # # # . # . .'],"\"":[5,'... ... #.# #.# #.# ... ... ... ... ... ... ... ... ... ...'],"#":[8,'...... ...... .#..#. .#..#. .#..#. ###### .#..#. .#..#. .#..#. ###### .#..#. .#..#. .#..#. ...... ......'],"&":[7,'..... ..... .##.. #..#. #..#. #..#. #.#.. .#... #.#.# #..#. #..#. #..#. .##.# ..... .....'],"'":[3,'. . # # # . . . . . . . . . .'],"(":[4,'.. .# #. #. #. #. #. #. #. #. #. #. #. .# ..'],")":[4,'.. #. .# .# .# .# .# .# .# .# .# .# .# #. ..'],"*":[6,'.... .... .... .... .... .... .... .... #..# .##. #### .##. #..# .... ....'],",":[3,'. . . . . . . . . . . . # # #'],"-":[6,'.... .... .... .... .... .... .... .... .... .... .... .... #### .... ....'],".":[3,'. . . . . . . . . . . . # . .'],"/":[6,'.... .... ...# ...# ...# ..#. ..#. ..#. .#.. .#.. .#.. #... #... #... ....'],"0":[6,'.... .... .##. #..# #..# #..# #.## ##.# #..# #..# #..# #..# .##. .... ....'],"1":[4,'.. .. .# ## .# .# .# .# .# .# .# .# .# .. ..'],"2":[6,'.... .... .##. #..# ...# ...# ...# ..#. .#.. #... #... #... #### .... ....'],"3":[6,'.... .... .##. #..# ...# ...# ...# ..#. ...# ...# ...# #..# .##. .... ....'],"4":[6,'.... .... #..# #..# #..# #..# #..# #### ...# ...# ...# ...# ...# .... ....'],"5":[6,'.... .... #### #... #... #... ###. ...# ...# ...# ...# #..# .##. .... ....'],"6":[6,'.... .... .##. #..# #... #... #... ###. #..# #..# #..# #..# .##. .... ....'],"7":[6,'.... .... #### ...# ...# ...# ...# .### ...# ...# ...# ...# ...# .... ....'],"8":[6,'.... .... .##. #..# #..# #..# #..# .##. #..# #..# #..# #..# .##. .... ....'],"9":[6,'.... .... .##. #..# #..# #..# #..# .### ...# ...# ...# #..# .##. .... ....'],":":[3,'. . . . . . # . . . . . # . .'],";":[3,'. . . . . . # . . . . . # # #'],"<":[6,'.... .... .... .... ...# ..#. .#.. #... #... #... .#.. ..#. ...# .... ....'],"=":[6,'.... .... .... .... .... .... .... #### .... #### .... .... .... .... ....'],">":[6,'.... .... .... .... #... .#.. ..#. ...# ...# ...# ..#. .#.. #... .... ....'],"?":[6,'.... .... .##. #..# ...# ...# ...# ..#. .#.. .#.. .#.. .... .#.. .... ....'],"@":[9,'....... ....... ....... .#####. #.....# #..#..# #.#.#.# #.#.#.# #.#.#.# #.#.#.# #.#...# #..###. #...... .###### .......'],"A":[6,'.... .... .##. #..# #..# #..# #..# #### #..# #..# #..# #..# #..# .... ....'],"B":[6,'.... .... ###. #..# #..# #..# #..# ###. #..# #..# #..# #..# ###. .... ....'],"C":[6,'.... .... .##. #..# #... #... #... #... #... #... #... #..# .##. .... ....'],"D":[6,'.... .... ###. #..# #..# #..# #..# #..# #..# #..# #..# #..# ###. .... ....'],"E":[6,'.... .... #### #... #... #... #... ###. #... #... #... #... #### .... ....'],"F":[6,'.... .... #### #... #... #... #... ###. #... #... #... #... #... .... ....'],"G":[6,'.... .... .##. #..# #... #... #... #.## #..# #..# #..# #..# .##. .... ....'],"H":[6,'.... .... #..# #..# #..# #..# #..# #### #..# #..# #..# #..# #..# .... ....'],"I":[3,'. . # # # # # # # # # # # . .'],"J":[6,'.... .... ...# ...# ...# ...# ...# ...# ...# ...# #..# #..# .##. .... ....'],"K":[6,'.... .... #..# #..# #..# #..# #.#. ##.. #.#. #..# #..# #..# #..# .... ....'],"L":[6,'.... .... #... #... #... #... #... #... #... #... #... #... #### .... ....'],"M":[9,'....... ....... .##.##. #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# ....... .......'],"N":[6,'.... .... .##. #..# #..# #..# #..# #..# #..# #..# #..# #..# #..# .... ....'],"O":[6,'.... .... .##. #..# #..# #..# #..# #..# #..# #..# #..# #..# .##. .... ....'],"P":[6,'.... .... ###. #..# #..# #..# #..# ###. #... #... #... #... #... .... ....'],"Q":[6,'.... .... .##. #..# #..# #..# #..# #..# #..# #..# #..# #.## .### .... ....'],"R":[6,'.... .... ###. #..# #..# #..# #..# ###. #..# #..# #..# #..# #..# .... ....'],"S":[6,'.... .... .##. #..# #... #... #... .##. ...# ...# ...# #..# .##. .... ....'],"T":[5,'... ... ### .#. .#. .#. .#. .#. .#. .#. .#. .#. .#. ... ...'],"U":[6,'.... .... #..# #..# #..# #..# #..# #..# #..# #..# #..# #..# .##. .... ....'],"V":[6,'.... .... #..# #..# #..# #..# #..# #..# #..# #..# #.#. ##.. #... .... ....'],"W":[9,'....... ....... #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# #..#..# .##.##. ....... .......'],"X":[6,'.... .... #..# #..# #..# #..# #..# .##. #..# #..# #..# #..# #..# .... ....'],"Y":[6,'.... .... #..# #..# #..# #..# #..# .### ...# ...# ...# #..# .##. .... ....'],"Z":[6,'.... .... #### ...# ...# ...# ..#. .#.. #... #... #... #... #### .... ....'],"[":[4,'.. ## #. #. #. #. #. #. #. #. #. #. #. ## ..'],"\\":[6,'.... .... #... #... #... .#.. .#.. .#.. ..#. ..#. ..#. ...# ...# ...# ....'],"]":[4,'.. ## .# .# .# .# .# .# .# .# .# .# .# ## ..'],"^":[5,'... ... .#. #.# ... ... ... ... ... ... ... ... ... ... ...'],"_":[8,'...... ...... ...... ...... ...... ...... ...... ...... ...... ...... ...... ...... ###### ...... ......'],"{":[5,'... ..# .#. .#. .#. .#. .#. #.. .#. .#. .#. .#. .#. ..# ...'],"|":[3,'. # # # # # # # # # # # # . .'],"}":[5,'... #.. .#. .#. .#. .#. .#. ..# .#. .#. .#. .#. .#. #.. ...'],"É":[6,'..#. .#.. #### #... #... #... #... ###. #... #... #... #... #### .... ....'],"Ị":[3,'. . # # # # # # # # # # # . #'],"Ä":[6,'.... #..# .##. #..# #..# #..# #..# #### #..# #..# #..# #..# #..# .... ....'],"Å":[6,'.##. #..# .##. #..# #..# #..# #..# #### #..# #..# #..# #..# #..# .... ....'],"Ö":[6,'.... #..# .##. #..# #..# #..# #..# #..# #..# #..# #..# #..# .##. .... ....'],"":[0,''],"":[7,'']};
 const TR={" ":[4,''],"!":[2,'. . # # # # # # . # . . .'],"\"":[4,'... ... #.# #.# #.# ... ... ... ... ... ... ... ...'],"#":[6,'..... ..... ..... .#.#. ##### .#.#. .#.#. ##### .#.#. ..... ..... ..... .....'],"$":[6,'..... ..#.. .#### #.#.. #.#.. .###. ..#.# ..#.# ..#.# ####. ..#.. ..... .....'],"%":[6,'..... ..... ##..# ##..# ...#. ..#.. ..#.. .#... #..## #..## ..... ..... .....'],"&":[6,'..... ..... .##.. #..#. #..#. .##.. #.#.# #..#. #..#. .##.# ..... ..... .....'],"'":[2,'. . # # # . . . . . . . .'],"(":[3,'.. .. .# #. #. #. #. #. #. #. #. .# ..'],")":[3,'.. .. #. .# .# .# .# .# .# .# .# #. ..'],"*":[6,'..... ..... ..... #.#.# .###. #.#.# ..... ..... ..... ..... ..... ..... .....'],"+":[6,'..... ..... ..... ..... ..#.. ..#.. ##### ..#.. ..#.. ..... ..... ..... .....'],",":[2,'. . . . . . . . . # # . .'],"-":[5,'.... .... .... .... .... .... #### .... .... .... .... .... ....'],".":[2,'. . . . . . . . . # . . .'],"/":[6,'..... ..... ....# ....# ...#. ...#. ..#.. .#... .#... #.... ..... ..... .....'],"0":[5,'.... .##. #..# #..# #.## ##.# #..# #..# #..# .##. .... .... ....'],"1":[5,'.... ..#. .##. ..#. ..#. ..#. ..#. ..#. ..#. .### .... .... ....'],"2":[5,'.... .##. #..# ...# ...# ..#. .#.. #... #... #### .... .... ....'],"3":[5,'.... .##. #..# ...# ...# .##. ...# ...# #..# .##. .... .... ....'],"4":[5,'.... ...# ..## .#.# #..# #..# #### ...# ...# ...# .... .... ....'],"5":[5,'.... #### #... #... ###. ...# ...# ...# #..# .##. .... .... ....'],"6":[5,'.... .##. #... #... ###. #..# #..# #..# #..# .##. .... .... ....'],"7":[5,'.... #### ...# ...# ..#. ..#. .#.. .#.. .#.. .#.. .... .... ....'],"8":[5,'.... .##. #..# #..# #..# .##. #..# #..# #..# .##. .... .... ....'],"9":[5,'.... .##. #..# #..# #..# .### ...# ...# ..#. .#.. .... .... ....'],":":[2,'. . . . . # . . . # . . .'],";":[2,'. . . . . # . . . # # . .'],"<":[5,'.... .... .... ...# ..#. .#.. #... .#.. ..#. ...# .... .... ....'],"=":[5,'.... .... .... .... .... #### .... #### .... .... .... .... ....'],">":[5,'.... .... .... #... .#.. ..#. ...# ..#. .#.. #... .... .... ....'],"?":[6,'..... ..... ####. ....# ....# ..##. ..#.. ..#.. ..... ..#.. ..... ..... .....'],"@":[8,'....... ....... .#####. #.....# #..#### #.#...# #.#...# #..#### #...... ######. ....... ....... .......'],"A":[5,'.... .##. #..# #..# #..# #### #..# #..# #..# #..# .... .... ....'],"B":[5,'.... ###. #..# #..# #..# ###. #..# #..# #..# ###. .... .... ....'],"C":[5,'.... .##. #..# #... #... #... #... #... #..# .##. .... .... ....'],"D":[5,'.... ###. #..# #..# #..# #..# #..# #..# #..# ###. .... .... ....'],"E":[5,'.... #### #... #... #... ###. #... #... #... #### .... .... ....'],"F":[5,'.... #### #... #... #... ###. #... #... #... #... .... .... ....'],"G":[5,'.... .##. #..# #... #... #.## #..# #..# #..# .### .... .... ....'],"H":[5,'.... #..# #..# #..# #..# #### #..# #..# #..# #..# .... .... ....'],"I":[4,'... ### .#. .#. .#. .#. .#. .#. .#. ### ... ... ...'],"J":[5,'.... ..## ...# ...# ...# ...# ...# #..# #..# .##. .... .... ....'],"K":[5,'.... #..# #..# #.#. #.#. ##.. #.#. #.#. #..# #..# .... .... ....'],"L":[5,'.... #... #... #... #... #... #... #... #... #### .... .... ....'],"M":[6,'..... #...# ##.## #.#.# #.#.# #...# #...# #...# #...# #...# ..... ..... .....'],"N":[5,'.... #..# ##.# ##.# #.## #.## #..# #..# #..# #..# .... .... ....'],"O":[5,'.... .##. #..# #..# #..# #..# #..# #..# #..# .##. .... .... ....'],"P":[5,'.... ###. #..# #..# #..# ###. #... #... #... #... .... .... ....'],"Q":[5,'.... .##. #..# #..# #..# #..# #..# #..# #.## .##. ...# .... ....'],"R":[5,'.... ###. #..# #..# #..# ###. #.#. #..# #..# #..# .... .... ....'],"S":[5,'.... .##. #..# #... #... .##. ...# ...# #..# .##. .... .... ....'],"T":[4,'... ### .#. .#. .#. .#. .#. .#. .#. .#. ... ... ...'],"U":[5,'.... #..# #..# #..# #..# #..# #..# #..# #..# .##. .... .... ....'],"V":[6,'..... #...# #...# #...# #...# #...# .#.#. .#.#. ..#.. ..#.. ..... ..... .....'],"W":[6,'..... #...# #...# #...# #...# #...# #.#.# #.#.# ##.## #...# ..... ..... .....'],"X":[5,'.... #..# #..# #..# .##. .##. .##. #..# #..# #..# .... .... ....'],"Y":[4,'... #.# #.# #.# #.# .#. .#. .#. .#. .#. ... ... ...'],"Z":[5,'.... #### ...# ...# ..#. .##. .#.. #... #... #### .... .... ....'],"[":[3,'.. .. ## #. #. #. #. #. #. #. #. ## ..'],"\\":[6,'..... ..... #.... #.... .#... .#... ..#.. ...#. ...#. ....# ..... ..... .....'],"]":[3,'.. .. ## .# .# .# .# .# .# .# .# ## ..'],"^":[6,'..... ..... ..#.. .#.#. #...# ..... ..... ..... ..... ..... ..... ..... .....'],"_":[6,'..... ..... ..... ..... ..... ..... ..... ..... ..... ..... ..... ##### .....'],"`":[3,'#. .# .. .. .. .. .. .. .. .. .. .. ..'],"a":[5,'.... .... .... .... .##. ...# .### #..# #..# .### .... .... ....'],"b":[5,'.... #... #... #... ###. #..# #..# #..# #..# ###. .... .... ....'],"c":[4,'... ... ... ... .## #.. #.. #.. #.. .## ... ... ...'],"d":[5,'.... ...# ...# ...# .### #..# #..# #..# #..# .### .... .... ....'],"e":[5,'.... .... .... .... .##. #..# #### #... #... .### .... .... ....'],"f":[4,'... .## #.. #.. ##. #.. #.. #.. #.. #.. ... ... ...'],"g":[5,'.... .... .... .... .### #..# #..# #..# #..# .### ...# ...# .##.'],"h":[5,'.... #... #... #... ###. #..# #..# #..# #..# #..# .... .... ....'],"i":[2,'. . # . # # # # # # . . .'],"j":[3,'.. .. .# .. .# .# .# .# .# .# .# .# #.'],"k":[4,'... #.. #.. #.. #.# #.# ##. #.# #.# #.# ... ... ...'],"l":[2,'. # # # # # # # # # . . .'],"m":[6,'..... ..... ..... ..... ####. #.#.# #.#.# #.#.# #.#.# #.#.# ..... ..... .....'],"n":[5,'.... .... .... .... ###. #..# #..# #..# #..# #..# .... .... ....'],"o":[5,'.... .... .... .... .##. #..# #..# #..# #..# .##. .... .... ....'],"p":[5,'.... .... .... .... ###. #..# #..# #..# #..# ###. #... #... #...'],"q":[5,'.... .... .... .... .### #..# #..# #..# #..# .### ...# ...# ...#'],"r":[4,'... ... ... ... #.# ##. #.. #.. #.. #.. ... ... ...'],"s":[5,'.... .... .... .... .### #... .##. ...# ...# ###. .... .... ....'],"t":[4,'... ... .#. .#. ### .#. .#. .#. .#. ..# ... ... ...'],"u":[5,'.... .... .... .... #..# #..# #..# #..# #..# .### .... .... ....'],"v":[5,'.... .... .... .... #..# #..# #..# #..# .##. .##. .... .... ....'],"w":[6,'..... ..... ..... ..... #...# #...# #.#.# #.#.# #.#.# .#.#. ..... ..... .....'],"x":[5,'.... .... .... .... #..# #..# .##. .##. #..# #..# .... .... ....'],"y":[5,'.... .... .... .... #..# #..# #..# #..# #..# .### ...# ...# .##.'],"z":[5,'.... .... .... .... #### ...# ..#. .#.. #... #### .... .... ....'],"{":[4,'... ... ..# .#. .#. .#. #.. .#. .#. .#. .#. ..# ...'],"|":[2,'. . # # # # # # # # # # .'],"}":[4,'... ... #.. .#. .#. .#. ..# .#. .#. .#. .#. #.. ...'],"~":[6,'..... ..... ..... ..... ..... .#..# #.##. ..... ..... ..... ..... ..... .....']};
 const mkG=T=>{const o={};for(const k in T)o[k]={a:T[k][0],r:T[k][1]?T[k][1].split(' '):[]};return o};
 const BG=mkG(BH),TG=mkG(TR);
@@ -94,9 +94,14 @@ function ring(x,y,w,h,o,t,col){X.fillStyle=col;x+=o;y+=o;w-=2*o;h-=2*o;X.fillRec
 function txt(s,x,y,size,col,al,fam){X.fillStyle=col;X.textAlign=al;X.textBaseline='alphabetic';X.font='500 '+size+'px '+(fam||'BCGrid')+', monospace';X.fillText(s,x,y)}
 
 /* Bully (sheet cũ): [x,y,w,h,neo] cho 10 dáng (khung 10 = ngã quỳ), feet: 2 cụm khói; khói mượn của Chaien (dk) */
-const SPD={"bl":{"fr":[[8,11,104,177,49],[136,11,105,177,49],[259,11,114,177,51],[403,11,83,177,34],[515,11,114,177,46],[648,11,105,177,50],[768,19,120,169,47],[896,48,120,140,52],[1051,11,66,177,26],[1152,152,120,36,60],[1280,118,120,70,60]],"feet":[-47,53],"dk":"ch","fall":10}};
+const SPD={"bl":{"fr":[[8,11,104,177,49],[136,11,105,177,49],[259,11,114,177,51],[403,11,83,177,34],[515,11,114,177,46],[648,11,105,177,50],[768,19,120,169,47],[896,48,120,140,52],[1051,11,66,177,26],[1152,152,120,36,60],[1280,118,120,70,60]],"feet":[-47,53],"dk":"ch","fall":10},
+  /* Zịt, Dế: 10 khung F1–F10 (thế thủ, thở, bước dài, co gối, nhảy, lấy đà, cốc xuống, né, trúng đòn, K.O.), dust: 2 cụm bụi F11 của chính nó */
+  "zt":{"fr":[[0,0,110,156,57],[112,0,104,156,54],[218,4,101,152,51],[321,0,99,156,50],[422,5,112,151,49],[536,0,106,156,52],[644,12,116,144,59],[762,14,133,142,62],[897,3,110,153,54],[1009,41,154,115,74]],"dust":[[1165,131,36,25],[1203,131,38,25]],"feet":[-40,40]},
+  "de":{"fr":[[0,12,156,193,78],[158,13,154,192,77],[314,12,164,193,76],[480,0,154,205,72],[636,1,182,204,79],[820,42,172,163,85],[994,68,189,137,90],[1185,95,167,110,95],[1354,46,184,159,68],[1540,20,192,185,100]],"dust":[[1734,153,68,52],[1804,155,67,50]],"feet":[-55,55]}};
 /* đỉnh đầu theo từng frame của Bully (so với điểm neo, đáy frame) cho hiệu ứng sao */
-const HEAD={"bl":[[12,-177],[12,-177],[11,-177],[14,-177],[28,-175],[7,-161],[14,-167],[-36,-138],[16,-156],[-48,-35],[5,-55]]};
+const HEAD={"bl":[[12,-177],[12,-177],[11,-177],[14,-177],[28,-175],[7,-161],[14,-167],[-36,-138],[16,-156],[-48,-35],[5,-55]],
+  "zt":[[5,-125],[5,-125],[5,-125],[5,-125],[5,-125],[-6,-130],[20,-116],[-1,-123],[5,-125],[-44,-95]],
+  "de":[[56,-108],[54,-105],[62,-108],[59,-177],[56,-139],[53,-136],[41,-98],[40,-98],[60,-105],[31,-57]]};
 /* sheet mới (Thanhdraw, Anh Phan, Chaien): atlas cắt sát, đã làm sạch viền sáng. Khung "hàng.cột" = [x,y,w,h,ax,ay],
    (ax,ay) = điểm đặt xuống (trục thân, mặt đất). Khung nhảy 1.1–1.3: thân đặt theo chân đang nhấc (đã trừ độ cao bake sẵn,
    game tự tính độ cao), bóng đổ tách riêng (".s") để vẽ dưới đất. Hàng 6 của Anh Phan: viên chưởng, điểm đặt = tâm ô.
@@ -107,14 +112,19 @@ const IDLEMS={td:[160,140,180,140],ap:[160,140,180,140],ch:[180,140,200,140]},SK
 /* 2 cụm khói so với trục thân (pixel sprite) */
 const FEET={td:[-49.5,51.5],ap:[-75.5,76.5],ch:[-58,78]};
 /* s: tỉ lệ khi đánh (Thanhdraw = Anh Phan cao 340, Chaien = Bully cao 258 ~ ngang nắm đấm); ps: tỉ lệ trong khung chọn, pa: trục thân trong khung chọn.
-   sk: skill (kick: Thanhdraw đá bổ, beam: Anh Phan chưởng, roll: Chaien lăn banh); rl: thời gian hồi skill (ms), chỉ Anh Phan.
-   Bully dùng chung tốc độ, tầm cốc và AI với Chaien, chưa có skill; sheet của Bully không có khung khói nên mượn khói của Chaien */
-const FT={td:{name:'THANHDRAW',k:'td',img:'td2',s:1.405,ps:1.566,pa:155.3,spd:300,reach:210,sk:'kick'},
-  ap:{name:'ANH PHAN',k:'ap',img:'ap2',s:1.033,ps:1.191,pa:151.8,spd:300,reach:210,sk:'beam',rl:3000},
+   sk: skill (kick: Thanhdraw đá bổ, beam: Anh Phan chưởng, roll: Chaien lăn banh); rl: thời gian hồi skill (ms), tính từ lúc ra đòn.
+   Bully, Zịt (cao ≈ 262), Dế (cao ≈ 380, to hơn người chơi) dùng chung AI với Chaien, chưa có skill; sheet của Bully không có khung khói nên mượn khói của Chaien,
+   Zịt và Dế dùng 2 cụm bụi của chính nó */
+const FT={td:{name:'THANHDRAW',k:'td',img:'td2',s:1.405,ps:1.566,pa:155.3,spd:300,reach:210,sk:'kick',rl:5000},
+  ap:{name:'ANH PHAN',k:'ap',img:'ap2',s:1.033,ps:1.191,pa:151.8,spd:300,reach:210,sk:'beam',rl:5000},
   ch:{name:'CHAIEN',k:'ch',img:'ch2',s:1.049,ps:1.435,pa:103.8,spd:230,reach:188,sk:'roll'},
-  bl:{name:'BULLY',k:'bl',img:'bl',s:1.458,ps:2,pa:116.5,spd:230,reach:188}};
-/* đối thủ trong màn SELECT OPP theo thứ tự ô (ô còn lại là dấu ?), OCX: đoạn ảnh sân làm nền cho từng ô */
-const OPS=[FT.ch,FT.bl],OCX=[261.7,900];
+  bl:{name:'BULLY',k:'bl',img:'bl',s:1.458,ps:2,pa:116.5,spd:230,reach:188},
+  zt:{name:'ZỊT',k:'zt',img:'zt',s:1.68,ps:2.1,pa:126,spd:230,reach:188},
+  de:{name:'DÉ',k:'de',img:'de',s:1.95,ps:1.55,pa:122.5,spd:240,reach:250,bw:80}};
+/* bw: Dế to hơn người chơi (cao ≈ 380, rộng ≈ 300) nên thân rộng thêm bw mỗi bên: đứng cách xa hơn, đòn đánh vào nó cũng tính thêm bw */
+const BW=f=>f.c.bw||0;
+/* đối thủ trong màn SELECT OPP theo thứ tự ô, OCX: đoạn ảnh sân làm nền cho từng ô */
+const OPS=[FT.ch,FT.bl,FT.zt,FT.de],OCX=[261.7,900,580,1150];
 
 const IMG={},WHT={},FAIL=[];
 /* mạng chập chờn: ảnh lỗi thì thử tải lại 2 lần; vẫn lỗi thì báo người chơi tải lại trang thay vì để màn hình đen */
@@ -196,7 +206,7 @@ function portrait(b,c,on,cx){X.save();X.beginPath();X.rect(b.x,b.y,b.w,b.h);X.cl
   if(on){const t=selT%(IDLE2+PJT);
     if(t<IDLE2){fi=t%800<400?0:1;if(A)key='0.'+loopi(t,IDLEMS[c.k])}
     else{const u=(t-IDLE2)/PJT;fi=4;key=u<.35?'1.1':u<.65?'1.2':'1.3';y=-PJH*4*u*(1-u);
-      const S=dustSrc(c),dp=FT[S.dk].ps,e=ease(Math.min(1,u*PJT/DRT))*DRIFTP;
+      const S=dustSrc(c),dp=S.ps,e=ease(Math.min(1,u*PJT/DRT))*DRIFTP;
       S.fr.forEach((f,i)=>{const o=S.feet[i];X.drawImage(S.im,f[0],f[1],f[2],f[3],ax+o*ps+Math.sign(o)*e-f[2]*dp/2,gy-f[3]*dp,f[2]*dp,f[3]*dp)})}}
   if(A){const sh=A[key+'s'],r=A[key];
     if(sh)X.drawImage(im,sh[0],sh[1],sh[2],sh[3],ax-sh[4]*ps,gy-sh[5]*ps,sh[2]*ps,sh[3]*ps);
@@ -267,11 +277,11 @@ const MINSEP=140,JV=1740,GRAV=4900,JX=1.7,JT=2*JV/GRAV;
 const LAG=110,AIR=232,KBT=140,HS=50;
 /* skill, mỗi lần trúng mất SKD máu (cốc mất 1):
    kick (Thanhdraw): gót nện xuống ở KHIT ms, tầm KREACH, cả đòn 795ms;
-   beam (Anh Phan): bắn ở BHIT ms, đạn ra trước trục thân PX0, bay PSPD px/s ở độ cao PY (tâm ô hàng 6), cả đòn 750ms, hồi 3s;
+   beam (Anh Phan): bắn ở BHIT ms, đạn ra trước trục thân PX0, bay PSPD px/s ở độ cao PY (tâm ô hàng 6), cả đòn 750ms;
    roll (Chaien): gồng RWIND ms rồi lăn RSPD px/s về phía người chơi; quả banh cao ~147 nên chân phải cao hơn RCLR mới né được */
 const SKD=2,KHIT=355,KREACH=220,BHIT=390,PX0=238,PSPD=900,PY=249,RWIND=320,RSPD=750,RCLR=130;
 const ease=q=>1-(1-q)*(1-q);
-const mkF=(c,x,face)=>({c,x,y:0,vy:0,vx:0,face,st:'idle',t:0,hits:0,dcd:0,dust:null,star:0,lo:XL,hi:XR,rl:0,sk:null});
+const mkF=(c,x,face)=>({c,x,y:0,vy:0,vx:0,face,st:'idle',t:0,hits:0,dcd:0,dust:null,star:0,lo:XL+(c.bw||0),hi:XR-(c.bw||0),rl:0,sk:null});
 const newAI=()=>({cd:900,react:false,open:false,mode:'space',t:700,jit:0,jdx:0,spam:0,rt:999,rcd:4000+Math.random()*2000,krt:0,kreact:true});
 function startFight(){const o=mkF(OPS[osel],900,-1);o.rec=AIP.rec;o.dcdAfter=AIP.dcd;const p=mkF(P,305,1);p.rec=AIP.prec;sfx('fight');M={p,o,ph:'intro',t:0,clock:99,ct:0,res:null,lose:null,ai:newAI(),pj:[],msg:0};scene='fight'}
 const go=(f,st)=>{if(f.st!==st){f.st=st;f.t=0}};
@@ -297,7 +307,7 @@ function fidx(f){const t=f.t;switch(f.st){
   case 'bonk':return t<140+(f.wind||0)?5:6;case 'dodge':return 7;case 'hit':return 8;case 'ko':{const fl=SPD[f.c.k].fall;return t<320?8:fl&&t<720?fl:9}}return 0}
 const rolling=f=>f.st==='skill'&&f.sk&&f.sk.ph==='roll';
 /* đòn cận chiến (cốc, đá bổ): trúng nếu đối thủ ở trước mặt trong tầm, không đang né, không nhảy quá cao, không đang lăn (quả banh thấp) */
-function tryHit(a,d,n,reach){if(!d||d.st==='ko'||d.y<-AIR||rolling(d))return;const dx=(d.x-a.x)*a.face;if(dx<=0||dx>(reach||a.c.reach))return;
+function tryHit(a,d,n,reach){if(!d||d.st==='ko'||d.y<-AIR||rolling(d))return;const dx=(d.x-a.x)*a.face;if(dx<=0||dx>(reach||a.c.reach)+BW(d))return;
   if(d.st==='dodge')return;land(a.face,d,n||1);return true}
 /* mất n máu, choáng, trượt lùi (đòn dồn dập khi đang choáng hoặc vừa tỉnh đẩy xa hơn, skill đẩy xa thêm 40); đang ra skill thì bị cắt */
 function land(dir,d,n){M.hs=HS;d.hits+=n;d.vx=0;d.landed=0;d.sk=null;
@@ -318,7 +328,7 @@ function stepF(f,o,I,dt){f.t+=dt;if(f.dust)f.dust.t+=dt;if(f.dcd>0)f.dcd-=dt;if(
     default:
       if(!I||f.lag>0){go(f,'idle');break}
       if(I.bonk){go(f,'bonk');f.landed=false;f.wind=I.wind||0;break}
-      if(I.skill){go(f,'skill');f.sk={ph:'wind',t:0,dir:f.face};f.landed=false;sfx('swing');break}
+      if(I.skill){go(f,'skill');f.sk={ph:'wind',t:0,dir:f.face};if(f.c.rl)f.rl=f.c.rl;f.landed=false;sfx('swing');break}
       if(I.dodge&&f.dcd<=0){go(f,'dodge');sfx('dodge');break}
       if(I.jump){go(f,'jump');sfx('jump');f.vy=-(f.jv||JV);f.vx=I.dx*sp*JX;f.dust={x:f.x,face:f.face,t:0};break}
       if(I.dx){go(f,'walk');f.x+=I.dx*sp*(I.sp||1)*s}else go(f,'idle')}
@@ -331,7 +341,7 @@ function stepF(f,o,I,dt){f.t+=dt;if(f.dust)f.dust.t+=dt;if(f.dcd>0)f.dcd-=dt;if(
 /* skill */
 function skStep(f,o,dt){const R=f.sk,c=f.c,t=f.t;R.t+=dt;
   if(c.sk==='kick'){if(t-dt<KHIT&&t>=KHIT){f.landed=tryHit(f,o,SKD,KREACH);sfx(f.landed?'bonk':'swing')}if(t>=795)go(f,'idle')}
-  else if(c.sk==='beam'){if(t-dt<BHIT&&t>=BHIT){f.rl=c.rl;if(M)M.pj.push({x:f.x+f.face*PX0,dir:f.face,ow:f,ph:'fly',t:0,d:0});sfx('swing')}if(t>=750)go(f,'idle')}
+  else if(c.sk==='beam'){if(t-dt<BHIT&&t>=BHIT){if(M)M.pj.push({x:f.x+f.face*PX0,dir:f.face,ow:f,ph:'fly',t:0,d:0});sfx('swing')}if(t>=750)go(f,'idle')}
   else if(R.ph==='wind'){if(R.t>=RWIND){R.ph='roll';R.t=0;R.dir=f.face;sfx('dodge')}}
   else if(R.ph==='roll'){f.x+=R.dir*RSPD*dt/1000;const rel=o?(o.x-f.x)*R.dir:-999;
     if(o&&o.st!=='ko'&&rel>-60&&rel<225&&o.y>-RCLR){R.ph='hit';R.t=0;land(R.dir,o,SKD);sfx('bonk')}
@@ -341,17 +351,17 @@ function skStep(f,o,dt){const R=f.sk,c=f.c,t=f.t;R.t+=dt;
 /* viên chưởng: trúng người không đang né, không nhảy quá cao, không đang lăn (đạn bay cao hơn quả banh) */
 function stepPj(dt){for(const j of M.pj){j.t+=dt;if(j.ph!=='fly')continue;
     const m=j.dir*PSPD*dt/1000,tg=j.ow===M.p?M.o:M.p;j.x+=m;j.d+=Math.abs(m);const rel=(tg.x-j.x)*j.dir;
-    if(tg.st!=='ko'&&tg.st!=='dodge'&&!rolling(tg)&&tg.y>-AIR&&rel>-50&&rel<170){j.ph='hit';j.t=0;land(j.dir,tg,SKD);sfx('bonk')}
+    if(tg.st!=='ko'&&tg.st!=='dodge'&&!rolling(tg)&&tg.y>-AIR&&rel>-50&&rel<170+BW(tg)){j.ph='hit';j.t=0;land(j.dir,tg,SKD);sfx('bonk')}
     else if(j.d>1100||j.x<XL-150||j.x>XR+150){j.ph='fizz';j.t=0}}
   M.pj=M.pj.filter(j=>!(j.ph==='hit'&&j.t>=230||j.ph==='fizz'&&j.t>=90))}
-function sep(a,b){if(a.st==='ko'||b.st==='ko'||a.y<-60||b.y<-60||rolling(a)||rolling(b))return;const d=b.x-a.x,ad=Math.abs(d);if(ad>=MINSEP)return;
-  const s=d===0?a.face:Math.sign(d),p=(MINSEP-ad)/2;a.x-=s*p;b.x+=s*p;
-  for(const f of[a,b])f.x=Math.max(XL,Math.min(XR,f.x));const r=MINSEP-Math.abs(b.x-a.x);
-  if(r>0){if(a.x<=XL||a.x>=XR)b.x+=s*r;else a.x-=s*r}}
+function sep(a,b){if(a.st==='ko'||b.st==='ko'||a.y<-60||b.y<-60||rolling(a)||rolling(b))return;const MS=MINSEP+BW(a)+BW(b),d=b.x-a.x,ad=Math.abs(d);if(ad>=MS)return;
+  const s=d===0?a.face:Math.sign(d),p=(MS-ad)/2;a.x-=s*p;b.x+=s*p;
+  for(const f of[a,b])f.x=Math.max(f.lo,Math.min(f.hi,f.x));const r=MS-Math.abs(b.x-a.x);
+  if(r>0){if(a.x<=a.lo||a.x>=a.hi)b.x+=s*r;else a.x-=s*r}}
 /* ↑ cùng ← / → là nhảy chéo; muốn nhảy tiếp phải nhả ↑ rồi bấm lại.
    Chỉ lấy phím khỏi bộ đệm khi nhân vật làm được (đang đứng/đi, hết khựng khi đáp; né thì phải hết thời gian chờ né),
    còn không thì phím nằm chờ trong bộ đệm; mỗi lần lấy 1 hành động: cốc > skill > né > nhảy.
-   Skill đang hồi (Anh Phan) thì báo SKILL RELOADING */
+   Skill đang hồi (5s, cả Thanhdraw và Anh Phan) thì báo SKILL RELOADING */
 const free=f=>(f.st==='idle'||f.st==='walk')&&!(f.lag>0);
 function pin(f){const I={dx:(held.ArrowRight?1:0)-(held.ArrowLeft?1:0)};if(!free(f))return I;
   if(hit('Tap'))I.bonk=1;
@@ -361,7 +371,7 @@ function pin(f){const I={dx:(held.ArrowRight?1:0)-(held.ArrowLeft?1:0)};if(!free
 /* thông số độ khó của Chaien */
 const AIP={prec:160,d0:.5,dmax:.6,wake:.5,open:.7,orng:70,wind:200,D:20,rec:220,dcd:550,cd0:500,cdR:350};
 /* AI Chaien: giữ khoảng cách ngoài tầm cốc, nhử, áp sát khi người chơi hở, cốc xong thì lùi */
-function pick(A,c,p){const dist=Math.abs(p.x-c.x),dir=Math.sign(p.x-c.x)||-1,behind=dir>0?c.x-XL:XR-c.x,r=Math.random();
+function pick(A,c,p){const dist=Math.abs(p.x-c.x),dir=Math.sign(p.x-c.x)||-1,behind=dir>0?c.x-c.lo:c.hi-c.x,r=Math.random();
   if(behind<150){if(r<.55){A.mode='poke';A.t=1100}else if(r<.8){A.mode='jumpin';A.t=900}else{A.mode='space';A.t=450}return}
   if(dist>520){if(r<.65){A.mode='space';A.t=700}else{A.mode='jumpin';A.t=1000}return}
   if(r<.32){A.mode='space';A.t=600+Math.random()*800;A.jit=(Math.random()-.5)*60}
@@ -372,7 +382,7 @@ function pick(A,c,p){const dist=Math.abs(p.x-c.x),dir=Math.sign(p.x-c.x)||-1,beh
 function afterBonk(A){A.cd=AIP.cd0+Math.random()*AIP.cdR;const r=Math.random();
   if(r<.55){A.mode='retreat';A.t=300+Math.random()*350}else if(r<.8){A.mode='space';A.t=500}else{A.mode='poke';A.t=900}}
 /* Chaien giơ nắm đấm (F6) lâu hơn trước khi cốc: đó là dấu hiệu để người chơi né (↓) rồi cốc trả lúc nó hụt đòn */
-function aiIn(c,p,dt){const A=M.ai,I={dx:0},dist=Math.abs(p.x-c.x),dir=Math.sign(p.x-c.x)||-1,pR=p.c.reach,cR=c.c.reach,behind=dir>0?c.x-XL:XR-c.x;
+function aiIn(c,p,dt){const A=M.ai,I={dx:0},dist=Math.abs(p.x-c.x),dir=Math.sign(p.x-c.x)||-1,pR=p.c.reach+BW(c),cR=c.c.reach,behind=dir>0?c.x-c.lo:c.hi-c.x;
   A.cd-=dt;A.t-=dt;A.rcd-=dt;A.spam*=Math.exp(-dt/1600);if(p.st==='bonk'&&p.t<=dt){A.spam++;A.rt=80+Math.random()*120;A.react=false}
   if(p.st==='skill'&&p.t<=dt){A.krt=150+Math.random()*200;A.kreact=false}
   const woke=c.woke;c.woke=0;
@@ -433,8 +443,9 @@ function drawPj(j){const A=SP2.ap,im=IMG.ap2,s=FT.ap.s,key='6.'+(j.ph==='fly'?Ma
    DRIFTP: quãng tản trong ô chọn nhân vật (ô hẹp nên đi ít hơn cho khói không trôi ra ngoài ô).
    Nhân vật không có khung khói (Bully) thì mượn khói của nhân vật dk, giữ đúng cỡ khói của nhân vật đó */
 const DRIFT=40,DRIFTP=24,DRT=500;
-function dustSrc(c){const dk=SP2[c.k]?c.k:SPD[c.k].dk;return{dk,im:IMG[FT[dk].img],fr:[SP2[dk]['x.dust0'],SP2[dk]['x.dust1']],feet:SP2[c.k]?FEET[c.k]:SPD[c.k].feet}}
-function drawDust(f){const D=f.dust,S=dustSrc(f.c),ds=FT[S.dk].s,s=f.c.s,e=ease(Math.min(1,D.t/DRT))*DRIFT;
+function dustSrc(c){const D=SPD[c.k];if(D&&D.dust)return{im:IMG[c.img],fr:D.dust,feet:D.feet,s:c.s,ps:c.ps};
+  const dk=SP2[c.k]?c.k:D.dk;return{s:FT[dk].s,ps:FT[dk].ps,im:IMG[FT[dk].img],fr:[SP2[dk]['x.dust0'],SP2[dk]['x.dust1']],feet:SP2[c.k]?FEET[c.k]:D.feet}}
+function drawDust(f){const D=f.dust,S=dustSrc(f.c),ds=S.s,s=f.c.s,e=ease(Math.min(1,D.t/DRT))*DRIFT;
   S.fr.forEach((r,i)=>{const off=S.feet[i],cx=D.x+D.face*off*s+Math.sign(D.face*off)*e;X.drawImage(S.im,r[0],r[1],r[2],r[3],cx-r[2]*ds/2,GROUND-r[3]*ds,r[2]*ds,r[3]*ds)})}
 /* sao vàng bay vòng quanh đầu khi bị cốc: sao lớn ở phía trước, sao nhỏ ở phía sau đầu. Sheet mới đã vẽ sẵn sao và u đầu nên chỉ dùng cho Bully */
 function stars(f,front){if(!(f.star>0)||SP2[f.c.k])return;const h=HEAD[f.c.k][fidx(f)],s=f.c.s,cx=f.x+f.face*h[0]*s,cy=GROUND+f.y+h[1]*s-6;
@@ -445,15 +456,20 @@ function bar(x,f,side){const y=50,w=470,h=38,ix=x+4,iw=w-8,dm=Math.min(10,f.hits
   X.fillStyle=C.blk;X.fillRect(x-2,y-2,w+4,h+4);X.fillStyle=C.wht;X.fillRect(x,y,w,h);
   X.fillStyle=C.lem;X.fillRect(ix,y+4,iw,h-8);X.fillStyle=C.red;X.fillRect(side<0?ix:ix+iw-dm,y+4,dm,h-8)}
 const nameCol=j=>j<5?C.yel:C.gold;
-/* thanh đếm ngược hồi skill (Anh Phan): mép trái, cùng hàng tên người chơi, căn trái với thanh máu; ngắn dần tới lúc dùng lại được */
-function rlBar(f){if(!f.c.rl||!(f.rl>0))return;const x=40,y=104,w=210,h=22;
-  X.fillStyle=C.blk;X.fillRect(x-2,y-2,w+4,h+4);X.fillStyle=C.wht;X.fillRect(x,y,w,h);X.fillStyle=C.blk;X.fillRect(x+4,y+4,w-8,h-8);
-  X.fillStyle=C.lem;X.fillRect(x+4,y+4,(w-8)*Math.min(1,f.rl/f.c.rl),h-8)}
+/* thanh hồi skill 5 nấc: mép trái, cùng hàng tên người chơi, căn trái với thanh máu.
+   Đầy 5 nấc vàng chanh = dùng được skill; ra skill thì cạn, mỗi giây đầy lại 1 nấc (nấc đang nạp tô vàng đậm dần) */
+const RLN=5;
+function rlBar(f){if(!f.c.rl)return;const x=40,y=104,w=210,h=22,g=6,cw=(w-g*(RLN-1))/RLN,done=f.rl>0?(1-f.rl/f.c.rl)*RLN:RLN;
+  for(let i=0;i<RLN;i++){const bx=x+i*(cw+g),p=Math.max(0,Math.min(1,done-i));
+    X.fillStyle=C.blk;X.fillRect(bx-2,y-2,cw+4,h+4);X.fillStyle=C.wht;X.fillRect(bx,y,cw,h);X.fillStyle=C.blk;X.fillRect(bx+4,y+4,cw-8,h-8);
+    if(p>=1){X.fillStyle=C.lem;X.fillRect(bx+4,y+4,cw-8,h-8)}else if(p>0){X.fillStyle=C.dgold;X.fillRect(bx+4,y+4,(cw-8)*p,h-8)}}}
 /* chữ nhỏ dưới màn, viền đen như chữ "press space to restart" */
 function note(s,y){X.font='500 24px BCGrid, monospace';X.textAlign='center';X.textBaseline='alphabetic';X.lineJoin='round';X.lineWidth=5;
   X.strokeStyle=C.blk;X.strokeText(s,600,y);X.fillStyle=C.wht;X.fillText(s,600,y)}
 /* Chaien gồng và lăn: nhắc nhảy để né; Anh Phan giữ HIT khi skill chưa hồi xong: báo đang hồi */
+/* dòng cuối màn (font Bitcount) luôn nhắc skill hồi 5 giây; các lời nhắc khác xếp lên trên */
 function notes(){if(M.ph!=='fight')return;const o=M.o,roll=o.st==='skill'&&o.sk&&(o.sk.ph==='wind'||o.sk.ph==='roll');let y=885;
+  if(M.p.c.rl){note('skills need 5 seconds to reload',y);y-=32}
   if(roll){note('JUMP TO DODGE',y);y-=32}if(M.msg>0)note('SKILL RELOADING',y)}
 function hud(){const p=M.p,o=M.o;bar(40,p,-1);bar(690,o,1);rlBar(p);
   const v=String(M.clock).padStart(2,'0'),s=3.9;for(let i=0;i<2;i++)X.drawImage(IMG.digits,+v[i]*10,0,10,14,600-10*s+i*10*s,40,10*s,14*s);
@@ -736,9 +752,9 @@ let last=0,acc=0;const DT=1000/60;
 /* hẹn khung hình kế trước khi vẽ: lỡ một khung hình lỗi thì game vẫn chạy tiếp, không đứng hẳn */
 function loop(now){requestAnimationFrame(loop);acc+=Math.min(200,now-last);last=now;while(acc>=DT){step(DT);acc-=DT}draw();CRT.render();
   if(TOUCH)tRender(now);else sRender()}
-Promise.all([...['court','td2','ap2','ch2','bl','title_bg','logo','halo','fight','win','ko','digits','vs','star','star2','dpad','btn'].map(loadImg),...FF.map(f=>f.load().catch(()=>0))]).then(()=>{
+Promise.all([...['court','td2','ap2','ch2','bl','zt','de','title_bg','logo','halo','fight','win','ko','digits','vs','star','star2','dpad','btn'].map(loadImg),...FF.map(f=>f.load().catch(()=>0))]).then(()=>{
   if(FAIL.length){loadFail();return}
-  for(const k of['td2','ap2','ch2','bl'])WHT[k]=whiten(IMG[k]);READY=true;setMode();if(!TOUCH)cv.focus();last=performance.now();requestAnimationFrame(loop)});
+  for(const k of['td2','ap2','ch2','bl','zt','de'])WHT[k]=whiten(IMG[k]);READY=true;setMode();if(!TOUCH)cv.focus();last=performance.now();requestAnimationFrame(loop)});
 }
 </script>
 </body>
