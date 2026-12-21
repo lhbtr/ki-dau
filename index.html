@@ -87,10 +87,15 @@ const TURBO=1.08,LOOP=1.12;
    dựng sẵn ở cỡ lớn rồi thu nhỏ mượt. TXMID: khoảng từ đường chân chữ lên đường giữa của Bitcount (theo 1px cỡ chữ).
    Thêm chữ mới thì phải dựng lại assets/text.png và dòng TXA bên dưới */
 const TXA={"gy|back":[0,0,229,66,230.4,4,62,96],"gy|continue":[231,0,460,66,460.8,4,62,96],"gw|jump overhead the opp":[693,0,902,58,907.2,-3,47,72],"gw|jump overhead":[0,68,556,58,561.6,-3,47,72],"gw|the opp":[558,68,304,58,302.4,4,47,72],"gw|rotate the device for fuller experience":[0,128,1686,58,1684.8,4,47,72],"gw|hold hit button to use skill":[0,188,1211,51,1209.6,4,47,72],"gw|hold hit button":[1213,188,649,51,648,4,47,72],"gw|to use skill":[0,241,520,51,518.4,4,47,72],"gs|press space to restart":[522,241,645,50,633.6,8,37,48],"gs|press hit button to restart":[1169,241,789,50,777.6,8,37,48],"pw|something big is coming":[0,294,570,47,566.4,4,38,48],"gs|skills need 5 seconds to reload":[572,294,905,45,892.8,8,37,48],"gs|JUMP TO DODGE":[1479,294,386,45,374.4,8,37,48],"gs|SKILL RELOADING":[0,343,444,45,432,8,37,48],"gw|use arrow keys to navigate":[446,343,753,42,748.8,4,33,48],"gw|space to select":[1201,343,436,42,432,4,33,48],"gw|use arrows to navigate":[0,390,637,42,633.6,4,33,48],"gw|loading":[639,390,205,42,201.6,4,33,48],"gw|hit button to select":[846,390,580,37,576,4,33,48],"pw|dec 2026":[1428,390,234,37,235.2,4,33,48],"bn|THANHDRAW":[1664,390,56,17,54,1,1,1],"bn|ANH PHAN":[1722,390,49,17,47,1,1,1],"bn|CHAIEN":[1773,390,33,17,31,1,1,1],"bn|BULLY":[1808,390,30,17,28,1,1,1],"bn|ZỊT":[1840,390,14,17,12,1,1,1],"bn|DÉ":[1856,390,12,17,10,1,1,1],"bn|MOVE":[1870,390,27,17,25,1,1,1],"bn|HIT":[1899,390,14,17,12,1,1,1],"bo|RESTART":[1915,390,40,17,38,1,1,1],"bw|START GAME":[1957,390,60,15,60,0,0,1],"bw|HOW TO PLAY":[0,434,68,15,68,0,0,1],"bw|SELECT PLAYER":[70,434,76,15,76,0,0,1],"bw|SELECT OPP":[148,434,58,15,58,0,0,1],"bw|THANHDRAW":[208,434,54,15,54,0,0,1],"bw|ANH PHAN":[264,434,47,15,47,0,0,1],"bw|CHAIEN":[313,434,31,15,31,0,0,1],"bw|BULLY":[346,434,28,15,28,0,0,1],"bw|ZỊT":[376,434,12,15,12,0,0,1],"bw|DÉ":[390,434,10,15,10,0,0,1],"tw|arrow keys to navigate":[402,434,99,13,99,0,0,1],"tw|down arrow to dodge":[503,434,90,13,90,0,0,1],"tw|space to hit":[595,434,51,13,51,0,0,1],"tw|hold space to use skill":[648,434,95,13,95,0,0,1],"tw|hit button to hit":[745,434,70,13,70,0,0,1],"tw|hold hit button to use skill":[817,434,114,13,114,0,0,1]},TXMID=0.2000;
+/* chữ màn MV (sau khi thắng): ảnh assets/text2.png, phần tử thứ 9 = 1 là cắt từ ảnh này.
+   gw: Bitcount Grid Single wght 500 như chữ gw ở trên, đã việt hoá: font gốc không có Ơ nên dựng thêm (chữ O + móc 2 chấm ở góc phải, nhô lên trên),
+   Â của font gốc ép chữ A thấp lại nên khó thấy dấu, đổi thành chữ A cao đủ + dấu mũ 3 chấm tách rời phía trên;
+   q|?: dấu ? của Tallreed, trắng viền đen 1 ô, 1 điểm ảnh = 1 ô */
+Object.assign(TXA,{"gw|300 KNOCKOUTS = DROP NGAY MUSIC VIDEO":[0,0,1958,59,1953.5,3,56,88,1],"gw|“DÂN CHƠI” – THANHDRAW FT. ANH PHAN":[0,61,1853,85,1847.9,3,82,88,1],"gw|TOTAL KNOCKOUTS: [":[0,148,955,68,950.3,3,56,88,1],"gw| / 300]":[957,148,374,68,369.6,2,56,88,1],"gw|0":[1333,148,58,59,52.8,3,56,88,1],"gw|1":[1393,148,58,59,52.8,3,56,88,1],"gw|2":[1453,148,58,59,52.8,3,56,88,1],"gw|3":[1513,148,58,59,52.8,3,56,88,1],"gw|4":[1573,148,58,59,52.8,3,56,88,1],"gw|5":[1633,148,58,59,52.8,3,56,88,1],"gw|6":[1693,148,58,59,52.8,3,56,88,1],"gw|7":[1753,148,58,59,52.8,3,56,88,1],"gw|8":[1813,148,58,59,52.8,3,56,88,1],"gw|9":[1873,148,58,59,52.8,3,56,88,1],"gw|X":[1933,148,58,59,52.8,3,56,88,1],"q|?":[1993,148,7,10,7,0,0,1,1]});
 const sn=v=>Math.round(v*K)/K;
 function cell(x,y,w,h){const a=sn(x),b=sn(y);X.fillRect(a,b,sn(x+w)-a,sn(y+h)-b)}
 /* vẽ chữ id: al 0 trái, .5 giữa, 1 phải; y = đỉnh ô chữ (chữ pixel) hoặc đường chân chữ (Bitcount); sc = cỡ 1 ô (chữ pixel) hoặc cỡ chữ px (Bitcount) */
-function tdraw(id,x,y,sc,al){const t=TXA[id],im=IMG.text;if(!t||!im)return;const px=t[7]===1,k=px?sc:sc/t[7];
+function tdraw(id,x,y,sc,al){const t=TXA[id],im=t&&t[8]?IMG.text2:IMG.text;if(!t||!im)return;const px=t[7]===1,k=px?sc:sc/t[7];
   X.imageSmoothingEnabled=!px;if(!px)X.imageSmoothingQuality='high';
   X.drawImage(im,t[0],t[1],t[2],t[3],x-t[4]*k*(al||0)-t[5]*k,y-t[6]*k,t[2]*k,t[3]*k);X.imageSmoothingEnabled=false}
 const tW=id=>TXA[id]?TXA[id][4]:0;
@@ -294,7 +299,7 @@ const SKD=2,KHIT=355,KREACH=220,BHIT=390,PX0=238,PSPD=900,PY=249,RWIND=320,RSPD=
 const ease=q=>1-(1-q)*(1-q);
 const mkF=(c,x,face)=>({c,x,y:0,vy:0,vx:0,face,st:'idle',t:0,hits:0,dcd:0,dust:null,star:0,lo:XL+(c.bw||0),hi:XR-(c.bw||0),rl:0,sk:null});
 const newAI=()=>({cd:900,react:false,open:false,mode:'space',t:700,jit:0,jdx:0,spam:0,rt:999,rcd:4000+Math.random()*2000,krt:0,kreact:true,bt:3000,chk:false,pounce:false});
-function startFight(){const o=mkF(OPS[osel],900,-1),Q=AIQ(o);o.rec=Q.rec;o.dcdAfter=Q.dcd;const p=mkF(P,305,1);p.rec=PREC;sfx('fight');M={p,o,ph:'intro',t:0,clock:99,ct:0,res:null,lose:null,ai:newAI(),pj:[],msg:0};scene='fight'}
+function startFight(){const o=mkF(OPS[osel],900,-1),Q=AIQ(o);o.rec=Q.rec;o.dcdAfter=Q.dcd;const p=mkF(P,305,1);p.rec=PREC;sfx('fight');M={p,o,ph:'intro',t:0,clock:99,ct:0,res:null,lose:null,ai:newAI(),pj:[],msg:0,wt:0};scene='fight'}
 const go=(f,st)=>{if(f.st!==st){f.st=st;f.t=0}};
 /* sheet mới: chọn khung "hàng.cột" theo trạng thái. ms theo file hướng dẫn; cốc và bị cốc co giãn cho khớp nhịp trận đấu
    (cốc trúng ở 140ms, xong ở 360ms; bị cốc choáng 320ms). Đi ngang dùng khung đứng, né dùng khung khom (1.0), khựng khi đáp dùng khung đáp (1.4) */
@@ -322,8 +327,10 @@ function tryHit(a,d,n,reach){if(!d||d.st==='ko'||d.y<-AIR||rolling(d))return;con
   if(d.st==='dodge')return;land(a.face,d,n||1);return true}
 /* mất n máu, choáng, trượt lùi (đòn dồn dập khi đang choáng hoặc vừa tỉnh đẩy xa hơn, skill đẩy xa thêm 40); đang ra skill thì bị cắt */
 function land(dir,d,n){M.hs=HS;d.hits+=n;d.vx=0;d.landed=0;d.sk=null;
-  /* bị hạ gục: sheet mới ngã chúi về phía trước nên trượt lùi thêm cho khỏi nằm đè lên chân đối thủ */
-  if(d.hits>=10){sfx('ko');d.st='ko';d.t=0;d.star=Infinity;M.ph='ko';M.lose=d;push(d,dir*110)}
+  /* bị hạ gục: sheet mới ngã chúi về phía trước nên trượt lùi thêm cho khỏi nằm đè lên chân đối thủ.
+     Đối thủ thì quay mặt về người chơi rồi ngã ngửa ra sau (xem KOFLIP): thân nằm về phía sau lưng nên chỉ trượt tới khi đầu còn cách mép màn 12 */
+  if(d.hits>=10){sfx('ko');d.st='ko';d.t=0;d.star=Infinity;M.ph='ko';M.lose=d;
+    if(d===M.o){d.face=-dir;const e=koExt(d.c),lim=dir>0?W-12-e:12+e;push(d,dir>0?Math.min(110,lim-d.x):Math.max(-110,lim-d.x))}else push(d,dir*110)}
   else{d.combo=d.st==='hit'||d.woke>0?(d.combo||0)+1:0;d.st='hit';d.t=0;d.star=900;push(d,dir*(36+22*Math.min(3,d.combo)+(n>1?40:0)))}}
 /* bị cốc thì trượt lùi: tổng quãng như cũ nhưng trải ra KBT ms, chậm dần về cuối (phần đẩy cũ chưa trượt hết thì cộng dồn) */
 function push(d,dist){const k=d.kb,r=k?k.d*(1-ease(Math.min(1,k.t/KBT))):0;d.kb={d:dist+r,t:0}}
@@ -458,6 +465,8 @@ function aiIn(c,p,dt){const A=M.ai,P=AIQ(c),I={dx:0},dist=Math.abs(p.x-c.x),dir=
     default:{const D=pR+P.D+A.jit;if(dist>D+20)fwd();else if(dist<D-20)bk();if(A.t<=0)pick(A,c,p)}}
   if(!I.jump&&inr&&A.cd<=0&&A.mode!=='retreat'&&A.mode!=='bait'&&A.mode!=='hop'&&Math.random()<.08)return strike(rnd(P.wind));
   return I}
+/* kết quả trận: thắng thì cộng 1 vào tổng số K.O. của mọi người chơi (gọi ngay lúc hiện chữ WIN để màn MV có số sẵn) */
+function result(r){M.res=r;sfx(r==='win'?'win':'lose');if(r==='win')koHit()}
 function stepFight(rd){const dt=rd*TURBO,p=M.p,o=M.o;M.t+=dt;
   if(M.ph==='end')return;
   /* khựng hình khi cốc trúng: dừng cả 2 nhân vật, phím bấm lúc này nằm chờ trong bộ đệm */
@@ -465,16 +474,23 @@ function stepFight(rd){const dt=rd*TURBO,p=M.p,o=M.o;M.t+=dt;
   const live=M.ph==='fight';
   if(M.ph==='intro'&&M.t>=1200){M.ph='fight';M.t=0}
   stepF(p,o,live?pin(p):null,dt);stepF(o,p,live?aiIn(o,p,dt):null,dt);sep(p,o);stepPj(dt);if(M.msg>0)M.msg-=dt;
-  if(live){M.ct+=rd;while(M.ct>=1000&&M.ph==='fight'){M.ct-=1000;M.clock--;if(M.clock<=0){M.clock=0;M.ph='end';M.res=o.hits>p.hits?'win':'ko';sfx(M.res==='win'?'win':'lose')}}}
-  if(M.ph==='ko'&&M.lose){if(M.lose.t>=320&&!M.res){M.res=M.lose===o?'win':'ko';sfx(M.res==='win'?'win':'lose')}if(M.lose.t>=1720)M.ph='end'}}
+  if(live){M.ct+=rd;while(M.ct>=1000&&M.ph==='fight'){M.ct-=1000;M.clock--;if(M.clock<=0){M.clock=0;M.ph='end';result(o.hits>p.hits?'win':'ko')}}}
+  if(M.ph==='ko'&&M.lose){if(M.lose.t>=320&&!M.res)result(M.lose===o?'win':'ko');if(M.lose.t>=1720)M.ph='end'}}
 
 /* nháy trắng khi trúng đòn: 2 nhịp đầu của F9 */
 const flash=f=>(f.st==='hit'||f.st==='ko')&&(f.t<80||(f.t>=160&&f.t<240));
-function drawF(f){const c=f.c,s=c.s,im=flash(f)?WHT[c.img]:IMG[c.img],A=SP2[c.k];X.save();X.translate(f.x,0);X.scale(f.face,1);
-  if(A){const key=fkey(f),r=A[key],sh=A[key+'s'];
+/* đối thủ bị hạ gục nằm ngửa, chân hướng về người chơi: khung ngã và khung nằm của Chaien (4.2–4.5), Dế (khung 9) vẽ đầu ở phía trước mặt
+   nên lật ngang lại; Bully, Zịt vẽ sẵn chân ở phía trước nên giữ nguyên.
+   KOLIE: các khung nằm của từng đối thủ, để tính thân nằm dài bao nhiêu về phía sau lưng (khung lật: phần trước mặt; khung không lật: phần sau lưng) */
+const KOFLIP={ch:['4.2','4.3','4.4','4.5'],de:[9]},KOLIE={ch:['4.3','4.4','4.5'],de:[9],bl:[9,10],zt:[9]};
+const koFlip=(f,fr)=>f.st==='ko'&&f===(M&&M.o)&&!!KOFLIP[f.c.k]&&KOFLIP[f.c.k].includes(fr);
+const koExt=c=>{const L=KOLIE[c.k];if(!L)return 0;const fl=KOFLIP[c.k]||[];
+  return Math.max(...L.map(k=>{const r=SP2[c.k]?SP2[c.k][k]:SPD[c.k].fr[k];return(fl.includes(k)?r[2]-r[4]:r[4])*c.s}))};
+function drawF(f){const c=f.c,s=c.s,im=flash(f)?WHT[c.img]:IMG[c.img],A=SP2[c.k],fr=A?fkey(f):fidx(f);X.save();X.translate(f.x,0);X.scale(koFlip(f,fr)?-f.face:f.face,1);
+  if(A){const r=A[fr],sh=A[fr+'s'];
     if(sh)X.drawImage(im,sh[0],sh[1],sh[2],sh[3],-sh[4]*s,GROUND-sh[5]*s,sh[2]*s,sh[3]*s);
     X.drawImage(im,r[0],r[1],r[2],r[3],-r[4]*s,GROUND+f.y-r[5]*s,r[2]*s,r[3]*s)}
-  else{const[sx,sy,sw,sh,ax]=SPD[c.k].fr[fidx(f)];X.drawImage(im,sx,sy,sw,sh,-ax*s,GROUND+f.y-sh*s,sw*s,sh*s)}
+  else{const[sx,sy,sw,sh,ax]=SPD[c.k].fr[fr];X.drawImage(im,sx,sy,sw,sh,-ax*s,GROUND+f.y-sh*s,sw*s,sh*s)}
   X.restore()}
 /* viên chưởng: bay (3 khung lặp), nổ khi trúng, tan khi hết tầm; bóng đổ vẽ dưới đất */
 function drawPj(j){const A=SP2.ap,im=IMG.ap2,s=FT.ap.s,key='6.'+(j.ph==='fly'?Math.floor(j.t/70)%3:j.ph==='hit'?3+seq(j.t,[60,80,90]):6),r=A[key],sh=A[key+'s'];
@@ -490,7 +506,7 @@ function dustSrc(c){const D=SPD[c.k];if(D&&D.dust)return{im:IMG[c.img],fr:D.dust
 function drawDust(f){const D=f.dust,S=dustSrc(f.c),ds=S.s,s=f.c.s,e=ease(Math.min(1,D.t/DRT))*DRIFT;
   S.fr.forEach((r,i)=>{const off=S.feet[i],cx=D.x+D.face*off*s+Math.sign(D.face*off)*e;X.drawImage(S.im,r[0],r[1],r[2],r[3],cx-r[2]*ds/2,GROUND-r[3]*ds,r[2]*ds,r[3]*ds)})}
 /* sao vàng bay vòng quanh đầu khi bị cốc: sao lớn ở phía trước, sao nhỏ ở phía sau đầu. Sheet mới đã vẽ sẵn sao và u đầu nên chỉ dùng cho Bully */
-function stars(f,front){if(!(f.star>0)||SP2[f.c.k])return;const h=HEAD[f.c.k][fidx(f)],s=f.c.s,cx=f.x+f.face*h[0]*s,cy=GROUND+f.y+h[1]*s-6;
+function stars(f,front){if(!(f.star>0)||SP2[f.c.k])return;const fi=fidx(f),h=HEAD[f.c.k][fi],s=f.c.s,cx=f.x+(koFlip(f,fi)?-f.face:f.face)*h[0]*s,cy=GROUND+f.y+h[1]*s-6;
   for(let i=0;i<3;i++){const a=GT/650*6.2832+i*2.0944,sa=Math.sin(a);if(sa>0!==front)continue;
     const im=front?IMG.star:IMG.star2,k=3.2;
     X.drawImage(im,Math.round(cx+Math.cos(a)*58-im.width*k/2),Math.round(cy+sa*16-im.height*k/2),im.width*k,im.height*k)}}
@@ -516,6 +532,8 @@ function hud(){const p=M.p,o=M.o;bar(40,p,-1);bar(690,o,1);rlBar(p);
   const vs=IMG.vs;X.drawImage(vs,600-vs.width*1.1,100,vs.width*2.2,vs.height*2.2);
   bh(p.c.name,488,100,2.78,1,'n');bh(o.c.name,705,100,2.78,0,'n')}
 const mid=n=>{const i=IMG[n],s=3;X.drawImage(i,600-i.width*s/2,440-i.height*s/2,i.width*s,i.height*s)};
+/* thắng: chữ WIN nhấp nháy 3 lần (hiện WINON ms, tắt tới hết nhịp WINB ms) rồi sang màn MV, nên màn WIN không có cụm RESTART */
+const WINB=600,WINON=380;
 function restart(){const u=4.91,tx=600-bhW('RESTART')*u/2,ax=tx-40;
   bh('RESTART',tx,765,u,0,'o');tri([ax-27,767,ax+5,792,ax-27,817],C.blk);tri([ax-23,773.5,ax,792,ax-23,810.5],C.red);
   /* chữ nhỏ cỡ chữ hướng dẫn màn chọn nhân vật, viền đen như chữ RESTART để đọc được trên nền sân */
@@ -524,8 +542,31 @@ function dFight(){X.drawImage(IMG.court,100,0,1335.7,1024,0,0,W,H);
   const fs=M.o.st==='bonk'&&M.p.st!=='bonk'?[M.p,M.o]:[M.o,M.p];
   for(const f of fs)if(f.dust)drawDust(f);
   for(const f of fs){stars(f,false);drawF(f);stars(f,true)}
-  M.pj.forEach(drawPj);hud();notes();if(M.ph==='intro')mid('fight');if(M.res)mid(M.res==='win'?'win':'ko');if(M.ph==='end')restart()}
+  M.pj.forEach(drawPj);hud();notes();if(M.ph==='intro')mid('fight');if(M.res==='win'){if(M.wt%WINB<WINON)mid('win')}else if(M.res)mid('ko');if(M.ph==='end'&&M.res!=='win')restart()}
 
+
+/* ================= MÀN MV: hiện sau màn WIN =================
+   theo ảnh thiết kế: nền đen; 3 dòng chữ Bitcount cỡ 37 (ảnh trong assets/text2.png); vòng đèn xanh tách từ ảnh tham khảo, giữ mép răng cưa
+   (assets/spot.png, tâm vòng đèn ở điểm SPC0 của ảnh); dấu ? kiểu Tallreed viền đen giữa vòng đèn; dưới cùng là RESTART + press space to restart.
+   Dòng đầu: tổng số K.O. của mọi người chơi, đủ 3 chữ số (007); chưa lấy được số thì hiện XXX như ảnh thiết kế */
+const DFS=37,SPC0=[230,249.1],SPOT=[600,497.5];
+let DROPT=0;
+function dDrop(){X.imageSmoothingEnabled=true;X.imageSmoothingQuality='high';X.drawImage(IMG.spot,SPOT[0]-SPC0[0],SPOT[1]-SPC0[1]);X.imageSmoothingEnabled=false;
+  tdraw('q|?',600,463,10,.5);
+  const n=KOC==null?'XXX':String(KOC).padStart(3,'0'),A='TOTAL KNOCKOUTS: [',B=' / '+KOGOAL+']',k=DFS/88,aw=c=>tW('gw|'+c)*k;
+  let x=600-(aw(A)+[...n].reduce((a,c)=>a+aw(c),0)+aw(B))/2;
+  bc('gw',A,x,89,DFS,0);x+=aw(A);for(const c of n){bc('gw',c,x,89,DFS,0);x+=aw(c)}bc('gw',B,x,89,DFS,0);
+  bc('gw','300 KNOCKOUTS = DROP NGAY MUSIC VIDEO',600,179,DFS,.5);bc('gw','“DÂN CHƠI” – THANHDRAW FT. ANH PHAN',600,223,DFS,.5);
+  restart()}
+/* tổng số K.O. của mọi người chơi: bộ đếm chung ở Abacus (abacus.jasoncameron.dev, miễn phí, không cần tài khoản, ai biết địa chỉ cũng gọi được).
+   Mỗi trận thắng gọi /hit một lần: số tăng 1 và trả về tổng mới. Mạng lỗi hoặc 6 giây chưa trả lời thì màn MV để XXX.
+   Ảnh chữ chỉ có số "300" ghi sẵn, đổi KOGOAL thì phải dựng lại 2 ảnh chữ " / 300]" và dòng thứ 2 */
+const KOAPI='https://abacus.jasoncameron.dev/hit/danchoi.online/knockouts',KOGOAL=300;
+let KOC=null,KOID=0;
+function koHit(){const id=++KOID;KOC=null;
+  try{const ac=window.AbortController?new AbortController():null,tm=setTimeout(()=>{if(ac)ac.abort()},6000);
+    fetch(KOAPI,{cache:'no-store',signal:ac?ac.signal:undefined}).then(r=>r.ok?r.json():null)
+      .then(j=>{clearTimeout(tm);if(id===KOID&&j&&Number.isFinite(j.value))KOC=j.value}).catch(()=>{})}catch(e){}}
 
 /* ================= CRT: màn hình hơi cong, đường quét ngang, lưới RGB mờ, loè sáng nhẹ, tách màu ở viền, tối góc ================= */
 /* màn đánh nhau dùng đường quét và lưới mờ hơn để nhìn nhân vật rõ */
@@ -784,6 +825,7 @@ addEventListener('touchstart',()=>{if(!TOUCH){TOUCH=true;setMode()}},{passive:tr
 
 /* ================= VÒNG LẶP ================= */
 const toTitle=()=>{scene='title';tsel=0;M=null;PR=null;TT=0;pend=null};
+const toDrop=()=>{scene='drop';DROPT=0;M=null};
 const toSelP=()=>{scene='selP';sel=0;selT=0;PR=null};
 function step(dt){const t=tap,sc=scene;tap=null;GT+=dt;selT+=dt;TT+=dt;spkStep(dt);
   if(scene==='title'){const was=tsel;if(hit('ArrowUp'))tsel=0;if(hit('ArrowDown'))tsel=1;
@@ -798,12 +840,16 @@ function step(dt){const t=tap,sc=scene;tap=null;GT+=dt;selT+=dt;TT+=dt;spkStep(d
     let g=ok();OB.forEach((b,i)=>{if(inR(t,b,10)){if(osel===i)g=true;else osel=i}});if(osel!==was){selT=0;sfx('move')}
     if(g){if(OPS[osel]){sfx('pick');startFight()}else sfx('deny')}else if(hit('Escape')||nav==='back'||(!isT()&&inR(t,BACK,24))){sfx('back');scene='selP';selT=0}}
   else if(scene==='fight'){
-    if(M.ph==='end'&&(ok()||hit('Escape')||inR(t,RB))){sfx('ok');toTitle()}else stepFight(dt)}
+    /* thắng: không nhận phím restart, WIN nháy xong thì sang màn MV */
+    if(M.res==='win'){stepFight(dt);M.wt+=dt;if(M.wt>=3*WINB)toDrop()}
+    else if(M.ph==='end'&&(ok()||hit('Escape')||inR(t,RB))){sfx('ok');toTitle()}else stepFight(dt)}
+  /* màn MV: 0.6s đầu chưa nhận phím (đang bấm dở từ trận đấu thì không lỡ tay bỏ qua màn) */
+  else if(scene==='drop'){DROPT+=dt;const g=ok()||hit('Escape')||inR(t,RB);if(g&&DROPT>600){sfx('ok');toTitle()}}
   /* đang khựng khi đáp: phím cốc / né / nhảy không bị trừ bộ đệm, nên bấm trong 150ms cuối cú nhảy hay lúc khựng thì ra ngay khi hết khựng.
      Đổi màn thì xoá bộ đệm để phím bấm dở ở màn trước không lọt sang màn sau */
   const me=scene==='htp'?PR:scene==='fight'&&M?M.p:null,keep=me&&me.lag>0;
   nav=null;for(const k in buf)if(scene!==sc)buf[k]=0;else if(buf[k]>0&&!(keep&&ACT.includes(k)))buf[k]--}
-const DR={title:dTitle,htp:dHtp,selP:dSelP,selO:dSelO,fight:dFight};
+const DR={title:dTitle,htp:dHtp,selP:dSelP,selO:dSelO,fight:dFight,drop:dDrop};
 function draw(){X.setTransform(K,0,0,K,0,0);X.imageSmoothingEnabled=false;X.fillStyle='#000';X.fillRect(0,0,W,H);DR[scene]()}
 let last=0,acc=0;const DT=1000/60;
 /* hẹn khung hình kế trước khi vẽ: lỡ một khung hình lỗi thì game vẫn chạy tiếp, không đứng hẳn */
@@ -811,7 +857,7 @@ function loop(now){requestAnimationFrame(loop);acc+=Math.min(200,now-last);last=
   if(TOUCH)tRender(now);else sRender()}
 /* tải 2 đợt: đợt 1 chỉ ảnh của màn đầu và bảng điều khiển (≈ 0.2 MB) để game hiện ngay; đợt 2 (sân, nhân vật, chữ FIGHT/WIN/K.O.)
    tải tiếp trong lúc người chơi ở màn đầu. Bấm START / HOW TO PLAY trước khi đợt 2 xong thì chờ (chữ loading) rồi tự vào */
-const PH1=['text','title_bg','logo','halo','dpad','btn'],PH2=['court','td2','ap2','ch2','bl','zt','de','fight','win','ko','digits','vs','star','star2'];
+const PH1=['text','title_bg','logo','halo','dpad','btn'],PH2=['court','td2','ap2','ch2','bl','zt','de','fight','win','ko','digits','vs','star','star2','text2','spot'];
 Promise.all(PH1.map(loadImg)).then(()=>{
   if(FAIL.length){loadFail();return}
   READY=true;setMode();if(!TOUCH)cv.focus();last=performance.now();requestAnimationFrame(loop);
