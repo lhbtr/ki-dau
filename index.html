@@ -220,8 +220,9 @@ function portrait(b,c,on,cx){X.save();X.beginPath();X.rect(b.x,b.y,b.w,b.h);X.cl
     if(t<IDLE2){fi=t*LOOP%800<400?0:1;if(A)key='0.'+loopi(t*LOOP,IDLEMS[c.k])}
     else{const u=(t-IDLE2)/PJT;fi=4;key=u<.35?'1.1':u<.65?'1.2':'1.3';y=-PJH*4*u*(1-u);
       const S=dustSrc(c),dp=S.ps,e=ease(Math.min(1,u*PJT/DRT))*DRIFTP;
-      /* khói không trôi ra ngoài ô */
-      S.fr.forEach((f,i)=>{const o=S.feet[i],hw=f[2]*dp/2,x=Math.max(b.x+hw+2,Math.min(b.x+b.w-hw-2,ax+o*ps+Math.sign(o)*e));X.drawImage(S.im,f[0],f[1],f[2],f[3],x-hw,gy-f[3]*dp,f[2]*dp,f[3]*dp)})}}
+      /* khói không trôi ra ngoài ô, mờ dần tới lúc đáp thì hết */
+      X.globalAlpha=dustA(u);
+      S.fr.forEach((f,i)=>{const o=S.feet[i],hw=f[2]*dp/2,x=Math.max(b.x+hw+2,Math.min(b.x+b.w-hw-2,ax+o*ps+Math.sign(o)*e));X.drawImage(S.im,f[0],f[1],f[2],f[3],x-hw,gy-f[3]*dp,f[2]*dp,f[3]*dp)});X.globalAlpha=1}}
   if(A){const sh=A[key+'s'],r=A[key];
     if(sh)X.drawImage(im,sh[0],sh[1],sh[2],sh[3],ax-sh[4]*ps,gy-sh[5]*ps,sh[2]*ps,sh[3]*ps);
     X.drawImage(im,r[0],r[1],r[2],r[3],ax-r[4]*ps,gy+y-r[5]*ps,r[2]*ps,r[3]*ps)}
@@ -498,13 +499,17 @@ function drawPj(j){const A=SP2.ap,im=IMG.ap2,s=FT.ap.s,key='6.'+(j.ph==='fly'?Ma
   if(sh)X.drawImage(im,sh[0],sh[1],sh[2],sh[3],-sh[4]*s,GROUND-sh[5]*s,sh[2]*s,sh[3]*s);
   X.drawImage(im,r[0],r[1],r[2],r[3],-r[4]*s,GROUND-PY-r[5]*s,r[2]*s,r[3]*s);X.restore()}
 /* khói dưới chân lúc bật nhảy: 2 cụm tản dần sang 2 bên, đi DRIFT px trong DRT ms, chậm dần về cuối, tới lúc đáp thì tắt.
+   Vừa tản vừa mờ dần (dustA): đậm lúc bật nhảy, mờ chậm rồi nhanh dần, tới đúng lúc đáp thì trong suốt hẳn nên không bị tắt cái phụt; thời gian hiện vẫn như cũ.
    DRIFTP: quãng tản trong ô chọn nhân vật (ô hẹp nên đi ít hơn cho khói không trôi ra ngoài ô).
    Nhân vật không có khung khói (Bully) thì mượn khói của nhân vật dk, giữ đúng cỡ khói của nhân vật đó */
 const DRIFT=40,DRIFTP=24,DRT=500;
+/* độ đậm của khói theo tiến độ q (0 lúc bật nhảy, 1 lúc đáp) */
+const dustA=q=>{q=Math.max(0,Math.min(1,q));return 1-q*q*(3-2*q)};
 function dustSrc(c){const D=SPD[c.k];if(D&&D.dust)return{im:IMG[c.img],fr:D.dust,feet:D.feet,s:c.s,ps:c.ps};
   const dk=SP2[c.k]?c.k:D.dk;return{s:FT[dk].s,ps:FT[dk].ps,im:IMG[FT[dk].img],fr:[SP2[dk]['x.dust0'],SP2[dk]['x.dust1']],feet:SP2[c.k]?FEET[c.k]:D.feet}}
-function drawDust(f){const D=f.dust,S=dustSrc(f.c),ds=S.s,s=f.c.s,e=ease(Math.min(1,D.t/DRT))*DRIFT;
-  S.fr.forEach((r,i)=>{const off=S.feet[i],cx=D.x+D.face*off*s+Math.sign(D.face*off)*e;X.drawImage(S.im,r[0],r[1],r[2],r[3],cx-r[2]*ds/2,GROUND-r[3]*ds,r[2]*ds,r[3]*ds)})}
+function drawDust(f){const D=f.dust,S=dustSrc(f.c),ds=S.s,s=f.c.s,e=ease(Math.min(1,D.t/DRT))*DRIFT,a=dustA(D.t/(2000*(f.jv||JV)/(f.g||GRAV)));
+  if(a<=0)return;X.globalAlpha=a;
+  S.fr.forEach((r,i)=>{const off=S.feet[i],cx=D.x+D.face*off*s+Math.sign(D.face*off)*e;X.drawImage(S.im,r[0],r[1],r[2],r[3],cx-r[2]*ds/2,GROUND-r[3]*ds,r[2]*ds,r[3]*ds)});X.globalAlpha=1}
 /* sao vàng bay vòng quanh đầu khi bị cốc: sao lớn ở phía trước, sao nhỏ ở phía sau đầu. Sheet mới đã vẽ sẵn sao và u đầu nên chỉ dùng cho Bully */
 function stars(f,front){if(!(f.star>0)||SP2[f.c.k])return;const fi=fidx(f),h=HEAD[f.c.k][fi],s=f.c.s,cx=f.x+(koFlip(f,fi)?-f.face:f.face)*h[0]*s,cy=GROUND+f.y+h[1]*s-6;
   for(let i=0;i<3;i++){const a=GT/650*6.2832+i*2.0944,sa=Math.sin(a);if(sa>0!==front)continue;
