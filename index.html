@@ -556,8 +556,28 @@ function dFight(){X.drawImage(IMG.court,100,0,1335.7,1024,0,0,W,H);
    Dòng đầu: tổng số K.O. của mọi người chơi, đủ 3 chữ số (007); chưa lấy được số thì hiện XXX như ảnh thiết kế */
 const DFS=37,SPC0=[230,249.1],SPOT=[600,497.5];
 let DROPT=0;
+/* dấu ? chớp tắt kiểu màn hình bị giật, không đoán trước được và không liên tục:
+   phần lớn thời gian đứng yên (idle, 0.5–2.6s, độ dài ngẫu nhiên); rồi giật một chuỗi 2–7 nhịp rất ngắn (burst, mỗi nhịp 30–110ms):
+   nhịp tắt hẳn xen nhịp hiện nhưng bị xé ngang (vài dải hàng lệch sang 2 bên), rung lệch vài px, đôi khi có bóng mờ lệch bên cạnh;
+   giật xong thỉnh thoảng còn tắt thêm 0.15–0.5s (black) mới hiện lại */
+const rr=(a,b)=>a+Math.random()*(b-a),QG={ph:'idle',t:0,n:0,on:true,dx:0,dy:0,tear:null,ghost:0};
+function qReset(){Object.assign(QG,{ph:'idle',t:rr(500,2600),n:0,on:true,dx:0,dy:0,tear:null,ghost:0})}
+/* xé ngang: 1–3 dải (mỗi dải 1–4 hàng của 10 hàng dấu ?) lệch 4–18 px sang trái hoặc phải */
+function qTear(){const o=new Array(10).fill(0),k=1+Math.floor(Math.random()*3);
+  for(let i=0;i<k;i++){const a=Math.floor(Math.random()*10),l=1+Math.floor(Math.random()*4),d=Math.round(rr(4,18))*(Math.random()<.5?-1:1);for(let j=a;j<Math.min(10,a+l);j++)o[j]=d}
+  return o}
+function qStep(dt){if((QG.t-=dt)>0)return;
+  if(QG.ph==='idle'){QG.ph='burst';QG.n=2+Math.floor(Math.random()*6);QG.on=true}
+  if(QG.ph==='burst'&&QG.n>0){QG.n--;QG.t=rr(30,110);QG.on=Math.random()<.8?!QG.on:QG.on;
+    QG.dx=QG.on?Math.round(rr(-6,6)):0;QG.dy=QG.on&&Math.random()<.3?Math.round(rr(-3,3)):0;
+    QG.tear=QG.on&&Math.random()<.75?qTear():null;QG.ghost=QG.on&&Math.random()<.35?Math.round(rr(8,16))*(Math.random()<.5?-1:1):0;return}
+  if(QG.ph==='burst'&&Math.random()<.25){QG.ph='black';QG.on=false;QG.t=rr(150,500);return}
+  qReset()}
+function qDraw(){if(!QG.on)return;const t=TXA['q|?'],u=10,x0=600-t[2]*u/2+QG.dx,y0=463+QG.dy;
+  const one=(gx,a)=>{X.globalAlpha=a;for(let j=0;j<t[3];j++)X.drawImage(IMG.text2,t[0],t[1]+j,t[2],1,x0+gx+(QG.tear?QG.tear[j]:0),y0+j*u,t[2]*u,u);X.globalAlpha=1};
+  X.imageSmoothingEnabled=false;if(QG.ghost)one(QG.ghost,.35);one(0,1)}
 function dDrop(){X.imageSmoothingEnabled=true;X.imageSmoothingQuality='high';X.drawImage(IMG.spot,SPOT[0]-SPC0[0],SPOT[1]-SPC0[1]);X.imageSmoothingEnabled=false;
-  tdraw('q|?',600,463,10,.5);
+  qDraw();
   const n=KOC==null?'XXX':String(KOC).padStart(3,'0'),A='TOTAL KNOCKOUTS: [',B=' / '+KOGOAL+']',k=DFS/88,aw=c=>tW('gw|'+c)*k;
   let x=600-(aw(A)+[...n].reduce((a,c)=>a+aw(c),0)+aw(B))/2;
   bc('gw',A,x,89,DFS,0);x+=aw(A);for(const c of n){bc('gw',c,x,89,DFS,0);x+=aw(c)}bc('gw',B,x,89,DFS,0);
@@ -565,13 +585,14 @@ function dDrop(){X.imageSmoothingEnabled=true;X.imageSmoothingQuality='high';X.d
   restart()}
 /* tổng số K.O. của mọi người chơi: bộ đếm chung ở Abacus (abacus.jasoncameron.dev, miễn phí, không cần tài khoản, ai biết địa chỉ cũng gọi được).
    Mỗi trận thắng gọi /hit một lần: số tăng 1 và trả về tổng mới. Mạng lỗi hoặc 6 giây chưa trả lời thì màn MV để XXX.
-   Ảnh chữ chỉ có số "300" ghi sẵn, đổi KOGOAL thì phải dựng lại 2 ảnh chữ " / 300]" và dòng thứ 2 */
-const KOAPI='https://abacus.jasoncameron.dev/hit/danchoi.online/knockouts',KOGOAL=300;
+   Ảnh chữ chỉ có số "300" ghi sẵn, đổi KOGOAL thì phải dựng lại 2 ảnh chữ " / 300]" và dòng thứ 2.
+   Đếm lại từ 0 (21/12/2026): bộ đếm cũ "knockouts" không có khoá quản trị nên không đặt lại được, chuyển sang bộ đếm mới "knockouts-2" */
+const KOAPI='https://abacus.jasoncameron.dev/hit/danchoi.online/knockouts-2',KOGOAL=300;
 let KOC=null,KOID=0;
 function koHit(){const id=++KOID;KOC=null;
   try{const ac=window.AbortController?new AbortController():null,tm=setTimeout(()=>{if(ac)ac.abort()},6000);
     fetch(KOAPI,{cache:'no-store',signal:ac?ac.signal:undefined}).then(r=>r.ok?r.json():null)
-      .then(j=>{clearTimeout(tm);if(id===KOID&&j&&Number.isFinite(j.value))KOC=j.value}).catch(()=>{})}catch(e){}}
+      .then(j=>{clearTimeout(tm);if(id===KOID&&j&&Number.isInteger(j.value)&&j.value>=0)KOC=j.value}).catch(()=>{})}catch(e){}}
 
 /* ================= CRT: màn hình hơi cong, đường quét ngang, lưới RGB mờ, loè sáng nhẹ, tách màu ở viền, tối góc ================= */
 /* màn đánh nhau dùng đường quét và lưới mờ hơn để nhìn nhân vật rõ */
@@ -830,7 +851,7 @@ addEventListener('touchstart',()=>{if(!TOUCH){TOUCH=true;setMode()}},{passive:tr
 
 /* ================= VÒNG LẶP ================= */
 const toTitle=()=>{scene='title';tsel=0;M=null;PR=null;TT=0;pend=null};
-const toDrop=()=>{scene='drop';DROPT=0;M=null};
+const toDrop=()=>{scene='drop';DROPT=0;M=null;qReset()};
 const toSelP=()=>{scene='selP';sel=0;selT=0;PR=null};
 function step(dt){const t=tap,sc=scene;tap=null;GT+=dt;selT+=dt;TT+=dt;spkStep(dt);
   if(scene==='title'){const was=tsel;if(hit('ArrowUp'))tsel=0;if(hit('ArrowDown'))tsel=1;
@@ -849,7 +870,7 @@ function step(dt){const t=tap,sc=scene;tap=null;GT+=dt;selT+=dt;TT+=dt;spkStep(d
     if(M.res==='win'){stepFight(dt);M.wt+=dt;if(M.wt>=3*WINB)toDrop()}
     else if(M.ph==='end'&&(ok()||hit('Escape')||inR(t,RB))){sfx('ok');toTitle()}else stepFight(dt)}
   /* màn MV: 0.6s đầu chưa nhận phím (đang bấm dở từ trận đấu thì không lỡ tay bỏ qua màn) */
-  else if(scene==='drop'){DROPT+=dt;const g=ok()||hit('Escape')||inR(t,RB);if(g&&DROPT>600){sfx('ok');toTitle()}}
+  else if(scene==='drop'){DROPT+=dt;qStep(dt);const g=ok()||hit('Escape')||inR(t,RB);if(g&&DROPT>600){sfx('ok');toTitle()}}
   /* đang khựng khi đáp: phím cốc / né / nhảy không bị trừ bộ đệm, nên bấm trong 150ms cuối cú nhảy hay lúc khựng thì ra ngay khi hết khựng.
      Đổi màn thì xoá bộ đệm để phím bấm dở ở màn trước không lọt sang màn sau */
   const me=scene==='htp'?PR:scene==='fight'&&M?M.p:null,keep=me&&me.lag>0;
