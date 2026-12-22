@@ -247,7 +247,7 @@ function cursor(top,u,tx){const h=37,w=23,g=40,cy=top+5.5*u,ax=tx-g;tri([ax-w,cy
 function dTitle(){X.drawImage(IMG.title_bg,0,0,W,H);X.drawImage(IMG.halo,80,120);X.drawImage(IMG.logo,99,139,1010,238);
   menuRows().forEach(r=>{const tx=600-bhW(r.s)*r.u/2;bh(r.s,tx,r.t,r.u,0);if(r.on)cursor(r.t,r.u,tx)});
   /* lịch ra mắt MV + tổng số K.O. hiện tại (chưa lấy được số thì chỉ hiện lịch) */
-  bc('pw','mv “dân chơi” ra mắt 20:00 – 26.12.2026',600,KOT==null?840:822,30,.5);if(KOT!=null)numLine('pw','',KOT,' / 10000 knockouts to unlock merch',856,26);
+  bc('pw','mv “dân chơi” ra mắt 20:00 – 26.12.2026',600,KOT==null?836:825,24,.5);if(KOT!=null)numLine('pw','',KOT,' / 10000 knockouts to unlock merch',848,24);
   /* 3 lần: lớp phủ đen làm tối màn hình + khung đen + 2 dòng hướng dẫn (như màn chọn nhân vật)
      hiện dần 0.45s, giữ 1.2s, mờ dần 0.45s, nghỉ 0.3s; sau lần thứ 3 thì tắt hẳn */
   if(TT<7200&&!pend){const p=TT%2400,e=v=>v*v*(3-2*v),a=p<450?e(p/450):p<1650?1:p<2100?e(1-(p-1650)/450):0;
