@@ -19,9 +19,9 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>DANCHOI</title>
 <!-- tải trước ảnh của màn đầu (chữ, nền, logo); ảnh nhân vật và sân tải sau, trong lúc người chơi ở màn đầu -->
-<link rel="preload" href="assets/text.png" as="image">
-<link rel="preload" href="assets/title_bg.png" as="image">
-<link rel="preload" href="assets/logo.png" as="image">
+<link rel="preload" href="assets/text.png?v=3" as="image">
+<link rel="preload" href="assets/title_bg.png?v=3" as="image">
+<link rel="preload" href="assets/logo.png?v=3" as="image">
 <style>
 /* VOICE: arcade đối kháng cuối thập niên 90, gọn, không trang trí thừa
    IDEA: màn hình CRT cong, viền vàng nổi khối, đặt trên ảnh nền sân bóng đêm
@@ -87,7 +87,7 @@ const TURBO=1.08,LOOP=1.12;
    2 loại này 1 ô chữ = 1 điểm ảnh, phóng to giữ cạnh vuông. gw / gs / gy: Bitcount Grid trắng / trắng viền đen / vàng, pw: Bitcount Prop trắng,
    dựng sẵn ở cỡ lớn rồi thu nhỏ mượt. TXMID: khoảng từ đường chân chữ lên đường giữa của Bitcount (theo 1px cỡ chữ).
    Thêm chữ mới thì phải dựng lại assets/text.png và dòng TXA bên dưới */
-const TXA={"gy|back":[0,0,229,66,230.4,4,62,96],"gy|continue":[231,0,460,66,460.8,4,62,96],"pw|mv “dân chơi” ra mắt 20:00 – 26.12.2026":[0,68,1357,63,1367.4,1,62,60],"gw|jump overhead the opp":[693,0,902,58,907.2,-3,47,72],"gw|jump overhead":[1359,68,556,58,561.6,-3,47,72],"gw|the opp":[1597,0,304,58,302.4,4,47,72],"gw|rotate the device for fuller experience":[0,133,1686,58,1684.8,4,47,72],"gw|hold hit button to use skill":[0,193,1211,51,1209.6,4,47,72],"gw|hold hit button":[1213,193,649,51,648,4,47,72],"gw|to use skill":[0,246,520,51,518.4,4,47,72],"gs|press space to restart":[522,246,645,50,633.6,8,37,48],"gs|press hit button to restart":[1169,246,789,50,777.6,8,37,48],"gs|skills need 5 seconds to reload":[0,299,905,45,892.8,8,37,48],"gs|JUMP TO DODGE":[907,299,386,45,374.4,8,37,48],"gs|SKILL RELOADING":[1295,299,444,45,432,8,37,48],"gw|use arrow keys to navigate":[0,346,753,42,748.8,4,33,48],"gw|space to select":[755,346,436,42,432,4,33,48],"gw|use arrows to navigate":[1193,346,637,42,633.6,4,33,48],"gw|loading":[1688,133,205,42,201.6,4,33,48],"gw|hit button to select":[0,390,580,37,576,4,33,48],"bn|THANHDRAW":[1903,0,56,17,54,1,1,1],"bn|ANH PHAN":[1961,0,49,17,47,1,1,1],"bn|CHAIEN":[2012,0,33,17,31,1,1,1],"bn|BULLY":[1917,68,30,17,28,1,1,1],"bn|ZỊT":[1949,68,14,17,12,1,1,1],"bn|DÉ":[1965,68,12,17,10,1,1,1],"bn|MOVE":[1979,68,27,17,25,1,1,1],"bn|HIT":[2008,68,14,17,12,1,1,1],"bo|RESTART":[1895,133,40,17,38,1,1,1],"bw|START GAME":[1937,133,60,15,60,0,0,1],"bw|HOW TO PLAY":[1864,193,68,15,68,0,0,1],"bw|SELECT PLAYER":[1934,193,76,15,76,0,0,1],"bw|SELECT OPP":[1960,246,58,15,58,0,0,1],"bw|THANHDRAW":[1741,299,54,15,54,0,0,1],"bw|ANH PHAN":[1999,133,47,15,47,0,0,1],"bw|CHAIEN":[2012,193,31,15,31,0,0,1],"bw|BULLY":[2020,246,28,15,28,0,0,1],"bw|ZỊT":[2024,68,12,15,12,0,0,1],"bw|DÉ":[2038,68,10,15,10,0,0,1],"tw|arrow keys to navigate":[1797,299,99,13,99,0,0,1],"tw|down arrow to dodge":[1898,299,90,13,90,0,0,1],"tw|space to hit":[1990,299,51,13,51,0,0,1],"tw|hold space to use skill":[1832,346,95,13,95,0,0,1],"tw|hit button to hit":[1929,346,70,13,70,0,0,1],"tw|hold hit button to use skill":[582,390,114,13,114,0,0,1]},TXMID=0.2000;
+const TXA={"gy|back":[0,0,229,66,230.4,4,62,96],"gy|continue":[231,0,460,66,460.8,4,62,96],"gw|jump overhead the opp":[693,0,902,58,907.2,-3,47,72],"gw|jump overhead":[0,68,556,58,561.6,-3,47,72],"gw|the opp":[558,68,304,58,302.4,4,47,72],"gw|rotate the device for fuller experience":[0,128,1686,58,1684.8,4,47,72],"gw|hold hit button to use skill":[0,188,1211,51,1209.6,4,47,72],"gw|hold hit button":[1213,188,649,51,648,4,47,72],"gw|to use skill":[0,241,520,51,518.4,4,47,72],"gs|press space to restart":[522,241,645,50,633.6,8,37,48],"gs|press hit button to restart":[1169,241,789,50,777.6,8,37,48],"pw|something big is coming":[0,294,570,47,566.4,4,38,48],"gs|skills need 5 seconds to reload":[572,294,905,45,892.8,8,37,48],"gs|JUMP TO DODGE":[1479,294,386,45,374.4,8,37,48],"gs|SKILL RELOADING":[0,343,444,45,432,8,37,48],"gw|use arrow keys to navigate":[446,343,753,42,748.8,4,33,48],"gw|space to select":[1201,343,436,42,432,4,33,48],"gw|use arrows to navigate":[0,390,637,42,633.6,4,33,48],"gw|loading":[639,390,205,42,201.6,4,33,48],"gw|hit button to select":[846,390,580,37,576,4,33,48],"pw|dec 2026":[1428,390,234,37,235.2,4,33,48],"bn|THANHDRAW":[1664,390,56,17,54,1,1,1],"bn|ANH PHAN":[1722,390,49,17,47,1,1,1],"bn|CHAIEN":[1773,390,33,17,31,1,1,1],"bn|BULLY":[1808,390,30,17,28,1,1,1],"bn|ZỊT":[1840,390,14,17,12,1,1,1],"bn|DÉ":[1856,390,12,17,10,1,1,1],"bn|MOVE":[1870,390,27,17,25,1,1,1],"bn|HIT":[1899,390,14,17,12,1,1,1],"bo|RESTART":[1915,390,40,17,38,1,1,1],"bw|START GAME":[1957,390,60,15,60,0,0,1],"bw|HOW TO PLAY":[0,434,68,15,68,0,0,1],"bw|SELECT PLAYER":[70,434,76,15,76,0,0,1],"bw|SELECT OPP":[148,434,58,15,58,0,0,1],"bw|THANHDRAW":[208,434,54,15,54,0,0,1],"bw|ANH PHAN":[264,434,47,15,47,0,0,1],"bw|CHAIEN":[313,434,31,15,31,0,0,1],"bw|BULLY":[346,434,28,15,28,0,0,1],"bw|ZỊT":[376,434,12,15,12,0,0,1],"bw|DÉ":[390,434,10,15,10,0,0,1],"tw|arrow keys to navigate":[402,434,99,13,99,0,0,1],"tw|down arrow to dodge":[503,434,90,13,90,0,0,1],"tw|space to hit":[595,434,51,13,51,0,0,1],"tw|hold space to use skill":[648,434,95,13,95,0,0,1],"tw|hit button to hit":[745,434,70,13,70,0,0,1],"tw|hold hit button to use skill":[817,434,114,13,114,0,0,1]},TXMID=0.2000;
 /* chữ 2 màn sau khi thắng (màn MV và màn target mới): ảnh assets/text2.png, phần tử thứ 9 = 1 là cắt từ ảnh này.
    gw: Bitcount Grid Single wght 500 như chữ gw ở trên, đã việt hoá: font gốc không có Ơ nên dựng thêm (chữ O + móc 2 chấm ở góc phải, nhô lên trên),
    Â của font gốc ép chữ A thấp lại nên khó thấy dấu, đổi thành chữ A cao đủ + dấu mũ 3 chấm tách rời phía trên; Ắ cũng dựng thêm: chữ A cao đủ + dấu trăng 5 chấm + dấu sắc 2 chấm;
@@ -143,12 +143,14 @@ const BW=f=>f.c.bw||0;
 /* đối thủ trong màn SELECT OPP theo thứ tự ô, OCX: đoạn ảnh sân làm nền cho từng ô */
 const OPS=[FT.ch,FT.bl,FT.zt,FT.de],OCX=[261.7,900,580,1150];
 
-const IMG={},WHT={},FAIL=[];
+/* VER: mỗi lần sửa ảnh trong assets thì tăng số này (và số ở 3 dòng preload trên đầu trang), nếu không trình duyệt có thể
+   ghép code mới với ảnh cũ còn trong cache, chữ sẽ bị cắt sai chỗ */
+const VER=3,IMG={},WHT={},FAIL=[];
 /* mạng chập chờn: ảnh lỗi thì thử tải lại 2 lần; vẫn lỗi thì báo người chơi tải lại trang thay vì để màn hình đen */
 const loadImg=n=>new Promise(r=>{const i=new Image();let k=0;IMG[n]=i;i.onload=()=>r();
-  i.onerror=()=>{if(++k<3)setTimeout(()=>{i.src='assets/'+n+'.png?r='+k},400*k);else{FAIL.push(n);r()}};i.src='assets/'+n+'.png'});
+  i.onerror=()=>{if(++k<3)setTimeout(()=>{i.src='assets/'+n+'.png?v='+VER+'&r='+k},400*k);else{FAIL.push(n);r()}};i.src='assets/'+n+'.png?v='+VER});
 /* KV chỉ tải khi máy này chưa xem màn MV, tải sau cùng; lỗi thì bỏ qua (KVR = -1), không chặn game */
-function loadKV(k=0){const i=new Image();i.onload=()=>{IMG.kv=i;KVR=1};i.onerror=()=>{if(k<2)setTimeout(()=>loadKV(k+1),800*(k+1));else KVR=-1};i.src='assets/kv.webp'+(k?'?r='+k:'')}
+function loadKV(k=0){const i=new Image();i.onload=()=>{IMG.kv=i;KVR=1};i.onerror=()=>{if(k<2)setTimeout(()=>loadKV(k+1),800*(k+1));else KVR=-1};i.src='assets/kv.webp?v='+VER+(k?'&r='+k:'')}
 function loadFail(){const d=document.createElement('div');d.textContent='Mạng chập chờn, game chưa tải xong. Chạm để tải lại.';
   d.style.cssText='position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:#020011;color:#efc635;font:600 18px/1.4 system-ui,-apple-system,sans-serif;cursor:pointer';
   d.addEventListener('click',()=>location.reload());document.body.appendChild(d)}
@@ -246,8 +248,8 @@ const back=()=>bc('gy','back',148.5,844,35,0);
 function cursor(top,u,tx){const h=37,w=23,g=40,cy=top+5.5*u,ax=tx-g;tri([ax-w,cy-h/2,ax,cy,ax-w,cy+h/2],C.red)}
 function dTitle(){X.drawImage(IMG.title_bg,0,0,W,H);X.drawImage(IMG.halo,80,120);X.drawImage(IMG.logo,99,139,1010,238);
   menuRows().forEach(r=>{const tx=600-bhW(r.s)*r.u/2;bh(r.s,tx,r.t,r.u,0);if(r.on)cursor(r.t,r.u,tx)});
-  /* lịch ra mắt MV (ảnh chữ trong assets/text.png) */
-  bc('pw','mv “dân chơi” ra mắt 20:00 – 26.12.2026',600,836,24,.5);
+  /* lịch ra mắt MV: ảnh riêng assets/mv_date.png (Bitcount Prop, dựng ở cỡ 60, vẽ ở cỡ 24), chân chữ ở y = 836 */
+  {const m=IMG.mv_date,k=24/60;X.imageSmoothingEnabled=true;X.imageSmoothingQuality='high';X.drawImage(m,600-m.width*k/2,836-62*k,m.width*k,m.height*k);X.imageSmoothingEnabled=false}
   /* 3 lần: lớp phủ đen làm tối màn hình + khung đen + 2 dòng hướng dẫn (như màn chọn nhân vật)
      hiện dần 0.45s, giữ 1.2s, mờ dần 0.45s, nghỉ 0.3s; sau lần thứ 3 thì tắt hẳn */
   if(TT<7200&&!pend){const p=TT%2400,e=v=>v*v*(3-2*v),a=p<450?e(p/450):p<1650?1:p<2100?e(1-(p-1650)/450):0;
@@ -932,7 +934,7 @@ function loop(now){requestAnimationFrame(loop);acc+=Math.min(200,now-last);last=
   if(TOUCH)tRender(now);else sRender()}
 /* tải 2 đợt: đợt 1 chỉ ảnh của màn đầu và bảng điều khiển (≈ 0.2 MB) để game hiện ngay; đợt 2 (sân, nhân vật, chữ FIGHT/WIN/K.O.)
    tải tiếp trong lúc người chơi ở màn đầu. Bấm START / HOW TO PLAY trước khi đợt 2 xong thì chờ (chữ loading) rồi tự vào */
-const PH1=['text','title_bg','logo','halo','dpad','btn'],PH2=['court','td2','ap2','ch2','bl','zt','de','fight','win','ko','digits','vs','star','star2','text2','spot'];
+const PH1=['text','mv_date','title_bg','logo','halo','dpad','btn'],PH2=['court','td2','ap2','ch2','bl','zt','de','fight','win','ko','digits','vs','star','star2','text2','spot'];
 Promise.all(PH1.map(loadImg)).then(()=>{
   if(FAIL.length){loadFail();return}
   READY=true;setMode();if(!TOUCH)cv.focus();last=performance.now();requestAnimationFrame(loop);
