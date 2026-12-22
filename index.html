@@ -92,7 +92,7 @@ const TXA={"gy|back":[0,0,229,66,230.4,4,62,96],"gy|continue":[231,0,460,66,460.
    gw: Bitcount Grid Single wght 500 như chữ gw ở trên, đã việt hoá: font gốc không có Ơ nên dựng thêm (chữ O + móc 2 chấm ở góc phải, nhô lên trên),
    Â của font gốc ép chữ A thấp lại nên khó thấy dấu, đổi thành chữ A cao đủ + dấu mũ 3 chấm tách rời phía trên; Ắ cũng dựng thêm: chữ A cao đủ + dấu trăng 5 chấm + dấu sắc 2 chấm;
    q|?: dấu ? của Tallreed, trắng viền đen 1 ô, 1 điểm ảnh = 1 ô */
-Object.assign(TXA,{"gw|MV RA MẮT 20:00 – 26.12.2026":[0,0,1940,130,1948.6,2,129,116,1],"gw|“DÂN CHƠI” – THANHDRAW FT. ANH PHAN":[0,132,1853,85,1847.9,3,82,88,1],"gw|MV “DÂN CHƠI” RA MẮT 20:00 – 26.12.2026":[0,219,1680,82,1684.9,1,81,72,1],"gw|TOTAL KNOCKOUTS: [":[0,303,955,68,950.3,3,56,88,1],"gw| / 10000]":[957,303,398,64,475.2,-52,54,88,1],"gw|0":[1942,0,58,59,52.8,3,56,88,1],"gw|1":[1855,132,58,59,52.8,3,56,88,1],"gw|2":[1915,132,58,59,52.8,3,56,88,1],"gw|3":[1975,132,58,59,52.8,3,56,88,1],"gw|4":[1682,219,58,59,52.8,3,56,88,1],"gw|5":[1742,219,58,59,52.8,3,56,88,1],"gw|6":[1802,219,58,59,52.8,3,56,88,1],"gw|7":[1862,219,58,59,52.8,3,56,88,1],"gw|8":[1922,219,58,59,52.8,3,56,88,1],"gw|9":[1982,219,58,59,52.8,3,56,88,1],"gw|X":[1357,303,58,59,52.8,3,56,88,1],"gw|300 KNOCKOUTS: UNLOCKED":[0,373,1208,55,1214.3,1,54,88,1],"gw|10000 KNOCKOUTS = UNLOCK MERCH":[0,430,1577,55,1583.9,1,54,88,1],"gs|press space to continue":[1210,373,670,45,662.3,6,35,48,1],"gs|press hit button to continue":[0,487,814,45,806.3,6,35,48,1],"bo|CONTINUE":[2002,0,44,17,42,1,1,1,1],"q|?":[2035,132,7,10,7,0,0,1,1]});
+Object.assign(TXA,{"gw|“DÂN CHƠI” – THANHDRAW FT. ANH PHAN":[0,0,1853,85,1847.9,3,82,88,1],"gw|MV “DÂN CHƠI” RA MẮT 20:00 – 26.12.2026":[0,87,1680,82,1684.9,1,81,72,1],"gw|TOTAL KNOCKOUTS: [":[0,171,955,68,950.3,3,56,88,1],"gw| / 10000]":[957,171,398,64,475.2,-52,54,88,1],"gw|0":[1855,0,58,59,52.8,3,56,88,1],"gw|1":[1915,0,58,59,52.8,3,56,88,1],"gw|2":[1975,0,58,59,52.8,3,56,88,1],"gw|3":[1682,87,58,59,52.8,3,56,88,1],"gw|4":[1742,87,58,59,52.8,3,56,88,1],"gw|5":[1802,87,58,59,52.8,3,56,88,1],"gw|6":[1862,87,58,59,52.8,3,56,88,1],"gw|7":[1922,87,58,59,52.8,3,56,88,1],"gw|8":[1982,87,58,59,52.8,3,56,88,1],"gw|9":[1357,171,58,59,52.8,3,56,88,1],"gw|X":[1417,171,58,59,52.8,3,56,88,1],"gw|20:00 – 26.12.2026":[0,241,944,55,950.3,1,54,88,1],"gs|press space to continue":[946,241,670,45,662.3,6,35,48,1],"gs|press hit button to continue":[0,298,814,45,806.3,6,35,48,1],"bo|CONTINUE":[1477,171,44,17,42,1,1,1,1],"bw|MV RELEASE: UNLOCKED":[1523,171,120,15,120,0,0,1,1],"bw|10000 KNOCKOUTS = UNLOCK MERCH":[1645,171,182,15,182,0,0,1,1],"q|?":[2035,0,7,10,7,0,0,1,1]});
 const sn=v=>Math.round(v*K)/K;
 function cell(x,y,w,h){const a=sn(x),b=sn(y);X.fillRect(a,b,sn(x+w)-a,sn(y+h)-b)}
 /* vẽ chữ id: al 0 trái, .5 giữa, 1 phải; y = đỉnh ô chữ (chữ pixel) hoặc đường chân chữ (Bitcount); sc = cỡ 1 ô (chữ pixel) hoặc cỡ chữ px (Bitcount) */
@@ -545,9 +545,8 @@ const mid=n=>{const i=IMG[n],s=3;X.drawImage(i,600-i.width*s/2,440-i.height*s/2,
 /* thắng: chữ WIN nhấp nháy 3 lần (hiện WINON ms, tắt tới hết nhịp WINB ms) rồi sang màn MV, nên màn WIN không có cụm RESTART */
 const WINB=600,WINON=380;
 /* cụm chữ cuối màn: nhãn BitHigh + mũi tên đỏ, dưới là dòng "press space to ..." (chữ viền đen để đọc được trên nền sân) */
-function foot(label,act){const u=4.91,tx=600-bhW(label)*u/2,ax=tx-40;
-  bh(label,tx,765,u,0,'o');tri([ax-27,767,ax+5,792,ax-27,817],C.blk);tri([ax-23,773.5,ax,792,ax-23,810.5],C.red);
-  bc('gs','press '+SPC()+' to '+act,600,851,24,.5)}
+function foot(label,act,y=765,u=4.91,sz=24,by=851){const k=u/4.91,tx=600-bhW(label)*u/2,ax=tx-40*k,cy=y+27*k,T=(d,c)=>tri([ax-23*k-d*.8,cy-18.5*k-d*1.3,ax+d,cy,ax-23*k-d*.8,cy+18.5*k+d*1.3],c);
+  bh(label,tx,y,u,0,'o');T(5*k,C.blk);T(0,C.red);bc('gs','press '+SPC()+' to '+act,600,by,sz,.5)}
 const restart=()=>foot('RESTART','restart');
 function dFight(){X.drawImage(IMG.court,100,0,1335.7,1024,0,0,W,H);
   const fs=M.o.st==='bonk'&&M.p.st!=='bonk'?[M.p,M.o]:[M.o,M.p];
@@ -557,13 +556,14 @@ function dFight(){X.drawImage(IMG.court,100,0,1335.7,1024,0,0,W,H);
 
 
 /* ================= SAU MÀN WIN: 2 nhịp =================
+   Bố cục chung (theo mockup): tiêu đề BitHigh trên cùng, dòng phụ Bitcount, vòng đèn, dòng lịch ra mắt, nút (cỡ 0.7).
    Nhịp 1, màn MV (scene 'mv'): trả thưởng mốc 300. Dấu ? trong vòng đèn giật mạnh dần rồi vỡ ra thành KV, hiện lịch ra mắt, CONTINUE.
      Chỉ hiện ở lần thắng đầu tiên trên mỗi máy (nhớ bằng localStorage, xem SEEN); các lần sau vào thẳng nhịp 2.
-   Nhịp 2, màn target mới (scene 'drop'): tổng số K.O. / 10000 + thanh 10 nấc (mỗi nấc 1000), dấu ? mới = merch chưa mở khoá, lịch MV, RESTART.
+   Nhịp 2, màn target mới (scene 'drop'): mục tiêu 10000, tổng số K.O. hiện tại, dấu ? mới = merch chưa mở khoá, lịch MV, RESTART.
    Chữ là ảnh trong assets/text2.png. Vòng đèn xanh tách từ ảnh tham khảo, giữ mép răng cưa (assets/spot.png, tâm ở điểm SPC0 của ảnh), 2 màn đặt cùng một chỗ.
    assets/kv.webp: KV cắt tròn, mép là đúng mép răng cưa của vòng đèn dời vào trong 33px nên vòng đèn thành khung; ảnh dựng gấp đôi cỡ thiết kế */
-const DFS=37,SPC0=[230,249.1],SPOT=[600,375],KVB={x:SPOT[0]-190,y:SPOT[1]-216.1,w:392,h:433};
-let DROPT=0,DFROM=false,BARV=0;
+const DFS=37,SPC0=[230,249.1],SPOT=[600,458],KVB={x:SPOT[0]-190,y:SPOT[1]-216.1,w:392,h:433};
+let DROPT=0,DFROM=false;
 /* dấu ? chớp tắt kiểu màn hình bị giật, không đoán trước được và không liên tục:
    phần lớn thời gian đứng yên (idle, 0.5–2.6s, độ dài ngẫu nhiên); rồi giật một chuỗi 2–7 nhịp rất ngắn (burst, mỗi nhịp 30–110ms):
    nhịp tắt hẳn xen nhịp hiện nhưng bị xé ngang (vài dải hàng lệch sang 2 bên), rung lệch vài px, đôi khi có bóng mờ lệch bên cạnh;
@@ -597,6 +597,8 @@ function kvDraw(vis){const im=IMG.kv,B=KVB,sh=im.height/KVN,dh=B.h/KVN;X.imageSm
    KV chưa tải xong thì dấu ? giật tiếp thêm tối đa 4s; không tải được thì vẫn hiện lịch, trong vòng đèn để nguyên dấu ? */
 const BRK=1500,SET=2150,ENDT=3100;
 let MVT=0,MVW=0,KVR=0;
+/* toạ độ đo từ mockup: HDY đỉnh chữ tiêu đề, HDU cỡ ô chữ tiêu đề, SBY / DTY đường chân chữ dòng phụ / dòng lịch */
+const HDY=84.5,HDU=4.32,SBY=190.5,DTY=754.5,foot2=(l,a)=>foot(l,a,793,3.5,20,858);
 const toMv=()=>{scene='mv';MVT=0;MVW=0;M=null;qReset();QG.t=300;kvCut(BRK,SET-150);KV.g=1;KV.t=0};
 function mvStep(dt){
   if(MVT<BRK&&MVT+dt>=BRK){if(KVR===0&&MVW<4000)MVW+=dt;else{MVT+=dt;sfx('glitch')}}else MVT+=dt;
@@ -606,31 +608,28 @@ function mvStep(dt){
   else if((KV.t-=dt)<=0){if(KV.g>0){KV.g--;KV.g?kvTear():KV.off.fill(0);KV.t=KV.g?rr(50,110):rr(1600,4200)}else{KV.g=2+Math.floor(Math.random()*3);KV.t=0}}}
 function dMv(){spot();const br=MVT>=BRK,kv=br&&KVR===1;
   if(!kv||MVT<SET-150)qDraw();if(kv)kvDraw(MVT<SET?i=>MVT>=KV.on[i]:null);
-  /* "300 KNOCKOUTS:" có sẵn từ đầu, chữ UNLOCKED bật ra lúc dấu ? vỡ */
-  const h='300 KNOCKOUTS: UNLOCKED',w=tW('gw|'+h)*52/88;X.save();X.beginPath();X.rect(600-w/2-4,30,br?w+8:w*14/23+4,70);X.clip();bc('gw',h,600,88,52,.5);X.restore();
-  if(MVT>=SET+100)bc('gw','“DÂN CHƠI” – THANHDRAW FT. ANH PHAN',600,642,DFS,.5);
-  const d=MVT-SET-350;if(d>=0&&(d>=480||d%240<150))bc('gw','MV RA MẮT 20:00 – 26.12.2026',600,722,58,.5);
-  if(MVT>=ENDT)foot('CONTINUE','continue')}
+  /* "MV RELEASE:" (67 ô) có sẵn từ đầu, chữ UNLOCKED bật ra lúc dấu ? vỡ */
+  const h='MV RELEASE: UNLOCKED',w=bhW(h)*HDU;X.save();X.beginPath();X.rect(600-w/2-4,HDY-8,br?w+8:67*HDU+4,11*HDU+16);X.clip();bh(h,600,HDY,HDU,.5);X.restore();
+  if(MVT>=SET+100)bc('gw','“DÂN CHƠI” – THANHDRAW FT. ANH PHAN',600,SBY,DFS,.5);
+  const d=MVT-SET-350;if(d>=0&&(d>=480||d%240<150))bc('gw','20:00 – 26.12.2026',600,DTY,DFS,.5);
+  if(MVT>=ENDT)foot2('CONTINUE','continue')}
 /* dòng chữ có số đếm ở giữa: chữ trước + số + chữ sau, căn giữa màn; y = đường chân chữ */
 function numLine(v,A,n,B,y,size){const aw=c=>{const t=TXA[v+'|'+c];return t?t[4]*size/t[7]:0},N=typeof n==='string'?n:String(n);
   let x=600-(aw(A)+[...N].reduce((a,c)=>a+aw(c),0)+aw(B))/2;if(A){bc(v,A,x,y,size,0);x+=aw(A)}for(const c of N){bc(v,c,x,y,size,0);x+=aw(c)}bc(v,B,x,y,size,0)}
-/* thanh tiến độ 10 nấc cùng kiểu thanh hồi skill: nấc đầy vàng chanh, nấc đang chạy vàng đậm */
-function goalBar(x,y,w,h,p){const n=10,g=6,cw=(w-g*(n-1))/n;for(let i=0;i<n;i++){const bx=x+i*(cw+g),q=Math.max(0,Math.min(1,p*n-i));
-  X.fillStyle=C.wht;X.fillRect(bx,y,cw,h);X.fillStyle=C.blk;X.fillRect(bx+4,y+4,cw-8,h-8);if(q>0){X.fillStyle=q>=1?C.lem:C.gold;X.fillRect(bx+4,y+4,(cw-8)*q,h-8)}}}
 /* nhịp 2: số lấy từ lần thắng này, chưa có thì dùng số biết gần nhất, không có nữa thì hiện XXXXX */
 const koNow=()=>KOC!=null?KOC:KOT;
-function dropStep(dt){DROPT+=dt;qStep(dt);const n=koNow(),t=n==null?0:Math.min(1,n/KOGOAL);BARV=Math.abs(t-BARV)<.002?t:BARV+(t-BARV)*Math.min(1,dt/260)}
+function dropStep(dt){DROPT+=dt;qStep(dt)}
 function dDrop(){spot();const n=koNow();
   if(DFROM&&DROPT<300)kvDraw(i=>DROPT<KV.on[i]);else qDraw();
-  numLine('gw','TOTAL KNOCKOUTS: [',n==null?'XXXXX':String(n).padStart(5,'0'),' / 10000]',82,44);goalBar(177,102,846,26,BARV);
-  bc('gw','10000 KNOCKOUTS = UNLOCK MERCH',600,664,48,.5);bc('gw','MV “DÂN CHƠI” RA MẮT 20:00 – 26.12.2026',600,716,30,.5);
-  restart()}
+  bh('10000 KNOCKOUTS = UNLOCK MERCH',600,HDY,HDU,.5);
+  numLine('gw','TOTAL KNOCKOUTS: [',n==null?'XXXXX':String(n).padStart(5,'0'),' / 10000]',SBY,DFS);
+  bc('gw','MV “DÂN CHƠI” RA MẮT 20:00 – 26.12.2026',600,DTY,30,.5);foot2('RESTART','restart')}
 /* tổng số K.O. của mọi người chơi: bộ đếm chung ở Abacus (abacus.jasoncameron.dev, miễn phí, không cần tài khoản, ai biết địa chỉ cũng gọi được).
    Mỗi trận thắng gọi /hit một lần: số tăng 1 và trả về tổng mới (KOC). Màn title gọi /get chỉ để đọc số (KOT), không làm tăng.
    Mạng lỗi hoặc 6 giây chưa trả lời thì màn sau WIN dùng số KOT gần nhất, không có nữa thì hiện XXXXX; màn title thì ẩn dòng số.
-   Số "10000" ghi sẵn trong ảnh chữ, đổi KOGOAL thì phải dựng lại các ảnh chữ có số này. Số vẫn cộng dồn từ mốc 300, không đếm lại.
+   Số "10000" ghi sẵn trong ảnh chữ, đổi mục tiêu thì phải dựng lại các ảnh chữ có số này. Số vẫn cộng dồn từ mốc 300, không đếm lại.
    Đếm lại từ 0 (21/12/2026): bộ đếm cũ "knockouts" không có khoá quản trị nên không đặt lại được, chuyển sang bộ đếm mới "knockouts-2" */
-const KOAPI='https://abacus.jasoncameron.dev/',KOKEY='/danchoi.online/knockouts-2',KOGOAL=10000;
+const KOAPI='https://abacus.jasoncameron.dev/',KOKEY='/danchoi.online/knockouts-2';
 let KOC=null,KOT=null,KOID=0,KOGT=-1e9;
 function koCall(op,fn){try{const ac=window.AbortController?new AbortController():null,tm=setTimeout(()=>{if(ac)ac.abort()},6000);
   fetch(KOAPI+op+KOKEY,{cache:'no-store',signal:ac?ac.signal:undefined}).then(r=>r.ok?r.json():null)
@@ -897,7 +896,7 @@ addEventListener('touchstart',()=>{if(!TOUCH){TOUCH=true;setMode()}},{passive:tr
 /* ================= VÒNG LẶP ================= */
 const toTitle=()=>{scene='title';tsel=0;M=null;PR=null;TT=0;pend=null;koGet()};
 /* từ màn MV sang (from): KV vỡ thành dải rồi tắt, dấu ? mới giật hiện ra */
-const toDrop=from=>{scene='drop';DROPT=0;BARV=0;M=null;qReset();DFROM=from===true&&KVR===1;if(DFROM){kvCut(40,300);QG.t=300}};
+const toDrop=from=>{scene='drop';DROPT=0;M=null;qReset();DFROM=from===true&&KVR===1;if(DFROM){kvCut(40,300);QG.t=300}};
 /* đã xem màn MV trên máy này chưa (trình duyệt chặn localStorage thì chỉ nhớ tới lúc tải lại trang) */
 let SEEN=false;try{SEEN=localStorage.getItem('danchoi-mv')==='1'}catch(e){}
 const seen=()=>{SEEN=true;try{localStorage.setItem('danchoi-mv','1')}catch(e){}};
