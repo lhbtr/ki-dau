@@ -87,7 +87,7 @@ const TURBO=1.08,LOOP=1.12;
    2 loại này 1 ô chữ = 1 điểm ảnh, phóng to giữ cạnh vuông. gw / gs / gy: Bitcount Grid trắng / trắng viền đen / vàng, pw: Bitcount Prop trắng,
    dựng sẵn ở cỡ lớn rồi thu nhỏ mượt. TXMID: khoảng từ đường chân chữ lên đường giữa của Bitcount (theo 1px cỡ chữ).
    Thêm chữ mới thì phải dựng lại assets/text.png và dòng TXA bên dưới */
-const TXA={"gy|back":[0,0,229,66,230.4,4,62,96],"gy|continue":[231,0,460,66,460.8,4,62,96],"pw|mv “dân chơi” ra mắt 20:00 – 26.12.2026":[0,68,1357,63,1367.4,1,62,60],"gw|jump overhead the opp":[693,0,902,58,907.2,-3,47,72],"gw|jump overhead":[1359,68,556,58,561.6,-3,47,72],"gw|the opp":[1597,0,304,58,302.4,4,47,72],"gw|rotate the device for fuller experience":[0,133,1686,58,1684.8,4,47,72],"gw|hold hit button to use skill":[0,193,1211,51,1209.6,4,47,72],"gw|hold hit button":[1213,193,649,51,648,4,47,72],"gw|to use skill":[0,246,520,51,518.4,4,47,72],"gs|press space to restart":[522,246,645,50,633.6,8,37,48],"gs|press hit button to restart":[1169,246,789,50,777.6,8,37,48],"gs|skills need 5 seconds to reload":[0,299,905,45,892.8,8,37,48],"gs|JUMP TO DODGE":[907,299,386,45,374.4,8,37,48],"gs|SKILL RELOADING":[1295,299,444,45,432,8,37,48],"gw|use arrow keys to navigate":[0,346,753,42,748.8,4,33,48],"gw|space to select":[755,346,436,42,432,4,33,48],"gw|use arrows to navigate":[1193,346,637,42,633.6,4,33,48],"gw|loading":[1688,133,205,42,201.6,4,33,48],"gw|hit button to select":[0,390,580,37,576,4,33,48],"pw| / 10000 knockouts to unlock merch":[582,390,969,33,999.5,-26,32,52],"pw|0":[1903,0,28,33,36.4,1,32,52],"pw|1":[1933,0,17,33,26.0,1,32,52],"pw|2":[1952,0,28,33,36.4,1,32,52],"pw|3":[1982,0,28,33,36.4,1,32,52],"pw|4":[2012,0,28,33,36.4,1,32,52],"pw|5":[1917,68,28,33,36.4,1,32,52],"pw|6":[1947,68,28,33,36.4,1,32,52],"pw|7":[1977,68,28,33,36.4,1,32,52],"pw|8":[2007,68,28,33,36.4,1,32,52],"pw|9":[1895,133,28,33,36.4,1,32,52],"bn|THANHDRAW":[1925,133,56,17,54,1,1,1],"bn|ANH PHAN":[1983,133,49,17,47,1,1,1],"bn|CHAIEN":[1864,193,33,17,31,1,1,1],"bn|BULLY":[1899,193,30,17,28,1,1,1],"bn|ZỊT":[2034,133,14,17,12,1,1,1],"bn|DÉ":[1931,193,12,17,10,1,1,1],"bn|MOVE":[1945,193,27,17,25,1,1,1],"bn|HIT":[1974,193,14,17,12,1,1,1],"bo|RESTART":[1990,193,40,17,38,1,1,1],"bw|START GAME":[1960,246,60,15,60,0,0,1],"bw|HOW TO PLAY":[1741,299,68,15,68,0,0,1],"bw|SELECT PLAYER":[1811,299,76,15,76,0,0,1],"bw|SELECT OPP":[1889,299,58,15,58,0,0,1],"bw|THANHDRAW":[1949,299,54,15,54,0,0,1],"bw|ANH PHAN":[1832,346,47,15,47,0,0,1],"bw|CHAIEN":[2005,299,31,15,31,0,0,1],"bw|BULLY":[1881,346,28,15,28,0,0,1],"bw|ZỊT":[2032,193,12,15,12,0,0,1],"bw|DÉ":[2037,68,10,15,10,0,0,1],"tw|arrow keys to navigate":[1911,346,99,13,99,0,0,1],"tw|down arrow to dodge":[1553,390,90,13,90,0,0,1],"tw|space to hit":[1645,390,51,13,51,0,0,1],"tw|hold space to use skill":[1698,390,95,13,95,0,0,1],"tw|hit button to hit":[1795,390,70,13,70,0,0,1],"tw|hold hit button to use skill":[1867,390,114,13,114,0,0,1]},TXMID=0.2000;
+const TXA={"gy|back":[0,0,229,66,230.4,4,62,96],"gy|continue":[231,0,460,66,460.8,4,62,96],"pw|mv “dân chơi” ra mắt 20:00 – 26.12.2026":[0,68,1357,63,1367.4,1,62,60],"gw|jump overhead the opp":[693,0,902,58,907.2,-3,47,72],"gw|jump overhead":[1359,68,556,58,561.6,-3,47,72],"gw|the opp":[1597,0,304,58,302.4,4,47,72],"gw|rotate the device for fuller experience":[0,133,1686,58,1684.8,4,47,72],"gw|hold hit button to use skill":[0,193,1211,51,1209.6,4,47,72],"gw|hold hit button":[1213,193,649,51,648,4,47,72],"gw|to use skill":[0,246,520,51,518.4,4,47,72],"gs|press space to restart":[522,246,645,50,633.6,8,37,48],"gs|press hit button to restart":[1169,246,789,50,777.6,8,37,48],"gs|skills need 5 seconds to reload":[0,299,905,45,892.8,8,37,48],"gs|JUMP TO DODGE":[907,299,386,45,374.4,8,37,48],"gs|SKILL RELOADING":[1295,299,444,45,432,8,37,48],"gw|use arrow keys to navigate":[0,346,753,42,748.8,4,33,48],"gw|space to select":[755,346,436,42,432,4,33,48],"gw|use arrows to navigate":[1193,346,637,42,633.6,4,33,48],"gw|loading":[1688,133,205,42,201.6,4,33,48],"gw|hit button to select":[0,390,580,37,576,4,33,48],"bn|THANHDRAW":[1903,0,56,17,54,1,1,1],"bn|ANH PHAN":[1961,0,49,17,47,1,1,1],"bn|CHAIEN":[2012,0,33,17,31,1,1,1],"bn|BULLY":[1917,68,30,17,28,1,1,1],"bn|ZỊT":[1949,68,14,17,12,1,1,1],"bn|DÉ":[1965,68,12,17,10,1,1,1],"bn|MOVE":[1979,68,27,17,25,1,1,1],"bn|HIT":[2008,68,14,17,12,1,1,1],"bo|RESTART":[1895,133,40,17,38,1,1,1],"bw|START GAME":[1937,133,60,15,60,0,0,1],"bw|HOW TO PLAY":[1864,193,68,15,68,0,0,1],"bw|SELECT PLAYER":[1934,193,76,15,76,0,0,1],"bw|SELECT OPP":[1960,246,58,15,58,0,0,1],"bw|THANHDRAW":[1741,299,54,15,54,0,0,1],"bw|ANH PHAN":[1999,133,47,15,47,0,0,1],"bw|CHAIEN":[2012,193,31,15,31,0,0,1],"bw|BULLY":[2020,246,28,15,28,0,0,1],"bw|ZỊT":[2024,68,12,15,12,0,0,1],"bw|DÉ":[2038,68,10,15,10,0,0,1],"tw|arrow keys to navigate":[1797,299,99,13,99,0,0,1],"tw|down arrow to dodge":[1898,299,90,13,90,0,0,1],"tw|space to hit":[1990,299,51,13,51,0,0,1],"tw|hold space to use skill":[1832,346,95,13,95,0,0,1],"tw|hit button to hit":[1929,346,70,13,70,0,0,1],"tw|hold hit button to use skill":[582,390,114,13,114,0,0,1]},TXMID=0.2000;
 /* chữ 2 màn sau khi thắng (màn MV và màn target mới): ảnh assets/text2.png, phần tử thứ 9 = 1 là cắt từ ảnh này.
    gw: Bitcount Grid Single wght 500 như chữ gw ở trên, đã việt hoá: font gốc không có Ơ nên dựng thêm (chữ O + móc 2 chấm ở góc phải, nhô lên trên),
    Â của font gốc ép chữ A thấp lại nên khó thấy dấu, đổi thành chữ A cao đủ + dấu mũ 3 chấm tách rời phía trên; Ắ cũng dựng thêm: chữ A cao đủ + dấu trăng 5 chấm + dấu sắc 2 chấm;
@@ -246,8 +246,8 @@ const back=()=>bc('gy','back',148.5,844,35,0);
 function cursor(top,u,tx){const h=37,w=23,g=40,cy=top+5.5*u,ax=tx-g;tri([ax-w,cy-h/2,ax,cy,ax-w,cy+h/2],C.red)}
 function dTitle(){X.drawImage(IMG.title_bg,0,0,W,H);X.drawImage(IMG.halo,80,120);X.drawImage(IMG.logo,99,139,1010,238);
   menuRows().forEach(r=>{const tx=600-bhW(r.s)*r.u/2;bh(r.s,tx,r.t,r.u,0);if(r.on)cursor(r.t,r.u,tx)});
-  /* lịch ra mắt MV + tổng số K.O. hiện tại (chưa lấy được số thì chỉ hiện lịch) */
-  bc('pw','mv “dân chơi” ra mắt 20:00 – 26.12.2026',600,KOT==null?840:822,30,.5);if(KOT!=null)numLine('pw','',KOT,' / 10000 knockouts to unlock merch',856,26);
+  /* lịch ra mắt MV (ảnh chữ trong assets/text.png) */
+  bc('pw','mv “dân chơi” ra mắt 20:00 – 26.12.2026',600,836,24,.5);
   /* 3 lần: lớp phủ đen làm tối màn hình + khung đen + 2 dòng hướng dẫn (như màn chọn nhân vật)
      hiện dần 0.45s, giữ 1.2s, mờ dần 0.45s, nghỉ 0.3s; sau lần thứ 3 thì tắt hẳn */
   if(TT<7200&&!pend){const p=TT%2400,e=v=>v*v*(3-2*v),a=p<450?e(p/450):p<1650?1:p<2100?e(1-(p-1650)/450):0;
@@ -625,18 +625,16 @@ function dDrop(){spot();const n=koNow();
   numLine('gw','TOTAL KNOCKOUTS: [',n==null?'XXXXX':String(n).padStart(5,'0'),' / 10000]',SBY,DFS);
   bc('gw','MV “DÂN CHƠI” RA MẮT 20:00 – 26.12.2026',600,DTY,30,.5);foot2('RESTART','restart')}
 /* tổng số K.O. của mọi người chơi: bộ đếm chung ở Abacus (abacus.jasoncameron.dev, miễn phí, không cần tài khoản, ai biết địa chỉ cũng gọi được).
-   Mỗi trận thắng gọi /hit một lần: số tăng 1 và trả về tổng mới (KOC). Màn title gọi /get chỉ để đọc số (KOT), không làm tăng.
-   Mạng lỗi hoặc 6 giây chưa trả lời thì màn sau WIN dùng số KOT gần nhất, không có nữa thì hiện XXXXX; màn title thì ẩn dòng số.
+   Mỗi trận thắng gọi /hit một lần: số tăng 1 và trả về tổng mới (KOC). KOT: số biết gần nhất.
+   Mạng lỗi hoặc 6 giây chưa trả lời thì màn sau WIN dùng số KOT gần nhất, không có nữa thì hiện XXXXX.
    Số "10000" ghi sẵn trong ảnh chữ, đổi mục tiêu thì phải dựng lại các ảnh chữ có số này. Số vẫn cộng dồn từ mốc 300, không đếm lại.
    Đếm lại từ 0 (21/12/2026): bộ đếm cũ "knockouts" không có khoá quản trị nên không đặt lại được, chuyển sang bộ đếm mới "knockouts-2" */
 const KOAPI='https://abacus.jasoncameron.dev/',KOKEY='/danchoi.online/knockouts-2';
-let KOC=null,KOT=null,KOID=0,KOGT=-1e9;
+let KOC=null,KOT=null,KOID=0;
 function koCall(op,fn){try{const ac=window.AbortController?new AbortController():null,tm=setTimeout(()=>{if(ac)ac.abort()},6000);
   fetch(KOAPI+op+KOKEY,{cache:'no-store',signal:ac?ac.signal:undefined}).then(r=>r.ok?r.json():null)
     .then(j=>{clearTimeout(tm);if(j&&Number.isInteger(j.value)&&j.value>=0){KOT=Math.max(KOT||0,j.value);if(fn)fn(j.value)}}).catch(()=>{})}catch(e){}}
 function koHit(){const id=++KOID;KOC=null;koCall('hit',v=>{if(id===KOID)KOC=v})}
-/* đọc số cho màn title: lúc mở game và mỗi lần quay lại title, cách nhau ít nhất 15 giây */
-function koGet(){const n=performance.now();if(n-KOGT<15000)return;KOGT=n;koCall('get')}
 
 /* ================= CRT: màn hình hơi cong, đường quét ngang, lưới RGB mờ, loè sáng nhẹ, tách màu ở viền, tối góc ================= */
 /* màn đánh nhau dùng đường quét và lưới mờ hơn để nhìn nhân vật rõ */
@@ -894,7 +892,7 @@ if(mq.addEventListener)mq.addEventListener('change',e=>{TOUCH=e.matches;setMode(
 addEventListener('touchstart',()=>{if(!TOUCH){TOUCH=true;setMode()}},{passive:true});
 
 /* ================= VÒNG LẶP ================= */
-const toTitle=()=>{scene='title';tsel=0;M=null;PR=null;TT=0;pend=null;koGet()};
+const toTitle=()=>{scene='title';tsel=0;M=null;PR=null;TT=0;pend=null};
 /* từ màn MV sang (from): KV vỡ thành dải rồi tắt, dấu ? mới giật hiện ra */
 const toDrop=from=>{scene='drop';DROPT=0;M=null;qReset();DFROM=from===true&&KVR===1;if(DFROM){kvCut(40,300);QG.t=300}};
 /* đã xem màn MV trên máy này chưa (trình duyệt chặn localStorage thì chỉ nhớ tới lúc tải lại trang) */
@@ -937,7 +935,7 @@ function loop(now){requestAnimationFrame(loop);acc+=Math.min(200,now-last);last=
 const PH1=['text','title_bg','logo','halo','dpad','btn'],PH2=['court','td2','ap2','ch2','bl','zt','de','fight','win','ko','digits','vs','star','star2','text2','spot'];
 Promise.all(PH1.map(loadImg)).then(()=>{
   if(FAIL.length){loadFail();return}
-  READY=true;setMode();koGet();if(!TOUCH)cv.focus();last=performance.now();requestAnimationFrame(loop);
+  READY=true;setMode();if(!TOUCH)cv.focus();last=performance.now();requestAnimationFrame(loop);
   Promise.all(PH2.map(loadImg)).then(()=>{if(FAIL.length){loadFail();return}
     for(const k of['td2','ap2','ch2','bl','zt','de'])WHT[k]=whiten(IMG[k]);READY2=true;if(!SEEN)loadKV()})});
 }
