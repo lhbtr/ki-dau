@@ -40,6 +40,11 @@ body{background:#020011 url(assets/game_bg.png) center/cover no-repeat;image-ren
 .in.flat{border:4px solid #efc635;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .in canvas{display:block;width:100%;height:100%;outline:none}
 #g{background:#000}
+/* link MV ở màn đầu: thẻ a trong suốt đè lên dòng chữ (chữ là ảnh vẽ trong canvas), cao ít nhất 40px cho dễ chạm */
+#mvl{position:absolute;display:none;z-index:2;min-height:40px;transform:translate(-50%,-50%);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#mvl.on{display:block}
+#mvl:focus{outline:none}
+#mvl:focus-visible{outline:2px solid #efc635}
 /* máy tính: chữ hướng dẫn + phím bên phải khung game */
 #side{position:fixed;top:0;pointer-events:none}
 /* điện thoại, iPad: bảng điều khiển cảm ứng */
@@ -61,7 +66,7 @@ body.touch #side{display:none}
 </style>
 </head>
 <body>
-<div class="in"><canvas id="g" tabindex="0" aria-label="Game Kí Đầu Thằng Opps: mũi tên để di chuyển, mũi tên xuống để né, Space để cốc và để chọn"></canvas></div>
+<div class="in"><canvas id="g" tabindex="0" aria-label="Game Kí Đầu Thằng Opps: mũi tên để di chuyển, mũi tên xuống để né, Space để cốc và để chọn"></canvas><a id="mvl" href="https://youtu.be/bQJDlEWMv-o" target="_blank" rel="noopener" aria-label="Biết dân chơi thế nào chưa? Xem MV DÂN CHƠI trên YouTube"></a></div>
 <canvas id="side" aria-hidden="true"></canvas>
 <div id="tc" aria-hidden="true"><div class="z" id="zl"></div><div class="z" id="zr"></div><canvas id="dp"></canvas><canvas id="bt"></canvas><canvas id="lm"></canvas><canvas id="lh"></canvas><canvas id="hn"></canvas><div class="nb" id="nbk"><canvas></canvas></div><div class="nb" id="nct"><canvas></canvas></div></div>
 <script>
@@ -164,7 +169,7 @@ const HOLD=220,SPK={p:false,on:false,h:0,used:false};
 function spkStep(dt){if(SPK.p){SPK.p=false;SPK.on=true;SPK.h=0;SPK.used=false}if(!SPK.on)return;
   if(held.Space){SPK.h+=dt;if(!SPK.used&&SPK.h>=HOLD){SPK.used=true;buf.Skill=BUF}}else{SPK.on=false;if(!SPK.used)buf.Tap=BUF}}
 const KEYS=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space','Enter','NumpadEnter','Escape'];
-addEventListener('keydown',e=>{au();const k=e.code==='NumpadEnter'?'Enter':e.code;if(!KEYS.includes(e.code))return;e.preventDefault();if(!e.repeat){buf[k]=BUF;if(k==='Space')SPK.p=true}held[k]=1});
+addEventListener('keydown',e=>{au();const k=e.code==='NumpadEnter'?'Enter':e.code;if(!KEYS.includes(e.code)||(k==='Enter'&&e.target&&e.target.id==='mvl'))return;e.preventDefault();if(!e.repeat){buf[k]=BUF;if(k==='Space')SPK.p=true}held[k]=1});
 addEventListener('keyup',e=>{const k=e.code==='NumpadEnter'?'Enter':e.code;held[k]=0});
 addEventListener('blur',()=>{for(const k in held)held[k]=0});
 let tap=null,ptrKey=null;
@@ -176,7 +181,7 @@ const ptrUp=()=>{au();if(ptrKey){held[ptrKey]=0;ptrKey=null}};
 addEventListener('pointerup',ptrUp);addEventListener('pointercancel',ptrUp);
 /* điện thoại, iPad: chặn phóng to khi chạm nhanh 2 lần hoặc chụm ngón (trang không cần cuộn hay phóng to) */
 const isT=()=>document.body.classList.contains('touch');
-const noZoom=e=>{if(isT()&&e.cancelable)e.preventDefault()};
+const noZoom=e=>{if(e.target&&e.target.id==='mvl')return;if(isT()&&e.cancelable)e.preventDefault()};
 document.addEventListener('touchend',e=>{au();noZoom(e)},{passive:false});
 document.addEventListener('touchmove',noZoom,{passive:false});
 for(const n of['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(n,e=>{if(e.cancelable)e.preventDefault()},{passive:false});
@@ -246,10 +251,12 @@ function guide(){bc('gw','use arrow keys to navigate',600,92,24,.5);bc('gw',SPC(
 const back=()=>bc('gy','back',148.5,844,35,0);
 
 function cursor(top,u,tx){const h=37,w=23,g=40,cy=top+5.5*u,ax=tx-g;tri([ax-w,cy-h/2,ax,cy,ax-w,cy+h/2],C.red)}
+const LKY=849;
 function dTitle(){X.drawImage(IMG.title_bg,0,0,W,H);X.drawImage(IMG.halo,80,120);X.drawImage(IMG.logo,99,139,1010,238);
   menuRows().forEach(r=>{const tx=600-bhW(r.s)*r.u/2;bh(r.s,tx,r.t,r.u,0);if(r.on)cursor(r.t,r.u,tx)});
-  /* lịch ra mắt MV: ảnh riêng assets/mv_date.png (Bitcount Prop, dựng ở cỡ 60, vẽ ở cỡ 24), chân chữ ở y = 836 */
-  {const m=IMG.mv_date,k=24/60;X.imageSmoothingEnabled=true;X.imageSmoothingQuality='high';X.drawImage(m,600-m.width*k/2,836-62*k,m.width*k,m.height*k);X.imageSmoothingEnabled=false}
+  /* 2 dòng ảnh riêng (Bitcount Prop, dựng ở cỡ 60, vẽ ở cỡ 24): lịch ra mắt MV (assets/mv_date.png, chân chữ y = 818)
+     và câu mời xem MV (assets/mv_link.png, chân chữ y = LKY). Link thật là thẻ <a id="mvl"> trong suốt nằm đè lên dòng thứ 2, xem lkSync */
+  {const k=24/60;X.imageSmoothingEnabled=true;X.imageSmoothingQuality='high';for(const[m,y,o]of[[IMG.mv_date,818,62],[IMG.mv_link,LKY,58]])X.drawImage(m,600-m.width*k/2,y-o*k,m.width*k,m.height*k);X.imageSmoothingEnabled=false}
   /* 3 lần: lớp phủ đen làm tối màn hình + khung đen + 2 dòng hướng dẫn (như màn chọn nhân vật)
      hiện dần 0.45s, giữ 1.2s, mờ dần 0.45s, nghỉ 0.3s; sau lần thứ 3 thì tắt hẳn */
   if(TT<7200&&!pend){const p=TT%2400,e=v=>v*v*(3-2*v),a=p<450?e(p/450):p<1650?1:p<2100?e(1-(p-1650)/450):0;
@@ -928,13 +935,21 @@ function step(dt){const t=tap,sc=scene;tap=null;GT+=dt;selT+=dt;TT+=dt;spkStep(d
   nav=null;for(const k in buf)if(scene!==sc)buf[k]=0;else if(buf[k]>0&&!(keep&&ACT.includes(k)))buf[k]--}
 const DR={title:dTitle,htp:dHtp,selP:dSelP,selO:dSelO,fight:dFight,mv:dMv,drop:dDrop};
 function draw(){X.setTransform(K,0,0,K,0,0);X.imageSmoothingEnabled=false;X.fillStyle='#000';X.fillRect(0,0,W,H);DR[scene]()}
+/* đặt link MV đúng chỗ dòng chữ: đổi toạ độ màn game sang vị trí nhìn thấy sau khi màn CRT bẻ cong (ngược với hàm curve); chỉ bật ở màn đầu */
+const MVL=document.getElementById('mvl');let lkSig='';
+function lkSync(){const on=scene==='title',sig=on+'|'+CRT.on+'|'+CRT.mx+'|'+CRT.my;if(sig===lkSig)return;lkSig=sig;MVL.classList.toggle('on',on);if(!on)return;
+  const pos=(x,y)=>{const u=x/W,v=y/H;if(!CRT.on)return[u,v];let a=u,b=v;for(let i=0;i<8;i++){const c=curve(a,b);a+=u-c[0];b+=v-c[1]}return[CRT.mx+(1-2*CRT.mx)*a,CRT.my+(1-2*CRT.my)*b]};
+  const hw=IMG.mv_link.width*.2+8,y=LKY-8,c=pos(600,y),l=pos(600-hw,y),r=pos(600+hw,y),t=pos(600,y-17),b=pos(600,y+17);
+  Object.assign(MVL.style,{left:c[0]*100+'%',top:c[1]*100+'%',width:(r[0]-l[0])*100+'%',height:(b[1]-t[1])*100+'%'})}
+/* mở link xong thì trả bàn phím về cho game */
+MVL.addEventListener('click',()=>setTimeout(()=>{MVL.blur();if(!TOUCH)cv.focus()},0));
 let last=0,acc=0;const DT=1000/60;
 /* hẹn khung hình kế trước khi vẽ: lỡ một khung hình lỗi thì game vẫn chạy tiếp, không đứng hẳn */
-function loop(now){requestAnimationFrame(loop);acc+=Math.min(200,now-last);last=now;while(acc>=DT){step(DT);acc-=DT}draw();CRT.render();
+function loop(now){requestAnimationFrame(loop);acc+=Math.min(200,now-last);last=now;while(acc>=DT){step(DT);acc-=DT}draw();CRT.render();lkSync();
   if(TOUCH)tRender(now);else sRender()}
 /* tải 2 đợt: đợt 1 chỉ ảnh của màn đầu và bảng điều khiển (≈ 0.2 MB) để game hiện ngay; đợt 2 (sân, nhân vật, chữ FIGHT/WIN/K.O.)
    tải tiếp trong lúc người chơi ở màn đầu. Bấm START / HOW TO PLAY trước khi đợt 2 xong thì chờ (chữ loading) rồi tự vào */
-const PH1=['text','mv_date','title_bg','logo','halo','dpad','btn'],PH2=['court','td2','ap2','ch2','bl','zt','de','fight','win','ko','digits','vs','star','star2','text2','spot'];
+const PH1=['text','mv_date','mv_link','title_bg','logo','halo','dpad','btn'],PH2=['court','td2','ap2','ch2','bl','zt','de','fight','win','ko','digits','vs','star','star2','text2','spot'];
 Promise.all(PH1.map(loadImg)).then(()=>{
   if(FAIL.length){loadFail();return}
   READY=true;setMode();if(!TOUCH)cv.focus();last=performance.now();requestAnimationFrame(loop);
